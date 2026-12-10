@@ -20,8 +20,8 @@ function Brand({ config }: { config: SiteConfig }) {
   );
 }
 
-export function SiteHeader({ config, strings }: { config: SiteConfig; strings: UiStrings }) {
-  const pathname = usePathname();
+export function SiteHeader({ config, strings, currentPath }: { config: SiteConfig; strings: UiStrings; currentPath?: string }) {
+  const pathname = currentPath ?? usePathname();
   const [open, setOpen] = useState(false);
   const path = (pathname ?? "/").replace(/\/+$/, "") || "/";
   const links = config.nav.filter((n) => n.href !== "/").map((n) => {
