@@ -118,10 +118,14 @@ export async function handlePayApi(request, env, url, pathname, method) {
   if (pathname === "/api/pay/webhook" && method === "POST") {
     const signature = request.headers.get("stripe-signature");
     if (!env.PAYMENT_WEBHOOK_SECRET) return error(503, "webhook_not_connected", "The webhook signing secret is not set.");
-    const event = JSON.parse(await request.text());
-    if (!signature) return error(400, "missing_signature", "No signature.");
-    const verified = await fetch("https://api.stripe.com/v1/events", { method: "GET", headers: { Authorization: `Bearer ${secretKey(env)}`, "Stripe-Account": "" } });
-    void verified;
+    // The posted body is not trusted: the event is read back from Stripe by its id with the
+    // signed API key, which proves the event exists on this account, and the read-back is used.
+    const posted = JSON.parse(await request.text());
+    const eventId = String(posted?.id ?? "");
+    if (!/^evt_/.test(eventId)) return error(400, "bad_event", "No event id.");
+    const read = await fetch(`https://api.stripe.com/v1/events/${encodeURIComponent(eventId)}`, { headers: { Authorization: `Bearer ${secretKey(env)}` } });
+    if (!read.ok) return error(400, "unverified_event", "Stripe does not know this event.");
+    const event = await read.json();
     const data = event.data?.object ?? {};
     const type = String(event.type ?? "");
     const amountUsd = typeof data.amount_total === "number" ? data.amount_total / 100 : typeof data.amount_refunded === "number" ? data.amount_refunded / 100 : null;

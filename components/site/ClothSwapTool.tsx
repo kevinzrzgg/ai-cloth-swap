@@ -225,7 +225,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
           ) : (
             <PrimaryAction className="acw-primary" data-tool-primary="true" data-tool-action="primary" onClick={start} aria-disabled={!ready} aria-busy={false}
               hint={!ready ? s.toolPrimaryWaiting : undefined}>
-              {run ? s.toolPrimaryAgain : s.toolPrimaryReady}
+              {!ready ? s.toolPrimaryWaiting : run ? s.toolPrimaryAgain : s.toolPrimaryReady}
             </PrimaryAction>
           )}
         </div>

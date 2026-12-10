@@ -19,138 +19,138 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "A clothes swap needs two pictures and four short moments of your time. Everything below happens on this page.",
+      "body": "Everything happens in the two upload slots and the result beside them. Nothing is uploaded: your pictures stay in this browser tab.",
       "steps": [
         {
           "title": "Add a person photo",
-          "body": "Choose one photo of one person. A front view, standing, with the clothes easy to see gives the steadiest fit."
+          "body": "Put one person in the Your photo slot: choose a file or drop it there. JPEG, PNG or WebP up to 15 MB; large pictures are scaled down to 1600 pixels on the long side before anything else happens."
         },
         {
           "title": "Add the garment",
-          "body": "Add one picture of the garment you want to see worn: laid flat, on a hanger or as a product shot."
+          "body": "Put a top, jacket or dress in the second slot. A flat product shot or a photo of the garment on a hanger both work. The button reads Fit garment once both pictures are in."
         },
         {
           "title": "Your device fits it",
-          "body": "The browser finds the clothing area on the person and fits the garment into it. The work happens on your own device, the way an [open-source guide to running image models in a browser](https://huggingface.co/docs/transformers.js/index) describes, and the [privacy policy](/privacy/) explains what that means for your photos."
+          "body": "Press Fit garment. Three stages run in order on your own device: finding the clothing area, placing the garment, blending the edges, with a bar and a time estimate. Cancel keeps your pictures in place."
         },
         {
           "title": "Compare and download",
-          "body": "The new picture appears beside the original. Look at both, then download the one you want to keep."
+          "body": "The result lands beside your original under a draggable seam. Drag it to compare, zoom the garment, shift its colour with the swatches, then download a PNG of the result."
         }
       ]
     },
     {
       "id": "photo-tips",
       "title": "Photos that work well",
-      "body": "The fit is only as good as the two pictures you give it. Virtual try-on research, such as the [public CatVTON demo](https://huggingface.co/spaces/zhengchong/CatVTON), works from the same two inputs, so the same habits apply.",
+      "body": "The fit follows what the tool can see of the body and the cloth, so the input picture decides most of the result.",
       "items": [
         {
           "title": "Use a front view",
-          "body": "Stand facing the camera with arms slightly away from the body. A person photo taken from the side or from above makes the garment sit at an odd angle."
+          "body": "A full-body front view works best. Face the camera with arms a little away from the torso so the sleeves have room."
         },
         {
           "title": "Show the area the garment covers",
-          "body": "For a jacket, the torso and both arms should be in frame. For a dress or trousers, use a full-length photo."
+          "body": "If the new top has long sleeves, keep the arms visible in the photo rather than hidden behind the back."
         },
         {
           "title": "Keep the light even",
-          "body": "Soft daylight without hard shadows lets the tool tell where the old clothing ends and the background begins."
+          "body": "Flat daylight or a soft indoor light gives cleaner edges than strong sun or a flash directly on the person."
         },
         {
           "title": "Give the garment as a flat lay",
-          "body": "Lay the garment flat on a plain surface and photograph it from above, sleeves and hem spread out. A hanger shot or a shop product photo also works."
+          "body": "A flat lay on a plain background lets the tool cut the garment out cleanly. Photos on a hanger work too; avoid wrinkles and folded sleeves."
         },
         {
           "title": "One garment per picture",
-          "body": "Do not fold the garment or cover it with hands, hair or another piece. A coat worn open over a jumper in the reference confuses the fit."
+          "body": "Upload the garment alone, not a whole outfit photo. A model shot with several pieces confuses the cut-out."
         },
         {
           "title": "Prefer a sharp photo",
-          "body": "A small screenshot or a blurry image gives a blurry garment. Use the largest clear copy of each picture you have."
+          "body": "Motion blur and heavy compression smear the garment's edges, which then show as fringes in the result."
         }
       ]
     },
     {
       "id": "uses",
       "title": "What people use it for",
-      "body": "Most visitors arrive with a photo and one item they are curious about. These are the usual reasons.",
+      "body": "A cloth swap answers one question quickly: would this look right on me, or on this picture?",
       "items": [
         {
           "title": "Before buying online",
-          "body": "See how a jacket or dress from a shop listing might look on you before you order it."
+          "body": "Drop the product photo from the shop onto your own photo before you order, and see the colour and length on your body."
         },
         {
           "title": "Restyling a photo you have",
-          "body": "Use it as a quick outfit changer on an old selfie to try a different colour, a suit, or a plainer shirt."
+          "body": "Try a jacket over the outfit in an existing photo for a profile picture or a post."
         },
         {
           "title": "Small shop pictures",
-          "body": "Put a garment from a flat lay onto a person photo you have the right to use, to preview how it reads on a body."
+          "body": "Show one of your garments on a model photo you own the rights to, with the body and face unchanged."
         },
         {
           "title": "Planning an outfit",
-          "body": "Check whether a coat you own goes with the clothes in another photo before you pack or dress for an event."
+          "body": "Compare two tops on the same photo by swapping the garment and fitting again."
         }
       ]
     },
     {
       "id": "limitations",
       "title": "What it cannot do yet",
-      "body": "The tool is honest about its edges, so you know when a result needs a second try.",
+      "body": "The free tool fits a real garment picture onto your photo. It does not generate a new outfit from words.",
       "items": [
         {
           "title": "It takes time on a phone",
-          "body": "The free fit needs a recent browser such as Chrome, Edge, Safari or Firefox. Nothing is downloaded before you start, and the fit takes a few seconds, a little longer on an older phone or computer."
+          "body": "A fit takes from a few seconds on a laptop to about half a minute on a recent phone. The progress bar and time estimate show where it is."
         },
         {
           "title": "Hard poses fit less well",
-          "body": "Crossed arms, a seated person, loose or layered garments and a cropped body can make the new garment sit wrong."
+          "body": "A side view, sitting, crossed arms or a loose oversized garment can place the garment partly off the clothed area. Use Garment size in More options to adjust it."
         },
         {
           "title": "One person, one garment",
-          "body": "Group photos and outfits made of several pieces are not handled. Swap one piece at a time."
+          "body": "A photo with two people fits the garment on the most central figure only. Swap one garment per run."
         },
         {
           "title": "Photos only",
-          "body": "Video is not supported, and the face is never replaced. Only the clothing area changes."
+          "body": "JPEG, PNG and WebP up to 15 MB. Video frames, screenshots of a person in heavy shadow and PDFs are not read."
         },
         {
           "title": "Results vary",
-          "body": "Each run can differ a little, so keep the take you prefer and run the same two pictures again for another one."
+          "body": "The face, body shape and background stay as they were, but the garment's folds and shadows are not relit. Results vary by photo; download is a PNG at the size of your scaled photo."
         }
       ]
     },
     {
       "id": "cloud-plan",
       "title": "A sharper result from the cloud",
-      "body": "When the free picture is too soft or your device too slow, a paid plan sends your two pictures to the site's server, where a stronger cloud model renders the swap. Pro costs $7 a month for 20 cloud swaps, and the [pricing page](/pricing/) shows the yearly plan and the one-time pack."
+      "body": "The free tool works entirely in your browser and does not upload pictures. The Pro plan adds cloud swaps described in one sentence, with a model that relights the garment to your photo. Checkout is not open yet; until it opens the free tool is complete as it is."
     },
     {
       "id": "start-swapping",
       "title": "Ready to see yourself in it?",
-      "body": "Add a person photo and a garment image above, and your download is a moment away."
+      "body": "Drop a photo and a garment in the slots above and press Fit garment."
     }
   ],
   "faq": [
     {
       "question": "Do I need to install an app?",
-      "answer": "No. AI Cloth Swap runs in a web browser on your phone or computer, so there is nothing to install. Open the page, add your two pictures and the tool starts."
+      "answer": "No. The tool runs in the tab of a current Chrome, Edge, Firefox or Safari. Nothing is downloaded besides the page itself."
     },
     {
       "question": "How long does one swap take?",
-      "answer": "It depends on your device. A recent laptop or desktop finishes fastest; an older phone takes longer. If waiting is a problem for you, the paid plan makes the picture in the cloud instead."
+      "answer": "From a few seconds on a laptop up to about half a minute on a recent phone. The bar shows three stages and an estimate of the time left, and you can cancel at any point."
     },
     {
       "question": "How many free swaps do I get?",
-      "answer": "As many as you like. Free use has no daily count, no sign-in and no payment. Each swap is made on your own device and costs nothing, so you can try different garments on the same photo as often as you want."
+      "answer": "Unlimited in the browser, with no account. Pictures up to 15 MB are scaled to 1600 pixels on the long side and downloaded as PNG."
     },
     {
       "question": "Can I use the result in my shop or on social media?",
-      "answer": "Yes, if the pictures you started with are yours to use. The person in the photo should agree, and the garment photo should be one you took or have permission to use. A result that still looks edited is better kept for personal use."
+      "answer": "Yes. You keep the rights to your own pictures and the result made from them; the person in the photo should be you or someone who agreed."
     },
     {
       "question": "The swap looks wrong. What should I do?",
-      "answer": "First try a front-view person photo and a flat lay of the garment on a plain background. If it still looks wrong, write through the form on the [contact page](/contact/): say what you expected, which device and browser you used, and attach the two pictures if you can."
+      "answer": "Open More options and change Garment size or Blend strength, or replace the garment with a flat lay on a plain background. A front view with arms slightly apart fits best."
     }
   ],
   "schema": {
