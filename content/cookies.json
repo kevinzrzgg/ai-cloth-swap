@@ -1,47 +1,25 @@
 {
-  "title": "Cookie Policy | AI Cloth Swap",
-  "description": "Which cookies AI Cloth Swap uses: a sign-in cookie on paid accounts and Stripe's checkout cookies. No advertising or tracking cookies.",
-  "h1": "AI Cloth Swap cookie policy",
-  "heroText": "The free [tool](/) works without cookies. The site sets only what a paid account and checkout need, and nothing for advertising.",
+  "title": "Cookie Policy — AI Cloth Swap",
+  "description": "Cookie Policy for AI Cloth Swap: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Cloth Swap. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-the-site-sets",
-      "title": "What the site sets",
-      "body": "Two kinds of cookies can be present, each with one job.",
-      "items": [
-        {
-          "title": "Sign-in cookie",
-          "body": "Keeps you signed in on a paid account. It is set only after you buy a plan and is removed when you log out."
-        },
-        {
-          "title": "Checkout cookies",
-          "body": "Stripe sets its own cookies during payment to keep the checkout secure. They follow Stripe's cookie policy, not this one."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-is-not-set",
-      "title": "What is not set",
-      "body": "There are no advertising, social media or cross-site tracking cookies, so no consent banner is needed. Your photos are not stored in cookies."
-    },
-    {
-      "id": "managing-cookies",
-      "title": "Managing cookies",
-      "body": "You can block or delete cookies in your browser settings; blocking the sign-in cookie logs you out of a paid account. More on your data is in the [privacy policy](/privacy/), and the use of the site is covered by the [terms](/terms/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "AI Cloth Swap cookie policy",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Cloth Swap"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Cloth Swap"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-10"
   }
 }

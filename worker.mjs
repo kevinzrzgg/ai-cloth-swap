@@ -1,3 +1,4 @@
+import { handleApi } from "./backend/api.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -158,6 +159,8 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+		const api = await handleApi(request, env);
+		if (api) return api;
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
