@@ -36,8 +36,8 @@ function Seam({ className, style }: { className?: string; style?: React.CSSPrope
   );
 }
 
-function Slot({ id, title, hint, value, error, strings, onFile, onClear }: {
-  id: string; title: string; hint: string; value: SlotValue | null; error: string | null;
+function Slot({ id, target, title, hint, value, error, strings, onFile, onClear }: {
+  id: string; target: string; title: string; hint: string; value: SlotValue | null; error: string | null;
   strings: ToolStrings; onFile: (file: File) => void; onClear: () => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
@@ -55,7 +55,7 @@ function Slot({ id, title, hint, value, error, strings, onFile, onClear }: {
     <>
       <span className="acw-slot-title">{title}</span>
       <span className="acw-slot-hint">{hint}</span>
-      <label className="acw-file" htmlFor={id}>{strings.toolChoose}</label>
+      <label className="acw-file" htmlFor={target}>{strings.toolChoose}</label>
     </>
   );
   return (
@@ -64,8 +64,8 @@ function Slot({ id, title, hint, value, error, strings, onFile, onClear }: {
         tabIndex={-1} role="group" aria-label={title}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}>
         {body}
-        <input ref={input} id={id} className="acw-input" type="file" accept="image/*" name={id} data-tool-input={id} tabIndex={value ? -1 : undefined}
-          onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
+        <input ref={input} id={target} className="acw-input" type="file" accept="image/*" name={target} title={target} data-tool-input={id.toLowerCase()} tabIndex={value ? -1 : undefined}
+          onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />
         {error ? <p className="acw-error" role="alert">{error}</p> : null}
       </div>
     </div>
@@ -193,15 +193,15 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
 
   const personSrc = run?.personUrl ?? person?.url ?? null;
   return (
-    <div className="acw-tool-root" data-capability="swap-in-browser" data-operation="swap">
+    <div className="acw-tool-root" data-capability="swap-in-browser" data-operation="swap" data-state={state} data-error={state === "error" ? (runError ? "provider_error" : "unsupported_format") : undefined}>
     <ToolFrame id="swap-tool" label={s.toolLabel} state={state} error={state === "error" ? (runError ? "provider_error" : "unsupported_format") : undefined}
       className="acw-tool"
       input={
         <div className="acw-inputs">
-          <Slot id="acwPerson" title={s.toolPersonTitle} hint={s.toolPersonHint} value={person} error={personErr} strings={s}
+          <Slot id="acwPerson" target="acwPerson" title={s.toolPersonTitle} hint={s.toolPersonHint} value={person} error={personErr} strings={s}
             onFile={(f) => accept("person", f)} onClear={() => { setPerson(null); setPersonErr(null); setRun(null); }} />
           <Seam className="acw-seam" />
-          <Slot id="acwGarment" title={s.toolGarmentTitle} hint={s.toolGarmentHint} value={garment} error={garmentErr} strings={s}
+          <Slot id="acwGarment" target="acwGarment" title={s.toolGarmentTitle} hint={s.toolGarmentHint} value={garment} error={garmentErr} strings={s}
             onFile={(f) => accept("garment", f)} onClear={() => { setGarment(null); setGarmentErr(null); setRun(null); }} />
           {working ? (
             <div className="acw-progress" aria-live="polite">
@@ -223,7 +223,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
               <button type="button" className="acw-secondary" onClick={start}>{run ? s.toolPrimaryAgain : s.toolPrimaryReady}</button>
             </div>
           ) : (
-            <PrimaryAction className="acw-primary" onClick={start} aria-disabled={!ready} aria-busy={false}
+            <PrimaryAction className="acw-primary" data-tool-primary="true" data-tool-action="primary" onClick={start} aria-disabled={!ready} aria-busy={false}
               hint={!ready ? s.toolPrimaryWaiting : undefined}>
               {run ? s.toolPrimaryAgain : s.toolPrimaryReady}
             </PrimaryAction>
@@ -233,7 +233,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
       result={
         <div className="acw-result" ref={resultRef}>
           {run ? (
-            <div className="acw-pair-wrap" data-result-in="">
+            <div className="acw-pair-wrap" data-result-in="" data-tool-output="">
               <div className={zoom ? "acw-pair zoomed" : "acw-pair"}>
                 <img className="under" src={run.personUrl} alt={s.toolTagOriginal} style={{ transformOrigin: zoom ? `${seam}% 50%` : undefined }} />
                 <img className="over" src={run.resultUrl} alt={s.toolTagResult} style={{ clipPath: `inset(0 0 0 ${seam}%)`, transformOrigin: zoom ? `${seam}% 50%` : undefined }} />
@@ -245,7 +245,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
                 <span className="acw-tag original">{s.toolTagOriginal}</span>
                 <span className="acw-tag result">{s.toolTagResult}</span>
               </div>
-              <div className="acw-output" data-tool-output="">
+              <div className="acw-output">
                 <p className="acw-note">{s.toolResultNote}</p>
                 <div className="acw-actions">
                   <button type="button" className="acw-secondary" onClick={download} data-download="png">{s.toolDownload}</button>

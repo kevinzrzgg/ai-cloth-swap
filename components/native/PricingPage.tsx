@@ -12,7 +12,7 @@ const PERIOD: Record<Tier["period"], string> = { none: "forever", month: "a mont
 const RECOMMENDED = "pro-annual";
 const BY_TITLE: Record<string, Tier> = Object.fromEntries(TIERS.map((t) => [t.name === "Credit pack" ? "Credit pack" : t.id === "pro-annual" ? "Pro (yearly)" : t.name, t]));
 
-function PlanCard({ item, tier, selling, recommended }: { item: Item; tier: Tier; selling: boolean; recommended: string }) {
+function PlanCard({ item, tier, recommended }: { item: Item; tier: Tier; recommended: string }) {
   const price = tier.period === "year" ? `$${(tier.price / 12).toFixed(2)}` : usd(tier.price);
   const lead = tier.id === RECOMMENDED;
   return (
@@ -26,9 +26,9 @@ function PlanCard({ item, tier, selling, recommended }: { item: Item; tier: Tier
       <p className="acw-tier-body">{md(item.body)}</p>
       {tier.id === "free" ? (
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
-      ) : selling ? (
-        <a className={`acw-button${lead ? "" : " acw-button-quiet"}`} href={`/api/pay/checkout?plan=${tier.id}`} data-shipsite-checkout data-product={tier.id}>Buy {tier.name}</a>
       ) : (
+        // The site launches free first: no checkout link is rendered (or written) until payments are turned on.
+        
         <p className="acw-tier-note">Not on sale yet.</p>
       )}
     </article>
@@ -42,7 +42,6 @@ export default function PricingPage({ content, config }: { content: PageContent;
   const comparison = sections.find((x) => x.table);
   const table = comparison?.table as { caption?: string; columns?: string[]; rows?: { cells: string[] }[] } | undefined;
   const rest = sections.filter((x) => x !== plans && x !== comparison);
-  const selling = Boolean(config.publicSalesAllowed);
   const columns = table?.columns ?? [];
   const rows = [
     ...(table?.rows ?? []).map((r) => r.cells),
@@ -60,7 +59,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
         <div className="acw-tiers">
           {(plans?.items ?? []).map((it) => {
             const tier = BY_TITLE[it.title];
-            return tier ? <PlanCard key={it.title} item={it} tier={tier} selling={selling} recommended={s.pricingRecommended} /> : null;
+            return tier ? <PlanCard key={it.title} item={it} tier={tier} recommended={s.pricingRecommended} /> : null;
           })}
         </div>
       </Section>
