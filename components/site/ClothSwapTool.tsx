@@ -28,11 +28,23 @@ type SlotValue = { file: File; pic: Picture; url: string };
 type Run = { out: HTMLCanvasElement; resultUrl: string; personUrl: string };
 type Stage = "find" | "fit" | "blend";
 
+/** A zigzag stitch. The desktop seam is tall and narrow; the phone seam is wide and short. */
 function Seam({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg className={className} style={style} viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M20 0 L8 15 L32 30 L8 45 L32 60 L8 75 L32 90 L8 105 L20 120" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="9 7" />
-    </svg>
+    <span className={className} style={style} aria-hidden="true">
+      <svg className="acw-seam-v" viewBox="0 0 22 168" preserveAspectRatio="none">
+        <path
+          d="M11 2 L3 16 L19 30 L3 44 L19 58 L3 72 L19 86 L3 100 L19 114 L3 128 L19 142 L11 166"
+          fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"
+        />
+      </svg>
+      <svg className="acw-seam-h" viewBox="0 0 280 12" preserveAspectRatio="none">
+        <path
+          d="M2 6 L18 2 L34 10 L50 2 L66 10 L82 2 L98 10 L114 2 L130 10 L146 2 L162 10 L178 2 L194 10 L210 2 L226 10 L242 2 L258 10 L278 6"
+          fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+        />
+      </svg>
+    </span>
   );
 }
 
@@ -198,11 +210,13 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
       className="acw-tool"
       input={
         <div className="acw-inputs">
-          <Slot id="acwPerson" target="acwPerson" title={s.toolPersonTitle} hint={s.toolPersonHint} value={person} error={personErr} strings={s}
-            onFile={(f) => accept("person", f)} onClear={() => { setPerson(null); setPersonErr(null); setRun(null); }} />
-          <Seam className="acw-seam" />
-          <Slot id="acwGarment" target="acwGarment" title={s.toolGarmentTitle} hint={s.toolGarmentHint} value={garment} error={garmentErr} strings={s}
-            onFile={(f) => accept("garment", f)} onClear={() => { setGarment(null); setGarmentErr(null); setRun(null); }} />
+          <div className="acw-slots">
+            <Slot id="acwPerson" target="acwPerson" title={s.toolPersonTitle} hint={s.toolPersonHint} value={person} error={personErr} strings={s}
+              onFile={(f) => accept("person", f)} onClear={() => { setPerson(null); setPersonErr(null); setRun(null); }} />
+            <Seam className="acw-seam" />
+            <Slot id="acwGarment" target="acwGarment" title={s.toolGarmentTitle} hint={s.toolGarmentHint} value={garment} error={garmentErr} strings={s}
+              onFile={(f) => accept("garment", f)} onClear={() => { setGarment(null); setGarmentErr(null); setRun(null); }} />
+          </div>
           {working ? (
             <div className="acw-progress" aria-live="polite">
               <p className="acw-progress-title">{s.toolWorkingTitle}</p>
@@ -238,7 +252,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
                 <img className="under" src={run.personUrl} alt={s.toolTagOriginal} style={{ transformOrigin: zoom ? `${seam}% 50%` : undefined }} />
                 <img className="over" src={run.resultUrl} alt={s.toolTagResult} style={{ clipPath: `inset(0 0 0 ${seam}%)`, transformOrigin: zoom ? `${seam}% 50%` : undefined }} />
                 <Seam className="acw-pair-seam" style={{ left: `calc(${seam}% - 14px)` }} />
-                <span role="slider" tabIndex={0} aria-label={s.toolSeamLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={seam}
+                <span role="slider" tabIndex={0} className="acw-handle" aria-label={s.toolSeamLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={seam}
                   aria-valuetext={fmt(s.toolPercent, { value: seam })} onKeyDown={onSeamKey} onPointerDown={dragSeam} style={{ left: `calc(${seam}% - 22px)` }}>
                   <output className="acw-seam-value">{fmt(s.toolPercent, { value: seam })}</output>
                 </span>
@@ -265,10 +279,13 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
           ) : personSrc ? (
             <div className="acw-waiting" aria-live="polite">
               <div className="acw-solo"><img src={personSrc} alt={s.toolTagOriginal} /><span className="acw-tag original">{s.toolTagOriginal}</span></div>
-              <p className="acw-note">{working ? s.toolResultWorking : s.toolResultIdle}</p>
+              {working ? <p className="acw-note">{s.toolResultWorking}</p> : null}
             </div>
           ) : (
-            <p className="acw-note acw-idle">{s.toolResultIdle}</p>
+            <div className="acw-stage">
+              <p className="acw-stage-kicker">{s.toolTagOriginal} · {s.toolTagResult}</p>
+              <p className="acw-idle">{s.toolResultIdle}</p>
+            </div>
           )}
         </div>
       }

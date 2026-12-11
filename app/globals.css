@@ -29,8 +29,16 @@ main { display: block; }
   background: var(--background);
   border-block-end: 3px solid var(--accent);
   position: sticky; inset-block-start: 0; z-index: 20;
+  /* The kit hides the nav until the header container is 1024px wide. The bar is the
+     viewport's width, so the links stay visible on a desktop and the drawer is phone-only. */
+  container-type: normal;
 }
 .acw-header .ss-header-row { min-block-size: 64px; }
+/* The kit's header row sits 36px outside the feature line every section starts on.
+   Pull it back so logo, nav and the page's own blocks share one left edge. */
+.acw-header .ss-header-row, .acw-footer .ss-footer-row {
+  padding-inline: calc(var(--space-s-l) + (100% - min(100%, var(--ss-feature)) - 2 * var(--space-s-l)) / 2);
+}
 .acw-brand {
   display: inline-flex; align-items: center; gap: 0.6rem;
   font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-2); line-height: 1;
@@ -38,7 +46,8 @@ main { display: block; }
 }
 .acw-brand:hover { color: var(--accent); }
 .acw-brand img { border-radius: 8px; }
-.ss-header-nav { display: flex; flex-wrap: wrap; gap: 0 0.25rem; align-items: center; }
+.acw-header .ss-header-nav { display: flex; flex-wrap: nowrap; gap: 0 0.25rem; align-items: center; }
+.acw-header .ss-header-menu { display: none; }
 .acw-header .ss-nav-link {
   display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 0.85rem;
   color: var(--text); text-decoration: none; font-weight: 500; border-radius: var(--radius-control);
@@ -69,39 +78,61 @@ main { display: block; }
 .acw-header-cta:active { background: #E2B03E; transform: scale(0.97); }
 
 /* ---------- hero ---------- */
-.acw-hero { padding-block-start: var(--space-s-m); }
-.acw-hero.ss-lines > .ss-hero-head { grid-column: content; max-inline-size: none; text-align: center; }
+.acw-hero { padding-block: var(--space-s) var(--space-m); }
+/* The headline stays on the feature line the header, sections and footer share.
+   The kit already centres it; a content-column override pulled it 36px off that edge. */
 .acw-hero .ss-hero-head { max-inline-size: var(--ss-feature); display: flex; flex-direction: column; gap: var(--space-xs-m); align-items: center; }
 .acw-hero h1 { font-size: var(--step-5); line-height: 1.05; }
 .acw-hero .ss-hero-lead { margin-inline: auto; max-inline-size: 52ch; color: var(--text); }
 .acw-hero .ss-hero-tool { margin-block-start: var(--space-m-l); }
 
-/* ---------- the tool ---------- */
+/* ---------- the tool ----------
+   One fitting room: the two slots side by side with the stitch between them,
+   the start button under both, the result beside them. The kit's container
+   query stacks that pair under 46rem; here the slots stay a pair either way. */
 .acw-tool {
   inline-size: 100%; max-inline-size: var(--ss-feature); margin-inline: auto;
-  padding: var(--space-m-l); border-radius: var(--radius);
+  padding: var(--space-m); border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px rgb(191 217 224 / 0.14);
 }
-.acw-tool .ss-tool-body[data-split] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-l-xl); align-items: start; }
-.acw-tool .ss-tool-part { min-inline-size: 0; }
-.acw-tool .ss-tool-more { margin-block-start: var(--space-m-l); }
+/* One fitting-room card: slots on the left, the result stage on the right. The kit's container query is
+   overridden so a 1200px card does not collapse the slots to 80px or hide the result column. */
+.acw-tool .ss-tool-body[data-split] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+  gap: var(--space-m);
+  align-items: stretch;
+}
+.acw-tool .ss-tool-part { min-inline-size: 0; display: flex; flex-direction: column; gap: var(--space-s-m); }
+.acw-tool .ss-tool-more { margin-block-start: var(--space-m); }
 
-.acw-inputs { display: flex; flex-direction: column; gap: var(--space-s-m); align-self: start; }
-.acw-slots { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); align-items: stretch; gap: var(--space-xs-m); }
-.acw-seam { inline-size: 28px; block-size: 100%; align-self: center; opacity: 0.9; }
+.acw-inputs { display: flex; flex-direction: column; gap: var(--space-s-m); align-self: stretch; }
+.acw-slots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+  column-gap: 4px;
+  align-items: stretch;
+}
+.acw-seam {
+  display: flex; align-items: stretch; justify-content: center;
+  color: var(--accent); pointer-events: none; min-inline-size: 0;
+}
+.acw-seam svg { display: block; inline-size: 100%; block-size: 100%; }
+.acw-seam .acw-seam-h { display: none; }
+.acw-seam path { stroke: var(--accent); }
 
 .acw-slot { display: flex; flex-direction: column; min-inline-size: 0; }
 .acw-zone {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   position: relative; isolation: isolate;
-  gap: var(--space-xs-s); min-block-size: 208px; padding: var(--space-s-m); text-align: center; cursor: pointer;
-  outline: none;
+  gap: 0.2rem; min-block-size: 168px !important; padding: var(--space-s); text-align: center; cursor: pointer;
+  outline: none; overflow: hidden;
 }
+.acw-zone .ss-dropzone-body { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; inline-size: 100%; }
 .acw-zone[data-error] { border-style: solid; border-color: var(--color-danger); }
 .acw-zone[data-over] { border-color: var(--accent); background: var(--surface); }
 .acw-slot[data-filled] .acw-zone { cursor: default; border-style: solid; }
-.acw-slot-title { font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-2); line-height: 1.15; }
+.acw-slot-title { font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-1); line-height: 1.2; text-wrap: balance; }
 .acw-slot-hint { font-size: var(--step--1); color: var(--muted); }
 .acw-file {
   display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding-inline: 1.2rem;
@@ -133,7 +164,12 @@ main { display: block; }
 
 .acw-tool .ss-action { margin-block-start: var(--space-xs-m); }
 .acw-tool .ss-primary { inline-size: 100%; min-block-size: 52px; font-size: var(--step-1); cursor: pointer; }
-.acw-tool .ss-primary[aria-disabled="true"] { cursor: not-allowed; }
+/* Not ready keeps the shape, on a white fill with an ink edge so it still reads as a button. */
+.acw-tool .ss-primary[aria-disabled="true"] {
+  cursor: not-allowed; background: #FFFFFF; color: var(--ink-on-light);
+  border: 2px solid var(--ink-on-light); opacity: 1;
+}
+.acw-tool .ss-primary[aria-disabled="true"]:hover { background: #F4F7F7; color: var(--ink-on-light); }
 .acw-tool .ss-hint { margin: 0.5rem 0 0; text-align: center; font-size: var(--step--1); color: var(--muted); }
 
 .acw-secondary {
@@ -158,9 +194,24 @@ main { display: block; }
 .acw-run-error { display: flex; flex-direction: column; gap: var(--space-xs-s); margin-block-start: var(--space-xs-m); }
 .acw-run-error p { margin: 0; color: var(--color-danger); font-weight: 600; }
 
-/* result */
-.acw-result { min-inline-size: 0; align-self: start; }
-.acw-idle { margin: 0; text-align: center; color: var(--muted); }
+/* The right column is the fitting-room stage: a teal panel with the zigzag on its left edge.
+   Never :empty — whitespace in the markup hid the whole column. */
+.acw-result {
+  min-inline-size: 0; align-self: stretch; display: flex; flex-direction: column;
+  justify-content: center;
+  background: var(--slot); border-radius: 12px; padding: var(--space-m);
+  position: relative; overflow: hidden;
+  min-block-size: 168px;
+}
+.acw-stage {
+  display: flex; flex-direction: column; justify-content: center; gap: 0.35rem;
+  min-block-size: 120px;
+}
+.acw-stage-kicker { margin: 0; font-size: var(--step--1); color: var(--muted); font-weight: 600; }
+.acw-idle {
+  margin: 0; text-align: start; color: var(--text); max-inline-size: 24ch;
+  font-size: var(--step-0); font-weight: 600;
+}
 .acw-waiting { display: flex; flex-direction: column; gap: var(--space-xs-m); }
 .acw-solo { position: relative; border-radius: 12px; overflow: hidden; background: var(--slot); }
 .acw-solo img { display: block; inline-size: 100%; max-block-size: 300px; object-fit: contain; }
@@ -208,7 +259,7 @@ main { display: block; }
 .acw-quiet:hover { color: var(--accent); }
 
 /* options */
-.acw-tool details { border-block-start: 1px solid rgb(191 224 227 / 0.25); padding-block-start: var(--space-xs-m); }
+.acw-tool details { padding-block-start: var(--space-xs-m); }
 .acw-tool details summary { cursor: pointer; font-weight: 600; min-block-size: 44px; display: flex; align-items: center; }
 .acw-tool details summary:hover { color: var(--accent); }
 .acw-tool details[open] summary { margin-block-end: var(--space-xs-m); }
@@ -258,13 +309,29 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-footer-small { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: var(--step--1); color: var(--muted); }
 .acw-footer-small a { color: var(--text); }
 
-/* ---------- phone ---------- */
+/* The kit stacks the tool under 46rem of its own width. On a phone the slots
+   stack with a short stitch, and the photo upload starts in the upper half. */
 @media (max-width: 860px) {
-  .acw-tool { grid-template-columns: minmax(0, 1fr); grid-template-areas: "input" "result" "options"; padding: var(--space-s-m); gap: var(--space-m); }
-  .acw-slots { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .acw-seam { inline-size: 100%; block-size: 22px; padding-inline: 30%; }
-  .acw-zone { min-block-size: 150px; }
-  .acw-hero h1 { font-size: var(--step-4); }
+  .acw-hero { padding-block: 0.25rem 0.35rem; }
+  .acw-hero .ss-hero-head { gap: 0.2rem; }
+  .acw-hero h1 { font-size: clamp(1.35rem, 5.6vw, 1.65rem); max-inline-size: 22ch; margin-inline: auto; line-height: 1.05; }
+  .acw-hero .ss-hero-lead { font-size: 0.9rem; line-height: 1.3; }
+  .acw-hero .ss-hero-tool { margin-block-start: 0.3rem; }
+  .acw-tool { padding: 0.45rem; }
+  .acw-tool .ss-tool-body[data-split] { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .acw-tool .ss-tool-part { gap: 0.3rem; }
+  .acw-inputs { gap: 0.3rem; }
+  .acw-slots { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 12px auto; row-gap: 0; column-gap: 0; }
+  .acw-seam { display: flex; inline-size: 100%; block-size: 12px; margin-block: 0; }
+  .acw-seam .acw-seam-v { display: none; }
+  .acw-seam .acw-seam-h { display: block; }
+  .acw-zone { min-block-size: 3.6rem !important; padding: 0.15rem 0.5rem; gap: 0; }
+  .acw-zone .ss-dropzone-body { gap: 0; }
+  .acw-result { min-block-size: 2.6rem; margin-block-start: 0; padding: 0.35rem; }
+  .acw-stage { min-block-size: 0; padding: 0.15rem 0.3rem; }
+  .acw-slot-title { font-size: 1rem; }
+  .acw-slot-hint { font-size: 0.8rem; }
+  .acw-file { min-block-size: 32px; margin-block-start: 0; padding-inline: 0.7rem; font-size: 0.85rem; }
   .acw-header-cta { padding-inline: 0.8rem; }
 }
 @media (max-width: 480px) {
@@ -275,38 +342,24 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
   .acw-swatch { inline-size: 36px; block-size: 36px; }
 }
 
-/* Wide tool: each upload slot is a compact row (button, then its title and hint) so the
-   whole loop stays on one desktop screen; the phone keeps the stacked card. */
-@container ss-tool (min-width: 600px) {
-  .acw-zone {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start;
-    text-align: left; min-block-size: 0; padding-block: 10px; column-gap: var(--space-s-m); row-gap: 0;
-  }
-  .acw-zone > .acw-file, .acw-zone > .acw-thumb { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
-  .acw-zone > .acw-slot-title { grid-column: 2; font-size: var(--step-2); }
-  .acw-zone > .acw-slot-hint { grid-column: 2; }
-  .acw-slot[data-filled] .acw-zone { padding-block: var(--space-s-m); }
-  .acw-slot[data-filled] .acw-thumb { inline-size: 132px; block-size: 132px; }
-  .acw-slot[data-filled] .acw-name { grid-column: 2; align-self: end; }
-  .acw-slot[data-filled] .acw-link { grid-column: 2; justify-self: start; margin-block-start: 0; }
-}
-.acw-inputs > .acw-slot { inline-size: 100%; }
-.acw-inputs > .acw-seam, .acw-inputs > svg { inline-size: 44px; block-size: 44px; flex: none; align-self: center; }
+/* Desktop slots stay stacked cards. A compact row here collapsed them to 80px and hid the stitch. */
+.acw-inputs > .acw-slot { min-inline-size: 0; }
 .acw-slot[data-filled] .acw-thumb { inline-size: 132px; block-size: 132px; }
 .acw-tool, .acw-slots, .acw-slot, .acw-result { min-inline-size: 0; }
 .acw-result { overflow-wrap: anywhere; }
+.acw-result:has(.acw-compare) { background: transparent; padding: 0; }
+.acw-result:has(.acw-compare)::before { display: none; }
 
 /* Phone header: the tool is the call to action; the bar keeps brand + menu only. */
 @media (max-width: 640px) {
   .acw-header-cta { display: none; }
+  .acw-header .ss-header-nav { display: none; }
+  .acw-header .ss-header-menu { display: block; }
   .acw-header .ss-header-row { min-inline-size: 0; gap: 0.5rem; }
   .acw-header .ss-header-row > * { min-inline-size: 0; }
 }
 
-/* Phone: the tool stacks in one column, the result under the start button. */
-@media (max-width: 860px) {
-  .acw-tool .ss-tool-body[data-split] { grid-template-columns: minmax(0, 1fr); gap: var(--space-m); }
-}
+
 /* Footer on the deep ground: links read light, with room between them. */
 .acw-footer-col a,
 .acw-footer-small,
@@ -318,7 +371,7 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-section p, .acw-faq p, .acw-aside-card p { max-width: 80ch; }
 
 /* ---- inner pages ---- */
-div.ss-container.acw-page-head { padding-block: var(--space-xl) var(--space-l); inline-size: 100%; max-inline-size: var(--ss-feature, 75rem); }
+div.ss-container.acw-page-head { padding-block: var(--space-xl) var(--space-l); }
 .acw-page-head h1 { margin: 0 0 var(--space-s-m); text-wrap: balance; }
 .acw-page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: 80ch; }
 .acw-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-m); margin-block: var(--space-l); }
