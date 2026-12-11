@@ -1,0 +1,56 @@
+{
+  "title": "Privacy Policy | AI Cloth Swap",
+  "description": "How AI Cloth Swap handles your photos: the free tool keeps them on your device, paid cloud results send them to the site's server, and checkout is run by Stripe.",
+  "h1": "AI Cloth Swap privacy policy",
+  "heroText": "This policy explains what happens to the photos you give the [tool](/) and to the details you enter when you pay or write to the site. AI Cloth Swap is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-photos",
+      "title": "Your photos",
+      "body": "There are two ways a photo is handled, and the difference matters.",
+      "items": [
+        {
+          "title": "Free tool",
+          "body": "The person photo and garment image are processed in your browser and never uploaded. They stay on your device and leave when you close the page."
+        },
+        {
+          "title": "Paid cloud results",
+          "body": "Each cloud result sends both images to the site's server so a stronger model can fit the garment. The images are used to make the result and are not shown to anyone else."
+        },
+        {
+          "title": "Your rights",
+          "body": "Upload only photos you are allowed to use, including photos of other people."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-payment",
+      "title": "Accounts and payment",
+      "body": "A paid plan creates an account with your email address, which is used to sign you in and to send service messages about the plan. Payment is handled by Stripe: the site never sees your card number. Billing details go to Stripe under its own privacy terms."
+    },
+    {
+      "id": "messages",
+      "title": "Messages you send",
+      "body": "What you write through the form on the [contact page](/contact/) is kept so the message can be answered. See the [cookie policy](/cookies/) for what the browser stores, and the [terms](/terms/) for how the site may be used."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI Cloth Swap privacy policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Cloth Swap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Cloth Swap"
+    }
+  }
+}

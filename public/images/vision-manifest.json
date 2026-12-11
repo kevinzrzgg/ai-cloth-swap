@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T21:02:15.734Z",
+  "assets": {
+    "/images/photo-tips-standing-light.png": {
+      "path": "/images/photo-tips-standing-light.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#070606",
+        "#352c23",
+        "#999996",
+        "#a8a59d",
+        "#d8cbb7"
+      ],
+      "contentDescription": "Silhouette of a person standing with arms spread, back to camera, in front of a chain-link fence against a bright sunset sky; clothing details are not visible.",
+      "subjectTags": [
+        "person",
+        "silhouette",
+        "sunset",
+        "fence",
+        "outdoor",
+        "standing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T21:02:15.734Z",
+      "sourceEtag": "85ee66af695a41199ff66207999e0ac4"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-10T21:02:15.734Z"
+  }
+}

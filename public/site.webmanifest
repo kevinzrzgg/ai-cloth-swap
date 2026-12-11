@@ -1,0 +1,16 @@
+{
+  "name": "AI Cloth Swap",
+  "short_name": "AI Cloth Swap",
+  "description": "Swap the clothes in your photo in your browser. Add a person photo and a garment image, see the result beside the original and download it.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b5f68",
+  "theme_color": "#0b5f68",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
