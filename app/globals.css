@@ -217,7 +217,8 @@ main { display: block; }
 .acw-quiet:hover { color: var(--accent); }
 
 /* options */
-.acw-tool details { border-block-start: 1px solid rgb(191 224 227 / 0.25); padding-block-start: var(--space-xs-m); }
+/* options: the fold separates from the tool by space alone, no hairline */
+.acw-tool details { padding-block-start: var(--space-xs-m); }
 .acw-tool details summary { cursor: pointer; font-weight: 600; min-block-size: 44px; display: flex; align-items: center; }
 .acw-tool details summary:hover { color: var(--accent); }
 .acw-tool details[open] summary { margin-block-end: var(--space-xs-m); }
@@ -229,7 +230,9 @@ main { display: block; }
 
 /* ---------- below the tool ---------- */
 .acw-hero + .ss-section { padding-block-start: var(--space-l-xl); }
-.acw-faq details { border-radius: var(--radius-control); }
+/* FAQ rows separate by space and tone, not rules: the kit's hairlines are dropped site-wide */
+.acw-faq details { border-radius: var(--radius-control); border-block: 0; }
+.acw-faq details + details { margin-block-start: var(--space-xs-m); }
 .acw-faq summary { cursor: pointer; font-weight: 600; min-block-size: 44px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; }
 .acw-faq summary::-webkit-details-marker { display: none; }
 .acw-faq summary::after { content: "+"; font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-3); line-height: 1; color: var(--accent); }
