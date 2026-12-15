@@ -43,6 +43,12 @@ export async function handleSiteApi(request, env, pathname, method) {
       return error(400, "bad_request", "Send the events as a JSON array.");
     }
     if (!events.length) return json({ ok: true });
+    // Conversion-funnel money events are the Worker's own (checkout_started by the
+    // checkout route, purchase_paid / purchase_refunded by the webhook): a page or
+    // script that names one is refused, so the owner's revenue numbers stay real.
+    const reserved = new Set(["checkout_started", "purchase_paid", "purchase_refunded"]);
+    if (events.some((e) => reserved.has(String(e?.name ?? ""))))
+      return error(400, "reserved_event", "Only the Worker writes that event; the page reports what visitors do.");
     const cutoff = new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString();
     const at = nowIso();
     const stmts = events.slice(0, 50).map((e) =>

@@ -18,7 +18,7 @@ const family = (id: string) => ({
   annual: TIERS.find((t) => t.id === `${id}-annual`),
 });
 
-function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
+function PlanCard({ item, tier, salesOpen }: { item: Item; tier: Tier; salesOpen: boolean }) {
   return (
     <article className="acw-tier" data-shipsite-tier={tier.id}>
       <h3>{item.title}</h3>
@@ -29,8 +29,18 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
       <p className="acw-tier-body">{md(item.body)}</p>
       {tier.period === "none" ? (
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
+      ) : salesOpen ? (
+        <a
+          className="acw-button"
+          href={`/api/pay/checkout?plan=${tier.id}`}
+          data-shipsite-checkout
+          data-product={tier.id}
+        >
+          {tier.period === "once"
+            ? `Get ${tier.name} — ${usd(tier.price)} once`
+            : `Buy ${tier.name} — ${usd(tier.price)} ${tier.period === "year" ? "a year" : "a month"}`}
+        </a>
       ) : (
-        // The site launches free first: no checkout link is rendered (or written) until payments are turned on.
         <p className="acw-tier-note">{NOT_ON_SALE}</p>
       )}
     </article>
@@ -72,10 +82,11 @@ export default function PricingPage({ content, config }: { content: PageContent;
                   annual={fam.annual}
                   flag={it.title === "Pro" ? s.pricingRecommended : undefined}
                   note={NOT_ON_SALE}
+                  salesOpen={config.publicSalesAllowed === true}
                 />
               );
             }
-            return tier ? <PlanCard key={it.title} item={it} tier={tier} /> : null;
+            return tier ? <PlanCard key={it.title} item={it} tier={tier} salesOpen={config.publicSalesAllowed === true} /> : null;
           })}
         </div>
         <WeekResults />

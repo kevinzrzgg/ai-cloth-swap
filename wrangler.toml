@@ -20,6 +20,7 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 SHIPSITE_PROJECT_ID = "prj_88618ba7-363"
+WAFFO_STORE_ID = "STO_0vGeUSphCC08EMy1eUyIqO"
 NEXT_PUBLIC_SITE_URL = "https://prj-88618ba7-363-ai-cloth-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 SHIPSITE_PROJECT_ID = "prj_88618ba7-363"
+WAFFO_STORE_ID = "STO_0vGeUSphCC08EMy1eUyIqO"
 NEXT_PUBLIC_SITE_URL = "https://prj-88618ba7-363-ai-cloth-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -62,6 +64,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_88618ba7-363"
+WAFFO_STORE_ID = "STO_0vGeUSphCC08EMy1eUyIqO"
 NEXT_PUBLIC_SITE_URL = "https://aiclothswap.org"
 SHIPSITE_ENVIRONMENT = "production"
 
