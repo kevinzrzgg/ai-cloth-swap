@@ -6,7 +6,7 @@
 // keys are picked by the environment the Worker runs in, never by which are present.
 // Waffo signs every webhook with its own per-environment key pair, which the SDK
 // carries built in, so webhook verification needs no stored secret.
-import { WaffoPancake, Environment, verifyWebhook } from "@waffo/pancake-ts";
+import { WaffoPancake, Environment, CouponDiscountType, CouponDuration, verifyWebhook } from "@waffo/pancake-ts";
 import { json, error, nowIso } from "./api.mjs";
 import { sessionOf } from "./auth.mjs";
 
@@ -61,7 +61,7 @@ async function gql(client, query, variables) {
 
 // Products of this site, keyed by their shipsite_tier_id tag. Looked up from the store
 // by tag (a product made before carries the same tags), cached for a minute.
-const PRODUCT_QUERY = `query($store: ID!) {
+const PRODUCT_QUERY = `query($store: String!) {
   store(id: $store) {
     id
     subscriptionProducts { id name status metadata prices }
@@ -70,6 +70,8 @@ const PRODUCT_QUERY = `query($store: ID!) {
 }`;
 const PRODUCT_TTL = 60000;
 let productCache = null;
+const safeJson = (text) => { try { return JSON.parse(text); } catch { return {}; } };
+
 async function productsOf(env) {
   const storeId = env.WAFFO_STORE_ID;
   const cfg = payEnv(env);
@@ -81,8 +83,9 @@ async function productsOf(env) {
   const store = data.store ?? {};
   const map = {};
   for (const product of [...(store.subscriptionProducts ?? []), ...(store.onetimeProducts ?? [])]) {
-    const meta = product?.metadata ?? {};
-    if (meta.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta.shipsite_tier_id && !map[meta.shipsite_tier_id]) {
+    const meta = typeof product?.metadata === "string" ? safeJson(product.metadata) : product?.metadata ?? {};
+    // Only active products are charged with: an archived duplicate must never answer a tier.
+    if (product.status === "active" && meta.shipsite_project_id === env.SHIPSITE_PROJECT_ID && meta.shipsite_tier_id && !map[meta.shipsite_tier_id]) {
       map[meta.shipsite_tier_id] = product.id;
     }
   }
@@ -94,31 +97,34 @@ async function productsOf(env) {
 // one billing cycle, restricted to a customer's first purchase, applied locked to the
 // checkout session. Made once per environment (test on the preview, live in production)
 // with an idempotency key; an already-made coupon answers the same id.
-const INTRO_OFF = 5; // $7 first month charged as $2
+// $7 first month charged as $2, off the Pro product only.
+const INTRO_OFF = "5.00";
+const INTRO_CODE = "PRO-FIRST-MONTH-2";
 let introCouponCache = null;
-async function introCouponOf(env) {
+async function introCouponOf(env, productId) {
   if (!TIERS.pro.intro) return null;
   const cfg = payEnv(env);
   if (!cfg) return null;
   const key = `${cfg.merchantId}:${cfg.environment}`;
-  if (introCouponCache && introCouponCache.key === key) return introCouponCache.id;
+  if (introCouponCache && introCouponCache.key === key) return introCouponCache.code;
   const client = clientOf(env);
   try {
     const coupon = await client.coupons.create(
       {
+        storeId: env.WAFFO_STORE_ID,
         name: "AI Cloth Swap — Pro first month $2",
-        discountType: "fixed",
-        discountValue: INTRO_OFF,
-        currency: "USD",
-        duration: "once",
-        maxRedemptionsPerCustomer: 1,
-        metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "", shipsite_tier_id: "pro", shipsite_intro: "pro-first-month" },
+        discount: { type: CouponDiscountType.FixedAmount, amountOff: { USD: INTRO_OFF } },
+        duration: CouponDuration.Once,
+        productIds: productId ? [productId] : undefined,
+        // First-time customers only: the checkout applies the promotion code, whose
+        // per-customer limit is one, so a buyer who cancels cannot get it again.
+        promotionCodes: [{ code: INTRO_CODE, restrictions: { perCustomerLimit: 1 } }],
       },
       { idempotencyKey: `shipsite-pro-intro-${env.SHIPSITE_PROJECT_ID ?? "site"}` },
     );
     if (coupon?.id) {
-      introCouponCache = { key, id: coupon.id };
-      return coupon.id;
+      introCouponCache = { key, code: INTRO_CODE };
+      return INTRO_CODE;
     }
   } catch (thrown) {
     console.error(`shipsite-intro-coupon ${String(thrown?.message ?? thrown).slice(0, 200)}`);
@@ -132,9 +138,9 @@ export function plans() {
     free: { id: "free", name: "Free", price: 0, perMonth: null, unit: "in-browser swaps", note: "Free in-browser swaps, no account" },
     tiers: [
       { ...TIERS.pro, checkout: true },
-      { ...TIERS.pro, id: "pro-annual", name: "Pro annual", priceUsd: TIERS.pro.annual ?? 70, checkout: true },
+      { ...TIERS["pro-annual"], checkout: true },
       { ...TIERS.studio, checkout: true },
-      { ...TIERS.studio, id: "studio-annual", name: "Studio annual", priceUsd: 190, checkout: true },
+      { ...TIERS["studio-annual"], checkout: true },
       { ...TIERS.pack, checkout: true },
     ],
     salesOpen: true,
@@ -217,12 +223,14 @@ export async function handlePayApi(request, env, url, pathname, method) {
         shipsite_account_email: session.email,
       },
       orderMerchantExternalId: `shipsite:${session.email}`.slice(0, 128),
+      // The buyer identity the billing portal later reads this order's plan under.
+      buyerIdentity: session.email,
     };
     if (tierInfo.intro) {
-      const couponId = await introCouponOf(env);
-      if (couponId) params.couponId = couponId;
+      const promoCode = await introCouponOf(env, productId);
+      if (promoCode) params.promotionCode = promoCode;
     }
-    const checkout = await client.checkout.createSession(params);
+    const checkout = await client.checkout.authenticated.create(params);
     if (!checkout?.checkoutUrl) return error(502, "checkout_failed", "The payment page could not be opened.");
     return new Response(null, { status: 303, headers: { Location: checkout.checkoutUrl } });
   }
@@ -249,8 +257,10 @@ export async function handlePayApi(request, env, url, pathname, method) {
     if (!account?.tier_id) return error(404, "no_subscription", "No active subscription found.");
     const client = clientOf(env);
     const portal = await client.auth.createCustomerPortalLink({
-      orderId: account.customer_id,
-      returnUrl: new URL("/pricing/", url.origin).href,
+      storeId: env.WAFFO_STORE_ID,
+      // The same buyer identity the checkout session carried, so the portal
+      // shows the orders placed under it.
+      buyerIdentity: session.email,
     });
     if (!portal?.portalUrl) return error(502, "portal_failed", "The billing portal could not be opened.");
     return new Response(null, { status: 303, headers: { Location: portal.portalUrl } });

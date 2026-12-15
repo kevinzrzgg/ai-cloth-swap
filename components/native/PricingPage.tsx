@@ -11,7 +11,6 @@ import WeekResults from "@/components/site/WeekResults";
 import PaidPlanCard from "@/components/native/PaidPlanCard";
 
 const PERIOD: Record<Tier["period"], string> = { none: "forever", month: "a month", year: "a month", once: "once" };
-const NOT_ON_SALE = "Not on sale yet.";
 const BY_TITLE: Record<string, Tier> = Object.fromEntries(TIERS.filter((t) => t.period === "none" || t.period === "once").map((t) => [t.name, t]));
 const family = (id: string) => ({
   monthly: TIERS.find((t) => t.id === id),
@@ -30,8 +29,9 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
       {tier.period === "none" ? (
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
       ) : (
-        // The site launches free first: no checkout link is rendered (or written) until payments are turned on.
-        <p className="acw-tier-note">{NOT_ON_SALE}</p>
+        <a className="acw-button" href={`/api/pay/checkout?plan=${tier.id}`} data-shipsite-checkout data-product={tier.id}>
+          Get {item.title} — {usd(tier.price)} once
+        </a>
       )}
     </article>
   );
@@ -71,7 +71,6 @@ export default function PricingPage({ content, config }: { content: PageContent;
                   monthly={fam.monthly}
                   annual={fam.annual}
                   flag={it.title === "Pro" ? s.pricingRecommended : undefined}
-                  note={NOT_ON_SALE}
                 />
               );
             }

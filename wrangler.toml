@@ -22,6 +22,7 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_88618ba7-363"
 NEXT_PUBLIC_SITE_URL = "https://prj-88618ba7-363-ai-cloth-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+WAFFO_STORE_ID = "STO_0vGeUSphCC08EMy1eUyIqO"
 
 [env.preview]
 name = "ai-cloth-swap-preview"
@@ -43,6 +44,7 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_88618ba7-363"
 NEXT_PUBLIC_SITE_URL = "https://prj-88618ba7-363-ai-cloth-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+WAFFO_STORE_ID = "STO_0vGeUSphCC08EMy1eUyIqO"
 
 [env.production]
 name = "ai-cloth-swap"
@@ -64,6 +66,7 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_88618ba7-363"
 NEXT_PUBLIC_SITE_URL = "https://aiclothswap.org"
 SHIPSITE_ENVIRONMENT = "production"
+WAFFO_STORE_ID = "STO_0vGeUSphCC08EMy1eUyIqO"
 
 # AI Cloth Swap: one database, bucket and rate-limit store per environment (QA's test rows never reach visitors' data).
 [[env.preview.d1_databases]]
