@@ -28,7 +28,7 @@ async function stripe(env, method, path, form) {
 export function plans() {
   return {
     project: null,
-    free: { id: "free", name: "Free", price: 0, perMonth: null, unit: "in-browser swaps", note: "Unlimited in the browser, no account" },
+    free: { id: "free", name: "Free", price: 0, perMonth: null, unit: "in-browser swaps", note: "Free in-browser swaps, no account" },
     tiers: [
       { ...TIERS.pro, period: "month", priceUsd: TIERS.pro.monthly, checkout: true },
       { ...TIERS.pro, id: "pro-annual", period: "year", priceUsd: TIERS.pro.annual, perMonth: Math.round(TIERS.pro.annual / 12 * 100) / 100, checkout: true },
