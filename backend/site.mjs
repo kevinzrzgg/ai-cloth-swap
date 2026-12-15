@@ -55,5 +55,17 @@ export async function handleSiteApi(request, env, pathname, method) {
     }
     return json({ ok: true, stored: events.length }, 201);
   }
+  // Trust beside the offer: this week's real finished swaps, counted from the same
+  // events the tool itself reports (orq: show the last-7-days real results). The page
+  // hides a zero count — a number is proof only when one exists — so the endpoint
+  // answers honestly and the display decides.
+  if (pathname === "/api/_site/stats/weekly" && method === "GET") {
+    const headers = { "Cache-Control": "public, max-age=60" };
+    if (!env.DB) return json({ results: 0, windowDays: 7 }, 200, headers);
+    const since = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+    const row = await env.DB.prepare("SELECT COUNT(*) AS results FROM shipsite_events WHERE name = 'task_complete' AND occurred_at > ?")
+      .bind(since).first();
+    return json({ results: row?.results ?? 0, windowDays: 7 }, 200, headers);
+  }
   return error(404, "not_found", "No such API route.");
 }

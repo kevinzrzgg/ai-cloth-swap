@@ -7,6 +7,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { md } from "@/components/site/copy";
 import { Faq, DataTable, BackToTool, type Item } from "@/components/site/primitives";
+import WeekResults from "@/components/site/WeekResults";
 
 const PERIOD: Record<Tier["period"], string> = { none: "forever", month: "a month", year: "a month", once: "once" };
 const RECOMMENDED = "pro-annual";
@@ -62,6 +63,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
             return tier ? <PlanCard key={it.title} item={it} tier={tier} recommended={s.pricingRecommended} /> : null;
           })}
         </div>
+        <WeekResults />
       </Section>
       {table?.rows?.length ? (
         <Section id="comparison" title={comparison?.title ?? "Comparison"} lead={md(comparison?.body ?? "")} band>
