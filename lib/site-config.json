@@ -957,18 +957,18 @@
   ],
   "footerNote": "AI Cloth Swap is an independent site run by its owner. The free tool runs on your device; paid cloud results are made on the site's server. Questions: the contact page or the email address above.",
   "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-EPPJKGJFWQ",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "aiclothswap.org"
-    }
-  },
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-EPPJKGJFWQ",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aiclothswap.org"
+    }
   }
 }

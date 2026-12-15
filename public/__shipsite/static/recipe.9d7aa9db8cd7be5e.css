@@ -15,7 +15,7 @@ a:hover{color:var(--accent)}
 button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);box-shadow:none;font-weight:600;transition:background-color .15s ease-in-out,transform .15s ease-in-out}
 button.ss-primary:hover{background:#FFD978}
 button.ss-primary:active{background:#E2B03E;transform:scale(.98)}
-button.ss-primary[aria-disabled="true"],button.ss-primary:disabled{background:rgba(244,197,83,.45);border:2px solid var(--accent);color:var(--text);opacity:1;cursor:not-allowed}
+button.ss-primary[aria-disabled="true"],button.ss-primary:disabled{background:var(--surface-alt);border:2px dashed var(--line);color:var(--muted);opacity:1;cursor:not-allowed}
 [role=alert]{color:var(--color-danger)}
 input[type=range]{appearance:none;background:transparent;accent-color:var(--accent)}
 input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--surface-alt);border:1px solid var(--line);border-radius:6px}

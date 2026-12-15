@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro",
-          "body": "$7 a month — $2 for your first month if you are new. 20 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos. Pay yearly instead at $70 and save 17%."
+          "body": "20 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos. Pay yearly instead at $70."
         },
         {
           "title": "Studio",
-          "body": "$19 a month. 60 cloud results a month from the same stronger cloud model, for a studio or shop that fits garments in volume. Pay yearly instead at $190 and save 17%."
+          "body": "$19 a month. 60 cloud results a month from the same stronger cloud model, for a studio or shop that fits garments in volume. Pay yearly instead at $190."
         },
         {
           "title": "Credit pack",
@@ -74,7 +74,7 @@
     },
     {
       "question": "How does the $2 first month work?",
-      "answer": "Your first month of Pro costs $2 and renews at $7 a month afterwards. The offer is for first-time customers only, and cancelling from your account stops the next charge."
+      "answer": "Your first month runs at the intro price shown on the Pro card, and the plan renews at its regular monthly price afterwards. The offer is for first-time customers only, and cancelling from your account stops the next charge."
     },
     {
       "question": "Can I buy a credit pack while subscribed?",
