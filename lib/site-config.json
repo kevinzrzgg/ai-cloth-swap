@@ -845,9 +845,9 @@
       "Given a person photo and a garment image, fit the garment onto the person's clothing area in the browser, keeping face, pose and background unchanged, and show it beside the original."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -956,13 +956,6 @@
     }
   ],
   "footerNote": "AI Cloth Swap is an independent site run by its owner. The free tool runs on your device; paid cloud results are made on the site's server. Questions: the contact page or the email address above.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-EPPJKGJFWQ",
     "plausible": {

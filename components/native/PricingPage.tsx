@@ -28,9 +28,10 @@ function PlanCard({ item, tier, recommended }: { item: Item; tier: Tier; recomme
       {tier.id === "free" ? (
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
       ) : (
-        // The site launches free first: no checkout link is rendered (or written) until payments are turned on.
-        
-        <p className="acw-tier-note">Not on sale yet.</p>
+        // The paid CTA leads with the price the buyer pays (owner, conversion step 4), and buys exactly this tier.
+        <a className="acw-button" href={`/api/pay/checkout?plan=${tier.id}`} data-shipsite-checkout data-product={tier.id} rel="nofollow">
+          {tier.period === "once" ? `Get ${item.title} — ${usd(tier.price)} once` : `Get ${item.title} — ${usd(tier.price)} ${tier.period === "year" ? "a year" : "a month"}`}
+        </a>
       )}
     </article>
   );
