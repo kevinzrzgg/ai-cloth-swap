@@ -346,7 +346,7 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 }
 
 /* Inner pages */
-.acw-page-head h1 { font-size: var(--step-4); line-height: 1.1; }
+.acw-page-head h1 { font-size: var(--step-5); line-height: 1.1; }
 .acw-form { background: var(--surface); border-radius: var(--radius-card, 20px); padding: var(--space-l); display: grid; gap: var(--space-m); }
 .acw-field { display: grid; gap: 0.35rem; }
 .acw-field label { font-weight: 600; }

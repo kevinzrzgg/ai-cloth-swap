@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Add a person photo",
-          "body": "Choose a file or drop it in the Your photo slot: JPEG, PNG or WebP up to 15 MB, scaled to 1600 pixels on the long side."
+          "body": "Choose a file or drop it in the Your photo slot: JPEG, PNG or WebP up to 15 MB, scaled to 1600 pixels on the long side. Video frames and PDFs are not read."
         },
         {
           "title": "Add the garment",
@@ -42,54 +42,19 @@
     {
       "id": "photo-tips",
       "title": "Photos that work well",
-      "body": "The fit is only as good as the two pictures you give it. Virtual try-on research, such as the [public CatVTON demo](https://huggingface.co/spaces/zhengchong/CatVTON), works from the same two inputs, so the same habits apply.",
+      "body": "The fit is only as good as the two pictures you give it. Virtual try-on research, such as the [public CatVTON demo](https://huggingface.co/spaces/zhengchong/CatVTON), works from the same two inputs.",
       "items": [
         {
           "title": "Use a front view",
-          "body": "Stand facing the camera with arms slightly away from the body. A person photo taken from the side or from above makes the garment sit at an odd angle."
-        },
-        {
-          "title": "Show the area the garment covers",
-          "body": "For a jacket, the torso and both arms should be in frame. For a dress or trousers, use a full-length photo."
-        },
-        {
-          "title": "Keep the light even",
-          "body": "Soft daylight without hard shadows lets the tool tell where the old clothing ends and the background begins."
+          "body": "Stand facing the camera with arms slightly away from the body, the area the new garment covers in frame."
         },
         {
           "title": "Give the garment as a flat lay",
-          "body": "Lay the garment flat on a plain surface and photograph it from above, sleeves and hem spread out. A hanger shot or a shop product photo also works."
+          "body": "Lay it flat on a plain surface and photograph it from above, sleeves and hem spread out, with nothing covering it."
         },
         {
-          "title": "One garment per picture",
-          "body": "Do not fold the garment or cover it with hands, hair or another piece. A coat worn open over a jumper in the reference confuses the fit."
-        },
-        {
-          "title": "Prefer a sharp photo",
-          "body": "A small screenshot or a blurry image gives a blurry garment. Use the largest clear copy of each picture you have."
-        }
-      ]
-    },
-    {
-      "id": "uses",
-      "title": "What people use it for",
-      "body": "Most visitors arrive with a photo and one item they are curious about. These are the usual reasons.",
-      "items": [
-        {
-          "title": "Before buying online",
-          "body": "See how a jacket or dress from a shop listing might look on you before you order it."
-        },
-        {
-          "title": "Restyling a photo you have",
-          "body": "Use it as a quick outfit changer on an old selfie to try a different colour, a suit, or a plainer shirt."
-        },
-        {
-          "title": "Small shop pictures",
-          "body": "Put a garment from a flat lay onto a person photo you have the right to use, to preview how it reads on a body."
-        },
-        {
-          "title": "Planning an outfit",
-          "body": "Check whether a coat you own goes with the clothes in another photo before you pack or dress for an event."
+          "title": "Keep the pictures sharp and well lit",
+          "body": "Soft daylight without hard shadows. A small screenshot or a blurry image gives a blurry garment."
         }
       ]
     },
@@ -105,10 +70,6 @@
         {
           "title": "One person, one garment",
           "body": "A photo with two people fits the garment on the most central figure only. Swap one garment per run."
-        },
-        {
-          "title": "Photos only",
-          "body": "JPEG, PNG and WebP up to 15 MB. Video frames and PDFs are not read."
         },
         {
           "title": "Results vary",
@@ -138,7 +99,7 @@
     },
     {
       "question": "How many free swaps do I get?",
-      "answer": "Free swaps in the browser, with no account. Pictures up to 15 MB are scaled to 1600 pixels on the long side and downloaded as PNG."
+      "answer": "Free swaps in the browser, with no account. Pictures are scaled to 1600 pixels on the long side and downloaded as PNG."
     },
     {
       "question": "Can I use the result in my shop or on social media?",
