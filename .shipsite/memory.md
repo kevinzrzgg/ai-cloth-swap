@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-15 · Header sign-in is live: <AccountArea /> renders after the Try-the-tool CTA in SiteChrome's SiteHeader, and lib/site-config.json freeFirstLaunch.deferred no longer lists google_sign_in. — why: Owner asked for a homepage sign-in button (orq_rrqrdjz1iy); Google sign-in is now connected on the Worker (GOOGLE_CLIENT_ID/SECRET bound, /api/auth/config answers {"enabled":true,"methods":["google"],"salesOpen":true}), so the earlier 2026-12-15 deferral no lo (from run_80f975af-a68)
 - 2026-12-10 · 方向「Red dye fitting room」：染红底 #C9365F、白卡、Instrument Serif 标题；唯一签名是两个上传位之间及结果前后对比上的锯齿缝线。首屏工具卡约 430px 高：左两上传位＋主按钮，右结果区，桌面整屏闭环；手机首屏上半部就是「Your photo」上传位。 — why: 首页渲染实测：上传位 300px 高、结果在下方，手机首个操作落到 511px；且渲染已用完，后续修正只能写进文档由工程师执行。 (from run_fcd333cb-4d1)
 
 ## Open issues
