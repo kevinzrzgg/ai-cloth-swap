@@ -7,6 +7,8 @@ import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { Header, Footer } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
+import { TIERS } from "@/lib/pricing-tiers";
 
 type Props = { config: SiteConfig; strings: UiStrings; children: ReactNode };
 
@@ -33,9 +35,17 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
   });
   // The phone menu closes when a link is followed.
   useEffect(() => { setOpen(false); }, [pathname]);
+  const planName = (planId: string) =>
+    TIERS.find((t) => t.id === planId)?.name ?? (planId === "free" ? "Free" : planId.charAt(0).toUpperCase() + planId.slice(1));
   return (
     <Header className="acw-header" brand={<Brand config={config} />} links={links} menuLabel={strings.chromeMenu}
-      actions={<Link className="acw-header-cta" href="/#tool">{strings.chromeTry}</Link>} />
+      actions={
+        <>
+          {/* Sign in with Google / the account menu, from /api/auth/me and /api/auth/config. */}
+          <AccountArea planName={planName} />
+          <Link className="acw-header-cta" href="/#tool">{strings.chromeTry}</Link>
+        </>
+      } />
   );
 }
 

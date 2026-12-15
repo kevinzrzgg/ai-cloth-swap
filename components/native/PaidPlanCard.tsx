@@ -15,6 +15,7 @@ export default function PaidPlanCard({
   annual,
   flag,
   note,
+  salesOpen = false,
 }: {
   title: string;
   body: React.ReactNode;
@@ -22,6 +23,8 @@ export default function PaidPlanCard({
   annual: Tier;
   flag?: string;
   note?: string;
+  /** Sales are open: both period tiers carry their own checkout link (the toggle only switches which one shows). */
+  salesOpen?: boolean;
 }) {
   const [annualOn, setAnnualOn] = useState(false);
   const tier = annualOn ? annual : monthly;
@@ -58,7 +61,30 @@ export default function PaidPlanCard({
         </p>
       ) : null}
       <p className="acw-tier-body">{body}</p>
-      {note ? <p className="acw-tier-note">{note}</p> : null}
+      {salesOpen ? (
+        <div className="acw-tier-buy">
+          <a
+            className="acw-button"
+            href={`/api/pay/checkout?plan=${monthly.id}`}
+            data-shipsite-checkout
+            data-product={monthly.id}
+            style={annualOn ? { display: "none" } : undefined}
+          >
+            Buy {title} — {monthly.intro ? `${usd(monthly.intro.price)} first month, then ${usd(monthly.price)} a month` : `${usd(monthly.price)} a month`}
+          </a>
+          <a
+            className="acw-button"
+            href={`/api/pay/checkout?plan=${annual.id}`}
+            data-shipsite-checkout
+            data-product={annual.id}
+            style={annualOn ? undefined : { display: "none" }}
+          >
+            Buy {title} annual — {usd(annual.price)} a year
+          </a>
+        </div>
+      ) : note ? (
+        <p className="acw-tier-note">{note}</p>
+      ) : null}
     </article>
   );
 }
