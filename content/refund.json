@@ -16,14 +16,14 @@
         },
         {
           "title": "After renewing",
-          "body": "A renewal charge you did not expect can be refunded within 14 days if the new period's results are unused. Cancel first so no further charge follows."
+          "body": "A renewal charge you did not expect can be refunded the same way if the new period's results are unused. Cancel first so no further charge follows."
         }
       ]
     },
     {
       "id": "credit-packs",
       "title": "Credit packs",
-      "body": "A credit pack is refundable within 14 days of purchase while all 5 of its results are unused. A partly used pack is not refundable, and its results never expire so they can be used later."
+      "body": "A credit pack follows the same rule: it is refundable while all 5 of its results are unused. A partly used pack is not refundable, and its results never expire so they can be used later."
     },
     {
       "id": "how-to-ask",

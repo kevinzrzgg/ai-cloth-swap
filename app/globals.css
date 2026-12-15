@@ -317,9 +317,9 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 
 /* ---- inner pages ---- */
 .acw-page-head { padding-block: var(--space-xl) var(--space-l); max-inline-size: var(--ss-measure); }
-.acw-page-head h1 { margin: 0 0 var(--space-s-m); text-wrap: balance; }
+.acw-page-head h1 { margin: 0 0 var(--space-s-m); text-wrap: balance; font-family: "Instrument Serif", Georgia, serif; }
 .acw-page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: 80ch; }
-.acw-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-m); margin-block: var(--space-l); }
+.acw-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: var(--space-m); margin-block: var(--space-l); }
 .acw-tier { position: relative; background: var(--surface); border-radius: var(--radius-card, 20px); padding: var(--space-l); display: flex; flex-direction: column; gap: var(--space-s); }
 .acw-tier-lead { background: #DAF0F2; }
 .acw-tier-lead { position: relative; }

@@ -55,7 +55,7 @@ const primary = {
   toolColourOriginal: "Original colour",
   toolColourShift: "Colour shifted {degrees} degrees",
   homeFaqTitle: "Questions",
-  homeSwapNow: "Swap your clothes now",
+  homeSwapNow: "Add both pictures",
   homeProLine: "Pro cloud swaps from $7 a month",
   homeSeePlans: "See the plans",
   toolPersonTitle: "Your photo",
