@@ -136,6 +136,25 @@ export function httpsRedirectFor(requestUrl) {
   return url.toString();
 }
 
+// - In production the Worker's own workers.dev host is not the site's address:
+//   canonical, sitemap, robots.txt and og:url all take NEXT_PUBLIC_SITE_URL, so
+//   the workers.dev host answers a 301 to the same path and query on the site's
+//   domain (https://aiclothswap.org). The preview and the dev Worker (both
+//   SHIPSITE_ENVIRONMENT=preview) never redirect, and a request that already
+//   arrives on the domain passes through untouched.
+export function workersDevRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const configured = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  if (!configured) return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  if (!url.hostname.toLowerCase().endsWith(".workers.dev")) return null;
+  let target;
+  try { target = new URL(configured); } catch { return null; }
+  if (target.host.toLowerCase() === url.host.toLowerCase()) return null;
+  return `${target.origin}${url.pathname}${url.search}`;
+}
+
 // - A page or crawler request is moved with 301. Any other method (a
 //   webhook or form POST sent to http) gets 308, because a 301 lets the
 //   client resend it as a GET without its body.
@@ -162,6 +181,8 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+    const domainRedirect = workersDevRedirectFor(request.url, env);
+    if (domainRedirect) return new Response(null, { status: 301, headers: { Location: domainRedirect, "Cache-Control": "public, max-age=3600" } });
 		const api = await handleApi(request, env);
 		if (api) return api;
     const secureUrl = httpsRedirectFor(request.url);

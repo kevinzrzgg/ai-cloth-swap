@@ -3,6 +3,7 @@
   "description": "Swap the clothes in your photo in your browser. Add a person photo and a garment image, see the result beside the original and download it.",
   "brandName": "AI Cloth Swap",
   "domain": "ai-cloth-swap.shipsite-preview.dev",
+  "contactEmail": "hello@aiclothswap.org",
   "language": "en",
   "locales": [],
   "routes": [

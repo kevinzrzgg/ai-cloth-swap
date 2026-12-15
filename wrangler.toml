@@ -62,7 +62,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_88618ba7-363"
-NEXT_PUBLIC_SITE_URL = "https://prj-88618ba7-363-ai-cloth-swap.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://aiclothswap.org"
 SHIPSITE_ENVIRONMENT = "production"
 
 # AI Cloth Swap: one database, bucket and rate-limit store per environment (QA's test rows never reach visitors' data).
