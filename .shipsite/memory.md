@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-10 · 方向「Red dye fitting room」：染红底 #C9365F、白卡、Instrument Serif 标题；唯一签名是两个上传位之间及结果前后对比上的锯齿缝线。首屏工具卡约 430px 高：左两上传位＋主按钮，右结果区，桌面整屏闭环；手机首屏上半部就是「Your photo」上传位。 — why: 首页渲染实测：上传位 300px 高、结果在下方，手机首个操作落到 511px；且渲染已用完，后续修正只能写进文档由工程师执行。 (from run_fcd333cb-4d1)
 
 ## Open issues
+- 2026-12-15 · Cloudflare zone aiclothswap.org added 2026-XX pending; nameservers aleena.ns.cloudflare.com and alex.ns.cloudflare.com must be set at the registrar by the owner; no Workers route/DNS/Email Routing/NEXT_PUBLIC_SITE_URL ch — why: Task run found no existing zone and created it (id fea5f87599d7c014f68fa7a81824d848); instruction forbids any other domain setup until the zone is active. (from run_088279ee-279)
 - 2026-12-10 · 站点事实表把付费额度写成「20 cloud songs」「5 cloud songs」，是模板残留；冻结文案与设计都写作 cloud swaps（Pro $7/月 20 次、年付 $70、一次性包 $3.99 五次），数字不变，站长需把事实表用词改正。 — why: 事实表与冻结文案的用词不一致，构建检查按事实表逐页核对时会误判。 (from run_4437ca63-d49)
 - 2026-12-10 · 首页渲染（run 本轮）量到并已写进文档、待工程师执行：手机上「Remove」链接触发横向滚动、主按钮落到 984px、结果在 1481px；桌面 Remove 被缝线盖住、对比缝线手柄被裁 4px、上传位缺拖拽经过态、对比滑块缺可见数值。 — why: render_draft 的 measured_broken 实测；本设计只有一次渲染，修正只能由工程师按 variant_defaults.tool 和 visual_recipe 执行，构建检查复测。 (from run_4437ca63-d49)
 - 2026-12-10 · 首页渲染实测（2026-12-10）：手机端页眉链接溢出、未就绪主按钮对比不足、缺错误态。设计文档已改为手机菜单抽屉、上传位上下叠放、白底描边的未就绪按钮和上传位/结果区的错误态；工程师按文档执行并让构建检查复测。 — why: render_draft 的 measured_broken 在 390 宽下报横向滚动、首个操作在 494px、主按钮 2.8:1；本设计只有一次渲染，修正只能写进文档。 (from run_9ce1cf85-0eb)
