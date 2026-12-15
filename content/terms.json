@@ -1,0 +1,52 @@
+{
+  "title": "Terms of Service | AI Cloth Swap",
+  "description": "The terms for using AI Cloth Swap: acceptable use of the photo tool and paid plans, what the site is not responsible for, refunds, and how to get in touch.",
+  "h1": "AI Cloth Swap terms of service",
+  "heroText": "By using the [tool](/) or buying a plan you accept these terms. AI Cloth Swap is an independent site run by its owner and is not affiliated with any clothing brand, model provider or payment company it names.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "The tool is for trying a garment on a photo you have the right to use.",
+      "items": [
+        {
+          "title": "Photos you may use",
+          "body": "Use photos of yourself or of people who agreed, and garments you own or may show. Do not upload images you have no right to."
+        },
+        {
+          "title": "What is not allowed",
+          "body": "No attempt to overload the service, to get around paying for cloud results, or to use the tool to misrepresent a real product or person."
+        }
+      ]
+    },
+    {
+      "id": "your-account-and-plan",
+      "title": "Your account and plan",
+      "body": "A paid plan renews on the period shown on the [pricing page](/pricing/) until you cancel. You are responsible for keeping your sign-in private and for the charges on your plan."
+    },
+    {
+      "id": "results-and-liability",
+      "title": "Results and liability",
+      "body": "Results are provided as they come out of the tool: a garment may fit imperfectly, and the site does not promise any particular picture. To the extent the law allows, the site is not liable for losses arising from how you use a result."
+    },
+    {
+      "id": "refunds-and-changes",
+      "title": "Refunds and changes",
+      "body": "Refunds follow the rules on the [refund page](/refund/). These terms may be updated, and the current version is always the one published on this page. Questions go through the [contact page](/contact/). See also the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI Cloth Swap terms of service",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Cloth Swap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Cloth Swap"
+    }
+  }
+}
