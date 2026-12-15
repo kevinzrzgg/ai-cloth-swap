@@ -332,7 +332,7 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-tier-body ul, .acw-tier-body ol { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.4rem; }
 .acw-tier .acw-button { justify-content: center; margin-top: var(--space-s); }
 .acw-list { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: var(--space-s-m); max-width: 85ch; }
-.acw-contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-l); }
+.acw-contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-l); align-items: start; }
 .acw-dl { margin: var(--space-m) 0 0; display: grid; gap: var(--space-s-m); max-width: 85ch; }
 .acw-dl dt { font-weight: 600; }
 .acw-dl dd { margin: 0.15rem 0 0; color: var(--text-muted); }
