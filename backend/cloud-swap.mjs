@@ -1,23 +1,10 @@
 // The paid cloud lane: an AI garment swap on Replicate, metered per signed-in buyer.
 import { json, error, newId, nowIso } from "./api.mjs";
 import { sessionOf } from "./auth.mjs";
+import { allowance, spendCredit } from "./pay.mjs";
 
-const LIMITS = { pro: 20, "pro-annual": 20, pack: 5 };
 const MAX_BYTES = 8 * 1024 * 1024;
 const KEEP_DAYS = 7;
-
-async function allowance(env, email) {
-  if (!env.DB) return { tier: "free", left: 0, used: 0, limit: 0 };
-  const account = await env.DB.prepare("SELECT tier_id FROM shipsite_accounts WHERE email = ? AND status IN ('active','paid') ORDER BY period_end DESC LIMIT 1").bind(email).first();
-  const tier = account?.tier_id ?? "free";
-  const since = new Date(); since.setUTCDate(1); since.setUTCHours(0, 0, 0, 0);
-  const row = tier === "pack"
-    ? await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_cloud_swaps WHERE customer_id = ? AND status IN ('running','succeeded')").bind(email).first()
-    : await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_cloud_swaps WHERE customer_id = ? AND status IN ('running','succeeded') AND created_at >= ?").bind(email, since.toISOString()).first();
-  const used = row?.n ?? 0;
-  const limit = LIMITS[tier] ?? 0;
-  return { tier, used, limit, left: Math.max(0, limit - used) };
-}
 
 export async function handleCloudSwap(request, env, url, pathname, method) {
   const show = pathname.match(/^\/api\/tool\/cloud-swap\/([A-Za-z0-9_\-]+)(\/image)?$/);
@@ -63,8 +50,9 @@ export async function handleCloudSwap(request, env, url, pathname, method) {
       const bytes = new Uint8Array(await image.arrayBuffer());
       if (bytes.length > 8 * 1024 * 1024) throw new Error("image_too_large");
       const b64 = btoa(String.fromCharCode(...chunkBytes(bytes)));
-      await env.DB.batch(insertImageParts(id, b64));
+      await env.DB.batch(insertImageParts(env.DB, id, b64));
       await env.DB.prepare("UPDATE shipsite_cloud_swaps SET status = 'succeeded', object_key = ? WHERE id = ?").bind(`d1:${id}`, id).run();
+      await spendCredit(env, session.email);
       return json({ id, status: "succeeded", imageUrl: `/api/tool/cloud-swap/${id}/image`, left: left.left - 1 }, 201);
     } catch (thrown) {
       await env.DB.prepare("UPDATE shipsite_cloud_swaps SET status = 'failed', error = ? WHERE id = ?").bind(String(thrown?.message ?? thrown), id).run();
@@ -96,12 +84,12 @@ function chunkBytes(bytes) {
   return out;
 }
 
-function insertImageParts(id, b64) {
+function insertImageParts(db, id, b64) {
   const size = 900000;
   const stmts = [];
   for (let i = 0, part = 0; i < b64.length; i += size, part++) {
     stmts.push(
-      env.DB.prepare("INSERT INTO shipsite_swap_images (swap_id, part, data) VALUES (?, ?, ?)").bind(id, part, b64.slice(i, i + size)),
+      db.prepare("INSERT INTO shipsite_swap_images (swap_id, part, data) VALUES (?, ?, ?)").bind(id, part, b64.slice(i, i + size)),
     );
   }
   return stmts;

@@ -38,7 +38,11 @@ export async function handleAuthApi(request, env, url, pathname, method) {
   }
   if (pathname === "/api/auth/google/start" && method === "GET") {
     if (!connected(env)) return error(503, "sign_in_not_connected", "Sign-in is not connected yet.");
-    const state = newId("st_");
+    // The destination the visitor chose rides in the state so the registered redirect_uri
+    // (a fixed path, no query) keeps matching; the callback restores it after sign-in.
+    const rawNext = url.searchParams.get("next") ?? "/";
+    const safeNext = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
+    const state = newId("st_") + "|" + safeNext;
     const redirect = new URL("/api/auth/google/callback", url.origin).href;
     const target = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     target.search = new URLSearchParams({
@@ -69,7 +73,11 @@ export async function handleAuthApi(request, env, url, pathname, method) {
       await env.DB.prepare("INSERT INTO shipsite_sessions (id, email, name, created_at, expires_at) VALUES (?, ?, ?, ?, ?)")
         .bind(id, claims.email, claims.name ?? "", nowIso(), new Date(Date.now() + 30 * DAY).toISOString()).run();
     }
-    const headers = { "Set-Cookie": `${COOKIE}=${id}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * DAY / 1000}`, Location: "/" , "Content-Type": "text/html; charset=utf-8"};
+    // Land the visitor where they were headed (a paid-plan checkout link, most often).
+    const stateParts = (url.searchParams.get("state") ?? "").split("|");
+    const rawNext = stateParts[1] ?? "/";
+    const safeNext = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
+    const headers = { "Set-Cookie": `${COOKIE}=${id}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * DAY / 1000}`, Location: safeNext, "Content-Type": "text/html; charset=utf-8"};
     return new Response('<!doctype html><meta http-equiv="refresh" content="0;url=/"><p>Signed in.</p>', { status: 303, headers });
   }
   return error(404, "not_found", "No such API route.");

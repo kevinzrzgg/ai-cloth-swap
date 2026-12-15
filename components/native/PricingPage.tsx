@@ -1,40 +1,35 @@
-import Link from "next/link";
 import { Container, Section } from "@/components/Layout";
 import { SiteShell } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { TIERS, usd, type Tier } from "@/lib/pricing-tiers";
 import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { md } from "@/components/site/copy";
-import { Faq, DataTable, BackToTool, type Item } from "@/components/site/primitives";
+import { Faq, DataTable, BackToTool } from "@/components/site/primitives";
 import WeekResults from "@/components/site/WeekResults";
+import PlanCard, { type PlanState } from "@/components/site/PlanCard";
 
-const PERIOD: Record<Tier["period"], string> = { none: "forever", month: "a month", year: "a month", once: "once" };
-const RECOMMENDED = "pro-annual";
-const BY_TITLE: Record<string, Tier> = Object.fromEntries(TIERS.map((t) => [t.name === "Credit pack" ? "Credit pack" : t.id === "pro-annual" ? "Pro (yearly)" : t.name, t]));
+/** The contract's highlighted tier: Pro, the entry offer's own card. */
+const RECOMMENDED = "pro";
 
-function PlanCard({ item, tier, recommended }: { item: Item; tier: Tier; recommended: string }) {
-  const price = tier.period === "year" ? `$${(tier.price / 12).toFixed(2)}` : usd(tier.price);
-  const lead = tier.id === RECOMMENDED;
-  return (
-    <article className={`acw-tier${lead ? " acw-tier-lead" : ""}`} data-shipsite-tier={tier.id}>
-      {lead ? <p className="acw-tier-flag">{recommended}</p> : null}
-      <h3>{item.title}</h3>
-      <p className="acw-tier-price">
-        <span className="acw-tier-amount">{price}</span>
-        <span> / {PERIOD[tier.period]}</span>
-      </p>
-      <p className="acw-tier-body">{md(item.body)}</p>
-      {tier.id === "free" ? (
-        <Link className="acw-button" href="/#tool">Use the free tool</Link>
-      ) : (
-        // The site launches free first: no checkout link is rendered (or written) until payments are turned on.
-        
-        <p className="acw-tier-note">Not on sale yet.</p>
-      )}
-    </article>
-  );
-}
+/** Each card's billing states, from the pricing contract: the headline price is what the buyer pays today. */
+const CARDS: Record<string, PlanState[]> = {
+  free: [
+    { period: "none", amount: "$0", per: "forever", cta: "Use the free tool", href: "/#tool" },
+  ],
+  pro: [
+    { period: "month", amount: "$2", per: "first month", was: "$7", note: "then $7 a month", cta: "Get Pro — $2 first month", plan: "pro", offer: "pro-intro", save: "Save $5 on your first month." },
+    { period: "year", amount: "$5.83", per: "a month", note: "billed $70 a year", cta: "Get Pro — $70 a year", plan: "pro-annual", offer: "pro-annual", save: "Save $14 a year compared to monthly." },
+  ],
+  studio: [
+    { period: "month", amount: "$19", per: "a month", cta: "Get Studio — $19 a month", plan: "studio", offer: "studio", save: "No difference compared to monthly." },
+    { period: "year", amount: "$15.83", per: "a month", note: "billed $190 a year", cta: "Get Studio — $190 a year", plan: "studio-annual", offer: "studio-annual", save: "Save $38 a year compared to monthly." },
+  ],
+  pack: [
+    { period: "once", amount: "$3.99", per: "once", cta: "Buy the credit pack — $3.99", plan: "pack", offer: "pack", save: "Pay once: nothing renews." },
+  ],
+};
+
+const CARD_ID: Record<string, string> = { Free: "free", Pro: "pro", Studio: "studio", "Credit pack": "pack" };
 
 export default function PricingPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const s = uiStringsFor(config.language);
@@ -43,13 +38,6 @@ export default function PricingPage({ content, config }: { content: PageContent;
   const comparison = sections.find((x) => x.table);
   const table = comparison?.table as { caption?: string; columns?: string[]; rows?: { cells: string[] }[] } | undefined;
   const rest = sections.filter((x) => x !== plans && x !== comparison);
-  const columns = table?.columns ?? [];
-  const rows = [
-    ...(table?.rows ?? []).map((r) => r.cells),
-    ["Cloud results", "None", "20 a month", "20 a month", "5, never expire"],
-    ["Account needed", "No", "Google sign-in", "Google sign-in", "Google sign-in"],
-    ["Renews", "Never", "Every month", "Every year", "Never"],
-  ];
   return (
     <SiteShell config={config} strings={s}>
       <Container className="acw-page-head">
@@ -59,15 +47,28 @@ export default function PricingPage({ content, config }: { content: PageContent;
       <Section id="plans" title={plans?.title ?? "Plans"} lead={md(plans?.body ?? "")} className="acw-plans">
         <div className="acw-tiers">
           {(plans?.items ?? []).map((it) => {
-            const tier = BY_TITLE[it.title];
-            return tier ? <PlanCard key={it.title} item={it} tier={tier} recommended={s.pricingRecommended} /> : null;
+            const id = CARD_ID[it.title];
+            const states = id ? CARDS[id] : undefined;
+            return id && states ? (
+              <PlanCard
+                key={it.title}
+                title={it.title}
+                tierId={id}
+                lead={id === RECOMMENDED}
+                flag={s.pricingRecommended}
+                body={md(it.body)}
+                states={states}
+                words={{ monthly: "Monthly", annual: "Annual", billingLabel: "Billing period" }}
+              />
+            ) : null;
           })}
         </div>
+        <p className="acw-trust">Checkout is run by Waffo with your Google sign-in; every price above is what checkout charges, and you can cancel from your account.</p>
         <WeekResults />
       </Section>
       {table?.rows?.length ? (
         <Section id="comparison" title={comparison?.title ?? "Comparison"} lead={md(comparison?.body ?? "")} band>
-          <DataTable caption={table.caption ?? "Plan differences"} columns={columns} rows={rows} />
+          <DataTable caption={table.caption ?? "Plan differences"} columns={table.columns ?? []} rows={(table.rows ?? []).map((r) => r.cells)} />
         </Section>
       ) : null}
       {rest.map((sec) => (

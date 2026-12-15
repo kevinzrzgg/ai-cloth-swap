@@ -4,11 +4,11 @@
    colours, type, controls and the stitched seam are the site's own. */
 
 :root {
-  --stitch: #F4C553;
-  --ink-on-light: #10262A;
-  --ground-deep: #082F35;
-  --slot: #104F58;
-  --fill-light: #BFE0E3;
+  --stitch: #F7CE5B;
+  --ink-on-light: #2B1220;
+  --ground-deep: #3A0D1C;
+  --slot: #3A0D1C;
+  --fill-light: #FBEDEF;
 }
 
 html { scroll-behavior: smooth; }
@@ -34,25 +34,25 @@ main { display: block; }
 .acw-brand {
   display: inline-flex; align-items: center; gap: 0.6rem;
   font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-2); line-height: 1;
-  text-decoration: none; white-space: nowrap;
+  color: #FFFFFF; text-decoration: none; white-space: nowrap;
 }
-.acw-brand:hover { color: var(--accent); }
+.acw-brand:hover { color: var(--stitch); }
 .acw-brand img { border-radius: 8px; }
 .ss-header-nav { display: flex; flex-wrap: wrap; gap: 0 0.25rem; align-items: center; }
 .acw-header .ss-nav-link {
   display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 0.85rem;
-  color: var(--text); text-decoration: none; font-weight: 500; border-radius: var(--radius-control);
+  color: #FFFFFF; text-decoration: none; font-weight: 500; border-radius: var(--radius-control);
   transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
 }
 .acw-header .ss-nav-link:hover { background: var(--surface-alt); color: var(--accent); }
-.acw-header .ss-nav-link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.acw-header .ss-nav-link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--stitch); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .acw-header .ss-header-menu summary {
   display: inline-flex; align-items: center; justify-content: center;
   inline-size: 44px; block-size: 44px; border-radius: var(--radius-control);
-  border: 2px solid var(--line); cursor: pointer; list-style: none;
+  border: 2px solid rgb(255 255 255 / 0.6); color: #FFFFFF; cursor: pointer; list-style: none;
 }
 .acw-header .ss-header-menu summary::-webkit-details-marker { display: none; }
-.acw-header .ss-header-menu summary:hover { border-color: var(--accent); color: var(--accent); }
+.acw-header .ss-header-menu summary:hover { border-color: var(--stitch); color: var(--stitch); }
 .acw-header .ss-header-drawer {
   background: var(--surface); border-radius: var(--radius-control); padding: 0.5rem;
   box-shadow: 0 14px 36px rgb(0 0 0 / 0.3);
@@ -61,18 +61,18 @@ main { display: block; }
 .acw-header .ss-header-drawer a:hover { background: var(--surface-alt); }
 .acw-header-cta {
   display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 1.1rem;
-  border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent);
+  border-radius: var(--radius-control); background: var(--stitch); color: var(--ink-on-light);
   font-weight: 600; text-decoration: none; white-space: nowrap;
   transition: background-color 0.15s ease-in-out, transform 0.15s ease-in-out;
 }
-.acw-header-cta:hover { background: #FFD978; color: var(--on-accent); }
-.acw-header-cta:active { background: #E2B03E; transform: scale(0.97); }
+.acw-header-cta:hover { background: #E8BF45; color: var(--ink-on-light); }
+.acw-header-cta:active { background: #D3A62E; transform: scale(0.97); }
 
 /* ---------- hero ---------- */
 .acw-hero { padding-block-start: var(--space-s-m); }
 .acw-hero .ss-hero-head { max-inline-size: var(--ss-feature); text-align: center; margin-inline: auto; display: flex; flex-direction: column; gap: var(--space-xs-m); }
 .acw-hero h1 { font-size: var(--step-5); line-height: 1.05; }
-.acw-hero .ss-hero-lead { margin-inline: auto; max-inline-size: 52ch; color: var(--text); }
+.acw-hero .ss-hero-lead { margin-inline: auto; max-inline-size: 52ch; color: #FFFFFF; }
 .acw-hero .ss-hero-tool { margin-block-start: var(--space-m-l); }
 
 /* ---------- the tool ---------- */
@@ -80,7 +80,7 @@ main { display: block; }
   inline-size: 100%; max-inline-size: var(--ss-feature); margin-inline: auto;
   padding: var(--space-m-l); border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px rgb(191 217 224 / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(58 13 28 / 0.12);
 }
 .acw-tool .ss-tool-body[data-split] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-l-xl); align-items: start; }
 .acw-tool .ss-tool-part { min-inline-size: 0; }
@@ -107,8 +107,8 @@ main { display: block; }
   background: var(--fill-light); color: var(--ink-on-light); font-weight: 600; cursor: pointer;
   transition: background-color 0.15s ease-in-out, transform 0.15s ease-in-out;
 }
-.acw-file:hover { background: #DAF0F2; }
-.acw-file:active { background: #9CCDD2; transform: scale(0.98); }
+.acw-file:hover { background: #F6D8E0; }
+.acw-file:active { background: #ECC3CF; transform: scale(0.98); }
 .acw-input { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .acw-zone:focus-within .acw-file { outline: 3px solid var(--accent); outline-offset: 2px; }
 .acw-thumb {
@@ -140,15 +140,15 @@ main { display: block; }
   background: var(--fill-light); color: var(--ink-on-light); border: 0; font: inherit; font-weight: 600; cursor: pointer;
   transition: background-color 0.15s ease-in-out, transform 0.15s ease-in-out;
 }
-.acw-secondary:hover { background: #DAF0F2; }
-.acw-secondary:active { background: #9CCDD2; transform: scale(0.98); }
+.acw-secondary:hover { background: #F6D8E0; }
+.acw-secondary:active { background: #ECC3CF; transform: scale(0.98); }
 
 .acw-progress { display: flex; flex-direction: column; gap: var(--space-xs-s); margin-block-start: var(--space-xs-m); }
 .acw-progress-title { margin: 0; font-weight: 600; }
-.acw-bar { block-size: 10px; border-radius: 6px; background: var(--slot); overflow: hidden; border: 1px solid var(--line); }
+.acw-bar { block-size: 10px; border-radius: 6px; background: var(--surface-alt); overflow: hidden; border: 1px solid var(--line); }
 .acw-bar > span { display: block; block-size: 100%; inline-size: 0; background: var(--accent); border-radius: 6px; transition: inline-size 0.25s ease-in-out; }
 .acw-stages { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; }
-.acw-stages li { font-size: var(--step--1); padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--slot); color: var(--muted); }
+.acw-stages li { font-size: var(--step--1); padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--surface-alt); color: var(--muted); }
 .acw-stages li[data-stage]::before { content: "○ "; }
 .acw-stages[data-done~="find"] li[data-stage="find"], .acw-stages[data-done~="fit"] li[data-stage="fit"], .acw-stages[data-done~="blend"] li[data-stage="blend"] { background: rgb(244 197 83 / 0.18); color: var(--text); }
 .acw-stages[data-done~="find"] li[data-stage="find"]::before, .acw-stages[data-done~="fit"] li[data-stage="fit"]::before, .acw-stages[data-done~="blend"] li[data-stage="blend"]::before { content: "● "; color: var(--accent); }
@@ -183,7 +183,7 @@ main { display: block; }
 }
 .acw-tag {
   position: absolute; inset-block-start: 10px; padding: 0.2rem 0.6rem; border-radius: 999px;
-  background: rgb(8 47 53 / 0.82); color: var(--text); font-size: var(--step--1); font-weight: 600;
+  background: rgb(58 13 28 / 0.85); color: #FFFFFF; font-size: var(--step--1); font-weight: 600;
 }
 .acw-tag.original { inset-inline-start: 10px; }
 .acw-tag.result { inset-inline-end: 10px; }
@@ -206,7 +206,7 @@ main { display: block; }
 .acw-quiet:hover { color: var(--accent); }
 
 /* options */
-.acw-tool details { border-block-start: 1px solid rgb(191 224 227 / 0.25); padding-block-start: var(--space-xs-m); }
+.acw-tool details { border-block-start: 1px solid rgb(58 13 28 / 0.14); padding-block-start: var(--space-xs-m); }
 .acw-tool details summary { cursor: pointer; font-weight: 600; min-block-size: 44px; display: flex; align-items: center; }
 .acw-tool details summary:hover { color: var(--accent); }
 .acw-tool details[open] summary { margin-block-end: var(--space-xs-m); }
@@ -236,8 +236,8 @@ main { display: block; }
   font-weight: 600; text-decoration: none; cursor: pointer; border: 0;
   transition: background-color 0.15s ease-in-out, transform 0.15s ease-in-out;
 }
-a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
-.acw-button:active { background: #9CCDD2; transform: scale(0.98); }
+a.acw-button:hover { background: #F6D8E0; color: var(--ink-on-light); }
+.acw-button:active { background: #ECC3CF; transform: scale(0.98); }
 .acw-button-lg { min-block-size: 56px; font-size: var(--step-1); padding-inline: 2rem; }
 .acw-button-quiet { background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; min-block-size: 44px; padding-inline: 0.25rem; justify-content: flex-start; }
 .acw-button-quiet:hover { background: none; color: var(--accent); }
@@ -246,15 +246,15 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-closing .ss-head { text-align: center; margin-inline: auto; }
 
 /* ---------- footer ---------- */
-.acw-footer { background: var(--ground-deep); border-block-start: 3px solid var(--accent); }
+.acw-footer { background: var(--ground-deep); border-block-start: 3px solid var(--stitch); }
 .acw-footer .ss-footer-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-l) var(--space-l-xl); }
-.acw-footer-col h2 { font-family: "Instrument Sans", system-ui, sans-serif; font-size: var(--step-0); font-weight: 600; margin-block-end: var(--space-xs-s); }
+.acw-footer-col h2 { font-family: "Instrument Sans", system-ui, sans-serif; font-size: var(--step-0); font-weight: 600; margin-block-end: var(--space-xs-s); color: #FFFFFF; }
 .acw-footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
 .acw-footer-col a { display: inline-flex; align-items: center; min-block-size: 36px; text-decoration: none; color: var(--muted); }
-.acw-footer-col a:hover { color: var(--accent); text-decoration: underline; }
-.acw-footer-pitch p { margin: 0; max-inline-size: 34ch; font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-2); line-height: 1.2; }
+.acw-footer-col a:hover { color: var(--stitch); text-decoration: underline; }
+.acw-footer-pitch p { margin: 0; max-inline-size: 34ch; font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-2); line-height: 1.2; color: #F7CE5B; }
 .acw-footer-small { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: var(--step--1); color: var(--muted); }
-.acw-footer-small a { color: var(--text); }
+.acw-footer-small a { color: #FFFFFF; }
 
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
@@ -308,7 +308,7 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 /* Footer on the deep ground: links read light, with room between them. */
 .acw-footer-col a,
 .acw-footer-small,
-.acw-footer-small a { color: #D6ECEE; }
+.acw-footer-small a { color: #F0D3DC; }
 .acw-footer-col a:hover { color: var(--accent); }
 .acw-footer-small { gap: 0.5rem 1.75rem; }
 
@@ -321,7 +321,7 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: 80ch; }
 .acw-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: var(--space-m); margin-block: var(--space-l); }
 .acw-tier { position: relative; background: var(--surface); border-radius: var(--radius-card, 20px); padding: var(--space-l); display: flex; flex-direction: column; gap: var(--space-s); }
-.acw-tier-lead { background: #DAF0F2; }
+.acw-tier-lead { background: var(--surface-alt); }
 .acw-tier-lead { position: relative; }
 .acw-tier h3 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-3); }
 .acw-tier-benefit { margin: 0; color: var(--text-muted); min-height: 3em; }
@@ -363,7 +363,7 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-table caption { text-align: left; caption-side: top; font-weight: 600; padding-block: 0 var(--space-s); color: var(--ink); }
 @media (max-width: 640px) { .acw-table { display: table; min-inline-size: 30rem; } .acw-table-wrap { display: block; overflow-x: auto; } }
 .acw-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.acw-table th, .acw-table td { padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line, #CFE3E6); }
+.acw-table th, .acw-table td { padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .acw-table thead th { font-weight: 600; }
 .acw-tier-lead .acw-tier-benefit, .acw-tier-lead .acw-tier-terms, .acw-tier-lead .acw-tier-note { color: var(--ink); }
 .acw-tier-lead { background: var(--accent); color: var(--on-accent); }
@@ -379,3 +379,18 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-week-trust { max-width: 60ch; display: grid; gap: var(--space-s); margin-block: var(--space-m) 0; }
 .acw-week-count { margin: 0; font-weight: 600; }
 .acw-week-refund { margin: 0; color: var(--muted); }
+
+/* ---- pricing cards: billing switch, price states, trust line ---- */
+.acw-billing { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #d9c8c4; border-radius: 999px; background: #fff; margin: 0.35rem 0 0.75rem; }
+.acw-billing button { appearance: none; border: 0; border-radius: 999px; min-height: 36px; padding: 0.3rem 1rem; font: inherit; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.01em; color: #7a6a65; background: transparent; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.acw-billing button[aria-pressed="true"] { background: #c9365f; color: #fff; }
+.acw-billing button:focus-visible { outline: 2px solid #c9365f; outline-offset: 2px; }
+.acw-tier-state { margin: 0.35rem 0 0.9rem; }
+.acw-tier-was { color: #7d6a65; margin-left: 0.5rem; }
+.acw-tier-per { color: #6b5a56; }
+.acw-tier-note { margin: 0.15rem 0 0.9rem; font-size: 0.9rem; color: #5f4f4b; }
+.acw-tier-save { margin: 0.5rem 0 0; font-size: 0.85rem; color: #5f4f4b; }
+.acw-tier-body { margin: 0.9rem 0 0; font-size: 0.92rem; color: #4a3e3a; }
+.acw-solid { background: #c9365f; border-color: #c9365f; color: #fff; }
+.acw-solid:hover { background: #a92c50; }
+.acw-trust { margin: 1.25rem 0 0; font-size: 0.85rem; color: #5f4f4b; }
