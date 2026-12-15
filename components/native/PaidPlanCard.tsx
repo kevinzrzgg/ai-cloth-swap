@@ -38,11 +38,20 @@ export default function PaidPlanCard({
           Annual
         </button>
       </div>
-      <p className="acw-tier-price">
-        <span className="acw-tier-amount">{usd(tier.price)}</span>
-        <span> / {tier.period === "year" ? "a year" : "a month"}</span>
-      </p>
-      {monthly.intro && !annualOn ? <p className="acw-tier-intro">{monthly.intro.note}</p> : null}
+      {monthly.intro && !annualOn ? (
+        <>
+          <p className="acw-tier-price">
+            <span className="acw-tier-amount">{usd(monthly.intro.price)}</span>
+            <span className="acw-tier-was">{usd(monthly.price)}</span>
+          </p>
+          <p className="acw-tier-intro">First month, then {usd(monthly.price)} a month.</p>
+        </>
+      ) : (
+        <p className="acw-tier-price">
+          <span className="acw-tier-amount">{usd(tier.price)}</span>
+          <span> / {tier.period === "year" ? "a year" : "a month"}</span>
+        </p>
+      )}
       {annualOn ? (
         <p className="acw-tier-intro">
           Billed {usd(annual.price)} once a year — save {save}% versus monthly.
