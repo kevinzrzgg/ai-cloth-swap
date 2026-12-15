@@ -10,6 +10,8 @@ import { DataTable, paras } from "@/components/site/primitives";
 const ROWS = [
   ["Pro (monthly)", "14 days", "Only if no cloud result of the period is used"],
   ["Pro (yearly)", "14 days", "Only if no cloud result of the period is used"],
+  ["Studio (monthly)", "14 days", "Only if no cloud result of the period is used"],
+  ["Studio (yearly)", "14 days", "Only if no cloud result of the period is used"],
   ["Credit pack", "14 days", "Only while all 5 results are unused"],
   ["Free tool", "Nothing to refund", "It costs nothing"],
 ];

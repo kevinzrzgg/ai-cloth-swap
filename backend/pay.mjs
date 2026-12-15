@@ -1,4 +1,5 @@
-// Payments on Stripe. Prices live in the PRICING table below (the approved pricing contract);
+// Payments on Stripe. Prices live in the PRICING table below (the approved pricing contract,
+// with Studio added at the owner's request);
 // the Stripe price ids are read from env by environment so preview charges test keys and
 // production live keys. Sales open only when SHIPSITE_PUBLIC_SALES is not "false".
 import { json, error, newId, nowIso } from "./api.mjs";
@@ -6,6 +7,7 @@ import { sessionOf } from "./auth.mjs";
 
 const TIERS = {
   pro: { id: "pro", name: "Pro", monthly: 7, annual: 70, perMonth: 20, unit: "cloud swaps", interval: "month" },
+  studio: { id: "studio", name: "Studio", monthly: 19, annual: 190, perMonth: 60, unit: "cloud swaps", interval: "month" },
   pack: { id: "pack", name: "Credit pack", once: 3.99, perPack: 5, unit: "cloud swaps", interval: "once" },
 };
 
@@ -30,8 +32,10 @@ export function plans() {
     project: null,
     free: { id: "free", name: "Free", price: 0, perMonth: null, unit: "in-browser swaps", note: "Free in-browser swaps, no account" },
     tiers: [
-      { ...TIERS.pro, period: "month", priceUsd: TIERS.pro.monthly, checkout: true },
+      { ...TIERS.pro, period: "month", priceUsd: TIERS.pro.monthly, checkout: true, intro: { priceUsd: 2, note: "first month for first-time customers" } },
       { ...TIERS.pro, id: "pro-annual", period: "year", priceUsd: TIERS.pro.annual, perMonth: Math.round(TIERS.pro.annual / 12 * 100) / 100, checkout: true },
+      { ...TIERS.studio, period: "month", priceUsd: TIERS.studio.monthly, checkout: true },
+      { ...TIERS.studio, id: "studio-annual", period: "year", priceUsd: TIERS.studio.annual, perMonth: Math.round(TIERS.studio.annual / 12 * 100) / 100, checkout: true },
       { ...TIERS.pack, period: "once", priceUsd: TIERS.pack.once, checkout: true },
     ],
     salesOpen: true,
@@ -62,7 +66,7 @@ export async function handlePayApi(request, env, url, pathname, method) {
     if (!key) return error(503, "payment_not_connected", "Payment is not connected yet.");
     const tier = url.searchParams.get("plan");
     const priceId = tier && env[`PRICE_${tier.toUpperCase().replace(/-/g, "_")}`];
-    const amount = tier === "pro" ? TIERS.pro.monthly : tier === "pro-annual" ? TIERS.pro.annual : tier === "pack" ? TIERS.pack.once : null;
+    const amount = tier === "pro" ? TIERS.pro.monthly : tier === "pro-annual" ? TIERS.pro.annual : tier === "studio" ? TIERS.studio.monthly : tier === "studio-annual" ? TIERS.studio.annual : tier === "pack" ? TIERS.pack.once : null;
     if (!amount) return error(400, "unknown_plan", "That plan does not exist.");
     const session = await sessionOf(request, env);
     if (!session) return error(401, "sign_in_required", "Sign in before paying.");
@@ -85,8 +89,8 @@ export async function handlePayApi(request, env, url, pathname, method) {
       form["line_items[0][price_data][unit_amount]"] = String(Math.round(amount * 100));
       if (tier === "pack") form["line_items[0][price_data][product_data][name]"] = "AI Cloth Swap credit pack (5 cloud swaps)";
       else {
-        form["line_items[0][price_data][product_data][name]"] = "AI Cloth Swap Pro";
-        form["line_items[0][price_data][recurring][interval]"] = tier === "pro-annual" ? "year" : "month";
+        form["line_items[0][price_data][product_data][name]"] = tier.startsWith("studio") ? "AI Cloth Swap Studio" : "AI Cloth Swap Pro";
+        form["line_items[0][price_data][recurring][interval]"] = tier.endsWith("-annual") ? "year" : "month";
       }
     }
     const checkout = await stripe(env, "POST", "/checkout/sessions", form);
@@ -99,7 +103,7 @@ export async function handlePayApi(request, env, url, pathname, method) {
       const session = await stripe(env, "GET", `/checkout/sessions/${encodeURIComponent(sessionId)}`);
       if (session.payment_status === "paid" && env.DB) {
         const tier = session.metadata?.shipsite_tier_id ?? "pro";
-        const end = new Date(Date.now() + (tier === "pro-annual" ? 365 : 31) * 86400000).toISOString();
+        const end = new Date(Date.now() + (tier.endsWith("-annual") ? 365 : 31) * 86400000).toISOString();
         await env.DB.prepare("INSERT INTO shipsite_accounts (customer_id, email, tier_id, status, period_start, period_end) VALUES (?, ?, ?, 'active', ?, ?) ON CONFLICT(customer_id) DO UPDATE SET tier_id = excluded.tier_id, status = 'active', period_start = excluded.period_start, period_end = excluded.period_end")
           .bind(session.customer ?? session.id, session.customer_email ?? "", tier, nowIso(), end).run();
       }

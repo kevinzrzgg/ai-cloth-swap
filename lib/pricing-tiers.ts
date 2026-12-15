@@ -6,6 +6,8 @@ export type Tier = {
   period: "none" | "month" | "year" | "once";
   benefit: string;
   points: string[];
+  /** A first-period offer, shown on the pricing page and mirrored by /api/pay/plan. */
+  intro?: { price: number; note: string };
 };
 
 export const TIERS: Tier[] = [
@@ -27,6 +29,7 @@ export const TIERS: Tier[] = [
     name: "Pro",
     price: 7,
     period: "month",
+    intro: { price: 2, note: "First month $2 for first-time customers, then $7 a month." },
     benefit: "Sharper results when a free picture is too soft",
     points: [
       "20 cloud swaps a month",
@@ -43,6 +46,32 @@ export const TIERS: Tier[] = [
     benefit: "The same Pro plan, ten months' price for a year",
     points: [
       "20 cloud swaps every month",
+      "A stronger cloud model renders the swap",
+      "Sign in with Google to use the plan",
+      "Cancel any time from your account",
+    ],
+  },
+  {
+    id: "studio",
+    name: "Studio",
+    price: 19,
+    period: "month",
+    benefit: "The most cloud swaps a month, for a studio or shop",
+    points: [
+      "60 cloud swaps a month",
+      "A stronger cloud model renders the swap",
+      "Sign in with Google to use the plan",
+      "Cancel any time from your account",
+    ],
+  },
+  {
+    id: "studio-annual",
+    name: "Studio",
+    price: 190,
+    period: "year",
+    benefit: "The same Studio plan, ten months' price for a year",
+    points: [
+      "60 cloud swaps every month",
       "A stronger cloud model renders the swap",
       "Sign in with Google to use the plan",
       "Cancel any time from your account",

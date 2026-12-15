@@ -8,29 +8,30 @@ import type { PageContent } from "@/lib/content";
 import { md } from "@/components/site/copy";
 import { Faq, DataTable, BackToTool, type Item } from "@/components/site/primitives";
 import WeekResults from "@/components/site/WeekResults";
+import PaidPlanCard from "@/components/native/PaidPlanCard";
 
 const PERIOD: Record<Tier["period"], string> = { none: "forever", month: "a month", year: "a month", once: "once" };
-const RECOMMENDED = "pro-annual";
-const BY_TITLE: Record<string, Tier> = Object.fromEntries(TIERS.map((t) => [t.name === "Credit pack" ? "Credit pack" : t.id === "pro-annual" ? "Pro (yearly)" : t.name, t]));
+const NOT_ON_SALE = "Not on sale yet.";
+const BY_TITLE: Record<string, Tier> = Object.fromEntries(TIERS.filter((t) => t.period === "none" || t.period === "once").map((t) => [t.name, t]));
+const family = (id: string) => ({
+  monthly: TIERS.find((t) => t.id === id),
+  annual: TIERS.find((t) => t.id === `${id}-annual`),
+});
 
-function PlanCard({ item, tier, recommended }: { item: Item; tier: Tier; recommended: string }) {
-  const price = tier.period === "year" ? `$${(tier.price / 12).toFixed(2)}` : usd(tier.price);
-  const lead = tier.id === RECOMMENDED;
+function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
   return (
-    <article className={`acw-tier${lead ? " acw-tier-lead" : ""}`} data-shipsite-tier={tier.id}>
-      {lead ? <p className="acw-tier-flag">{recommended}</p> : null}
+    <article className="acw-tier" data-shipsite-tier={tier.id}>
       <h3>{item.title}</h3>
       <p className="acw-tier-price">
-        <span className="acw-tier-amount">{price}</span>
+        <span className="acw-tier-amount">{usd(tier.price)}</span>
         <span> / {PERIOD[tier.period]}</span>
       </p>
       <p className="acw-tier-body">{md(item.body)}</p>
-      {tier.id === "free" ? (
+      {tier.period === "none" ? (
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
       ) : (
         // The site launches free first: no checkout link is rendered (or written) until payments are turned on.
-        
-        <p className="acw-tier-note">Not on sale yet.</p>
+        <p className="acw-tier-note">{NOT_ON_SALE}</p>
       )}
     </article>
   );
@@ -46,9 +47,9 @@ export default function PricingPage({ content, config }: { content: PageContent;
   const columns = table?.columns ?? [];
   const rows = [
     ...(table?.rows ?? []).map((r) => r.cells),
-    ["Cloud results", "None", "20 a month", "20 a month", "5, never expire"],
+    ["Cloud results", "None", "20 a month", "60 a month", "5, never expire"],
     ["Account needed", "No", "Google sign-in", "Google sign-in", "Google sign-in"],
-    ["Renews", "Never", "Every month", "Every year", "Never"],
+    ["Renews", "Never", "Monthly or yearly", "Monthly or yearly", "Never"],
   ];
   return (
     <SiteShell config={config} strings={s}>
@@ -60,7 +61,21 @@ export default function PricingPage({ content, config }: { content: PageContent;
         <div className="acw-tiers">
           {(plans?.items ?? []).map((it) => {
             const tier = BY_TITLE[it.title];
-            return tier ? <PlanCard key={it.title} item={it} tier={tier} recommended={s.pricingRecommended} /> : null;
+            const fam = it.title === "Pro" ? family("pro") : it.title === "Studio" ? family("studio") : null;
+            if (fam?.monthly && fam.annual) {
+              return (
+                <PaidPlanCard
+                  key={it.title}
+                  title={it.title}
+                  body={md(it.body)}
+                  monthly={fam.monthly}
+                  annual={fam.annual}
+                  flag={it.title === "Pro" ? s.pricingRecommended : undefined}
+                  note={NOT_ON_SALE}
+                />
+              );
+            }
+            return tier ? <PlanCard key={it.title} item={it} tier={tier} /> : null;
           })}
         </div>
         <WeekResults />

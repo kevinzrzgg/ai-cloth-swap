@@ -1,4 +1,7 @@
 // Contact form: kept in D1 (shipsite_contact_messages), rate limited per visitor.
+// (Email sending waits for the owner's own email provider key in
+// SHIPSITE_SECRET_NAMES; owner-accounts.md forbids building any email sending
+// and declaring any email key until then.)
 import { json, error, newId, nowIso } from "./api.mjs";
 
 const LIMIT = 5;
