@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { Header, Footer } from "@/components/Layout";
-import AccountArea from "@/components/AccountArea";
+import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type Props = { config: SiteConfig; strings: UiStrings; children: ReactNode };
