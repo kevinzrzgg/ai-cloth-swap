@@ -248,7 +248,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
               <div className="acw-output">
                 <p className="acw-note">{s.toolResultNote}</p>
                 <div className="acw-actions">
-                  <button type="button" className="acw-secondary" onClick={download} data-download="png">{s.toolDownload}</button>
+                  <button type="button" className="acw-secondary" onClick={download} data-download="png" data-shipsite-export="png">{s.toolDownload}</button>
                   <button type="button" className="acw-secondary" onClick={() => setZoom((z) => !z)} aria-pressed={zoom}>{zoom ? s.toolZoomOut : s.toolZoomIn}</button>
                   <Link className="acw-quiet" href={pricingHref}>{s.toolSharper}</Link>
                 </div>

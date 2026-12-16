@@ -399,3 +399,30 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-week-trust { max-width: 60ch; display: grid; gap: var(--space-s); margin-block: var(--space-m) 0; }
 .acw-week-count { margin: 0; font-weight: 600; }
 .acw-week-refund { margin: 0; color: var(--muted); }
+
+/* Plan options as rows: each card lists its sizes vertically
+   (data-shipsite-plan-option), and one buy button buys the selected row. */
+.acw-options { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
+.acw-option { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.15rem 0.8rem; border: 1.5px solid var(--line, #CFE3E6); border-radius: 12px; padding: 0.5rem 0.8rem; margin: 0; }
+.acw-option-name { font-weight: 600; }
+.acw-option-size, .acw-option-per { color: var(--text-muted); font-size: var(--step--1); }
+.acw-option-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+button.acw-option { width: 100%; text-align: left; font: inherit; color: inherit; background: transparent; cursor: pointer; }
+button.acw-option::before { content: ""; flex: none; width: 0.72rem; height: 0.72rem; border-radius: 50%; border: 1.5px solid currentColor; align-self: center; }
+button.acw-option:hover { border-color: var(--accent); }
+.acw-option-on { border-color: var(--accent); }
+button.acw-option.acw-option-on::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--surface); }
+.acw-tier-lead .acw-option { border-color: color-mix(in srgb, var(--on-accent) 40%, transparent); }
+.acw-tier-lead .acw-option-size, .acw-tier-lead .acw-option-per { color: color-mix(in srgb, var(--on-accent) 78%, transparent); }
+.acw-tier-lead .acw-option-on { border-color: var(--on-accent); }
+
+/* Billing at a glance: the billing rules as a diagram the eye can rest on,
+   stitched together with the site's dashed seam. */
+.acw-billing-figure { margin: var(--space-l) 0 0; }
+.acw-billing-figure figcaption { font-weight: 600; margin-block: 0 var(--space-s-m); }
+.acw-billing-steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: var(--space-m); }
+.acw-billing-steps li { position: relative; background: var(--surface); border: 1px solid var(--line, #CFE3E6); border-radius: var(--radius-card, 20px); padding: var(--space-s-m); display: grid; gap: 0.25rem; }
+.acw-billing-steps strong { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: var(--step-1); }
+.acw-billing-steps span { color: var(--text-muted); font-size: var(--step--1); max-width: 34ch; }
+.acw-billing-steps li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: calc(-1 * var(--space-m) + 2px); width: calc(var(--space-m) - 4px); border-top: 2px dashed var(--accent); }
+@media (max-width: 900px) { .acw-billing-steps li::after { display: none; } }

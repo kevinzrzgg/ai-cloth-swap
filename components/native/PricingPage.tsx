@@ -18,6 +18,12 @@ const family = (id: string) => ({
 });
 
 function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
+  const size = tier.swaps
+    ? tier.period === "once"
+      ? `${tier.swaps} cloud swaps`
+      : `${tier.swaps} cloud swaps a month`
+    : "Unlimited on-device swaps";
+  const per = tier.swaps ? `$${(tier.price / tier.swaps).toFixed(2)} a swap` : "—";
   return (
     <article className="acw-tier" data-shipsite-tier={tier.id}>
       <h3>{item.title}</h3>
@@ -25,6 +31,16 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
         <span className="acw-tier-amount">{usd(tier.price)}</span>
         <span> / {PERIOD[tier.period]}</span>
       </p>
+      <ul className="acw-options" aria-label={`${item.title} size`}>
+        <li>
+          <p className="acw-option acw-option-on" data-shipsite-plan-option data-product={tier.id}>
+            <span className="acw-option-name">{tier.period === "once" ? "Pack" : "Free"}</span>
+            <span className="acw-option-size">{size}</span>
+            <span className="acw-option-price">{usd(tier.price)}{tier.period === "once" ? " once" : ""}</span>
+            <span className="acw-option-per">{per}</span>
+          </p>
+        </li>
+      </ul>
       <p className="acw-tier-body">{md(item.body)}</p>
       {tier.period === "none" ? (
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
@@ -96,6 +112,27 @@ export default function PricingPage({ content, config }: { content: PageContent;
         </Section>
       ))}
       <Faq items={content.faq ?? []} title="Billing questions" />
+      <figure className="acw-billing-figure">
+        <figcaption>Billing at a glance</figcaption>
+        <ol className="acw-billing-steps">
+          <li>
+            <strong>Day 1</strong>
+            <span>$2 first month, then $7 a month — or $70 a year</span>
+          </li>
+          <li>
+            <strong>Every month after</strong>
+            <span>The plan renews itself; credits reset to your monthly allowance</span>
+          </li>
+          <li>
+            <strong>Any time</strong>
+            <span>Cancel from your account; the plan runs to the end of the period</span>
+          </li>
+          <li>
+            <strong>Credits</strong>
+            <span>The $3.99 pack never expires and never renews</span>
+          </li>
+        </ol>
+      </figure>
       <BackToTool s={s} />
     </SiteShell>
   );

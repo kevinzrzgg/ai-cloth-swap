@@ -8,6 +8,8 @@ export type Tier = {
   points: string[];
   /** A first-period offer, shown on the pricing page and mirrored by /api/pay/plan. */
   intro?: { price: number; note: string };
+  /** Cloud swaps the tier grants: a monthly tier grants this every month, the pack once, free is unlimited on-device. */
+  swaps: number;
 };
 
 export const TIERS: Tier[] = [
@@ -15,6 +17,7 @@ export const TIERS: Tier[] = [
     id: "free",
     name: "Free",
     price: 0,
+    swaps: 0,
     period: "none",
     benefit: "See a garment on your own photo without an account",
     points: [
@@ -28,6 +31,7 @@ export const TIERS: Tier[] = [
     id: "pro",
     name: "Pro",
     price: 7,
+    swaps: 20,
     period: "month",
     intro: { price: 2, note: "First month $2 for first-time customers, then $7 a month." },
     benefit: "Sharper results when a free picture is too soft",
@@ -42,6 +46,7 @@ export const TIERS: Tier[] = [
     id: "pro-annual",
     name: "Pro",
     price: 70,
+    swaps: 20,
     period: "year",
     benefit: "The same Pro plan, ten months' price for a year",
     points: [
@@ -55,6 +60,7 @@ export const TIERS: Tier[] = [
     id: "studio",
     name: "Studio",
     price: 19,
+    swaps: 60,
     period: "month",
     benefit: "The most cloud swaps a month, for a studio or shop",
     points: [
@@ -68,6 +74,7 @@ export const TIERS: Tier[] = [
     id: "studio-annual",
     name: "Studio",
     price: 190,
+    swaps: 60,
     period: "year",
     benefit: "The same Studio plan, ten months' price for a year",
     points: [
@@ -81,6 +88,7 @@ export const TIERS: Tier[] = [
     id: "pack",
     name: "Credit pack",
     price: 3.99,
+    swaps: 5,
     period: "once",
     benefit: "A few cloud swaps without a subscription",
     points: [
