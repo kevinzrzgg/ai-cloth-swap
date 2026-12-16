@@ -6,6 +6,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import ClothSwapTool from "@/components/site/ClothSwapTool";
 import { md, firstSentence } from "@/components/site/copy";
+import { TIERS, usd } from "@/lib/pricing-tiers";
 
 type Item = { title: string; body: string };
 type Sec = { id: string; title: string; body: string; items?: Item[]; steps?: Item[] };
@@ -62,6 +63,51 @@ function TipsFigure() {
   );
 }
 
+/* Landing tables for the long reading stretches: the use cases and the plans'
+   cloud allowances as scannable tables built from the same facts the text
+   states and the pricing contract sets. */
+function UsesTable({ items, s }: { items: Item[]; s: ReturnType<typeof uiStringsFor> }) {
+  return (
+    <div className="ss-scroll">
+      <table className="data-table">
+        <thead>
+          <tr><th scope="col">{s.homeUseColYou}</th><th scope="col">{s.homeUseColSwap}</th></tr>
+        </thead>
+        <tbody>
+          {items.map((it) => (
+            <tr key={it.title}><th scope="row">{it.title}</th><td>{md(it.body)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function CloudPlanTable({ s }: { s: ReturnType<typeof uiStringsFor> }) {
+  const rows = [
+    { name: TIERS[0].name, cloud: s.homeFreeRow, price: "—" },
+    ...TIERS.filter((t) => t.id !== "free" && t.period !== "year").map((t) => ({
+      name: t.name,
+      cloud: (t.period === "once" ? s.homeSwapsOnce : s.homeSwapsAmonth).replace("{count}", String(t.perMonth)),
+      price: `${usd(t.price)} ${t.period === "once" ? s.homePeriodOnce : s.homePeriodMonth}`,
+    })),
+  ];
+  return (
+    <div className="ss-scroll">
+      <table className="data-table">
+        <thead>
+          <tr><th scope="col">{s.homeTierColPlan}</th><th scope="col">{s.homeTierColCloud}</th><th scope="col">{s.homeTierColPrice}</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.name}><th scope="row">{r.name}</th><td>{r.cloud}</td><td>{r.price}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function BodySection({ sec, last, s }: { sec: Sec; last: string; s: ReturnType<typeof uiStringsFor> }) {
   if (sec.id === "start-swapping") {
     return (
@@ -78,7 +124,8 @@ function BodySection({ sec, last, s }: { sec: Sec; last: string; s: ReturnType<t
   void last;
   return (
     <Section id={sec.id} title={sec.title} lead={md(sec.body)} band={BAND.has(sec.id)} aside={aside}>
-      {points.length ? <Points items={points} ordered={Boolean(sec.steps)} /> : null}
+      {sec.id === "uses" && sec.items?.length ? <UsesTable items={sec.items} s={s} /> : points.length ? <Points items={points} ordered={Boolean(sec.steps)} /> : null}
+      {sec.id === "cloud-plan" ? <CloudPlanTable s={s} /> : null}
       {sec.id === "how-it-works" ? <FlowFigure /> : null}
       {sec.id === "photo-tips" ? <TipsFigure /> : null}
     </Section>

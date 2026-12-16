@@ -64,8 +64,8 @@ async function gql(client, query, variables) {
 const PRODUCT_QUERY = `query($store: String!) {
   store(id: $store) {
     id
-    subscriptionProducts { id name status metadata prices }
-    onetimeProducts { id name status metadata prices }
+    subscriptionProducts { id name status metadata }
+    onetimeProducts { id name status metadata }
   }
 }`;
 const PRODUCT_TTL = 60000;

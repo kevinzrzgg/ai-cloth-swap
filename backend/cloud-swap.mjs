@@ -2,7 +2,7 @@
 import { json, error, newId, nowIso } from "./api.mjs";
 import { sessionOf } from "./auth.mjs";
 
-const LIMITS = { pro: 20, "pro-annual": 20, pack: 5 };
+const LIMITS = { pro: 20, "pro-annual": 20, studio: 60, "studio-annual": 60, pack: 5 };
 const MAX_BYTES = 8 * 1024 * 1024;
 const KEEP_DAYS = 7;
 
@@ -65,6 +65,13 @@ export async function handleCloudSwap(request, env, url, pathname, method) {
       const b64 = btoa(String.fromCharCode(...chunkBytes(bytes)));
       await env.DB.batch(insertImageParts(id, b64));
       await env.DB.prepare("UPDATE shipsite_cloud_swaps SET status = 'succeeded', object_key = ? WHERE id = ?").bind(`d1:${id}`, id).run();
+      if (left.tier !== "free") {
+        const seen = await env.DB.prepare("SELECT id FROM shipsite_events WHERE name = 'first_paid_use' AND sid = ? LIMIT 1").bind(session.email).first();
+        if (!seen) {
+          await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, 'first_paid_use', '/api/tool/cloud-swap', ?, ?, ?)")
+            .bind(newId("evt_"), JSON.stringify({ plan: left.tier }), nowIso(), session.email).run();
+        }
+      }
       return json({ id, status: "succeeded", imageUrl: `/api/tool/cloud-swap/${id}/image`, left: left.left - 1 }, 201);
     } catch (thrown) {
       await env.DB.prepare("UPDATE shipsite_cloud_swaps SET status = 'failed', error = ? WHERE id = ?").bind(String(thrown?.message ?? thrown), id).run();

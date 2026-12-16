@@ -5,7 +5,7 @@
 // these components, painted with the site's own tokens (the CSS variables its globals.css defines: --accent,
 // --on-accent, --surface, --text, --text-muted, --line, --radius, --radius-control).
 //
-//   - OfferCard (the result, export or return moment): the pain-point title, two or three entitlement bullets from the
+//   - OfferCard (the wait, result, export or return moment): the pain-point title, two or three entitlement bullets from the
 //     pricing contract, one large filled button straight to checkout with the entry offer, one terms line, and at most
 //     one secondary line (the free workaround).
 //   - WaitCompare (the wait moment): directly under the progress indicator from the start of the wait, the free path's
@@ -229,8 +229,8 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
 // ---- OfferCard ----
 
 export type OfferCardProps = Marks & {
-  /** The result, the export or download, or a return visit. */
-  moment?: "result" | "export" | "return";
+  /** The result, the export or download, a return visit, or the plan's wait moment. */
+  moment?: "result" | "export" | "return" | "wait";
   offer: PaywallOffer;
   /** The pain just met or the value just felt, in one line. */
   title: string;

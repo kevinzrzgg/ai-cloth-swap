@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState, type DragEvent, type Keyboard
 import { Fields, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { loadPicture, locateClothing, renderSwap, cutOutGarment, shiftHue, type Box, type Picture } from "@/lib/swap-engine";
 import { fitGarment } from "@/lib/swap-engine";
+import { OfferCard } from "@/components/Paywall";
+import { TIERS } from "@/lib/pricing-tiers";
+import { track } from "@/lib/shipsite-events";
 
 export type ToolStrings = Record<string, string> & {
   toolDropPerson: string; toolDropGarment: string; toolChoose: string; toolRemove: string;
@@ -11,6 +14,7 @@ export type ToolStrings = Record<string, string> & {
   toolScaleLabel: string; toolAlphaLabel: string; toolPercent: string;
   toolWorkingTitle: string; toolWorkingStageFind: string; toolWorkingStageFit: string; toolWorkingStageBlend: string;
   toolWorkingTime: string; toolWorkingCancel: string;
+  toolWaitTitle: string; toolWaitButton: string; toolWaitTerms: string;
   toolResultIdle: string; toolResultWorking: string; toolTagOriginal: string; toolTagResult: string;
   toolSeamLabel: string; toolResultNote: string; toolDownload: string; toolSharper: string;
   toolErrPersonType: string; toolErrGarmentType: string; toolErrTooLarge: string; toolErrUnreadable: string;
@@ -89,6 +93,13 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   const [zoom, setZoom] = useState(false);
   const token = useRef(0);
   const resultRef = useRef<HTMLDivElement>(null);
+  const paywallSeen = useRef(false);
+  useEffect(() => {
+    if (working && !paywallSeen.current) {
+      paywallSeen.current = true;
+      track("paywall_shown", { where: "swap-tool", reason: "wait", moment: "wait", offer_id: "pro-intro" });
+    }
+  }, [working]);
   const personZone = useRef<HTMLInputElement>(null);
   const garmentZone = useRef<HTMLInputElement>(null);
   const ready = Boolean(person && garment) && !working;
@@ -265,6 +276,15 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
             <div className="acw-waiting" aria-live="polite">
               <div className="acw-solo"><img src={personSrc} alt={s.toolTagOriginal} /><span className="acw-tag original">{s.toolTagOriginal}</span></div>
               <p className="acw-note">{working ? s.toolResultWorking : s.toolResultIdle}</p>
+              {working ? (
+                <OfferCard
+                  moment="wait"
+                  offer={{ id: "pro-intro", tierId: "pro", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pro" }}
+                  title={s.toolWaitTitle}
+                  bullets={TIERS.find((t) => t.id === "pro")?.points ?? []}
+                  workaround={s.toolResultWorking}
+                />
+              ) : null}
             </div>
           ) : (
             <p className="acw-note acw-idle">{s.toolResultIdle}</p>
