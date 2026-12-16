@@ -41,6 +41,7 @@
       "table": {
         "caption": "Plan differences",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Studio",
@@ -50,6 +51,7 @@
           {
             "cells": [
               "Free trial of the cloud model",
+              "None",
               "None",
               "None",
               "None"

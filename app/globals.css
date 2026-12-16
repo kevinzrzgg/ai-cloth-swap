@@ -374,7 +374,7 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-page-head h1 { margin: 0 0 var(--space-s-m); text-wrap: balance; font-family: "Instrument Serif", Georgia, serif; }
 .acw-page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: 80ch; }
 .acw-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: var(--space-m); margin-block: var(--space-l); }
-.acw-tier { position: relative; background: var(--surface); border-radius: var(--radius-card, 20px); padding: var(--space-l); display: flex; flex-direction: column; gap: var(--space-s); }
+.acw-tier { position: relative; background: var(--surface); border-radius: var(--radius-card, 20px); padding: var(--space-l) 1.5rem; display: flex; flex-direction: column; gap: var(--space-s); }
 .acw-tier-lead { background: #DAF0F2; }
 .acw-tier-lead { position: relative; }
 .acw-tier h3 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-3); }
@@ -387,7 +387,10 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-tier-body ul, .acw-tier-body ol { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.4rem; }
 .acw-tier .acw-button { justify-content: center; margin-top: var(--space-s); }
 .acw-list { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: var(--space-s-m); max-width: 85ch; }
-.acw-contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-l); align-items: start; }
+/* The reading side of the contact page needs a real measure: at 1.1fr/1fr its
+   paragraphs ran ~40 characters a line at 1440px and the eye jumped back every
+   few words, so the text gets the wider share (45-90 characters a line). */
+.acw-contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr); gap: var(--space-l); align-items: start; }
 .acw-dl { margin: var(--space-m) 0 0; display: grid; gap: var(--space-s-m); max-width: 85ch; }
 .acw-dl dt { font-weight: 600; }
 .acw-dl dd { margin: 0.15rem 0 0; color: var(--text-muted); }
@@ -398,6 +401,12 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 @media (max-width: 760px) {
   .acw-contact-grid { grid-template-columns: 1fr; }
   .acw-page-head { padding-block: var(--space-l) var(--space-m); }
+}
+
+/* On a phone the data table's label column keeps its words on one line: at 390px
+   "You want to…" was squeezed into a 98px column and broke onto three lines. */
+@media (max-width: 480px) {
+  table.data-table tr > :first-child { min-inline-size: 10rem; }
 }
 
 /* Inner pages */
