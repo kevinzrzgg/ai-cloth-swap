@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState, type DragEvent, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Fields, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
-import Link from "next/link";
 import { loadPicture, locateClothing, renderSwap, cutOutGarment, shiftHue, type Box, type Picture } from "@/lib/swap-engine";
 import { fitGarment } from "@/lib/swap-engine";
 
@@ -250,7 +249,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
                 <div className="acw-actions">
                   <button type="button" className="acw-secondary" onClick={download} data-download="png">{s.toolDownload}</button>
                   <button type="button" className="acw-secondary" onClick={() => setZoom((z) => !z)} aria-pressed={zoom}>{zoom ? s.toolZoomOut : s.toolZoomIn}</button>
-                  <Link className="acw-quiet" href={pricingHref}>{s.toolSharper}</Link>
+                  <a className="acw-quiet" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{s.toolSharper}</a>
                 </div>
                 <div className="acw-colours" role="group" aria-label={s.toolColourLabel}>
                   {[0, 90, 180, 270].map((deg) => (
