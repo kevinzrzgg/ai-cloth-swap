@@ -26,6 +26,42 @@ function Faq({ items, title }: { items: FAQ[]; title: string }) {
   );
 }
 
+/* Landing points for the long reading stretches: the how-it-works chain drawn
+   in code from the same four steps the text states, and the planned photo-tips
+   picture from the asset plan beside the tips it illustrates. */
+function FlowFigure() {
+  return (
+    <figure className="acw-flow-figure">
+      <ol>
+        <li>Person photo</li>
+        <li>Garment photo</li>
+        <li>Fitted on your device</li>
+        <li>Compare &amp; download</li>
+      </ol>
+    </figure>
+  );
+}
+
+function TipsFigure() {
+  return (
+    <figure className="acw-photo-figure">
+      <picture>
+        <source type="image/avif" srcSet="/images/derived/photo-tips-standing-light.w480.avif" />
+        <source type="image/webp" srcSet="/images/derived/photo-tips-standing-light.w480.webp" />
+        <img
+          src="/images/photo-tips-standing-light.png"
+          width={867}
+          height={1300}
+          alt="A full-length standing photo, taken from the front in even light"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <figcaption>A standing front view in even light — the kind of photo that fits best.</figcaption>
+    </figure>
+  );
+}
+
 function BodySection({ sec, last, s }: { sec: Sec; last: string; s: ReturnType<typeof uiStringsFor> }) {
   if (sec.id === "start-swapping") {
     return (
@@ -43,6 +79,8 @@ function BodySection({ sec, last, s }: { sec: Sec; last: string; s: ReturnType<t
   return (
     <Section id={sec.id} title={sec.title} lead={md(sec.body)} band={BAND.has(sec.id)} aside={aside}>
       {points.length ? <Points items={points} ordered={Boolean(sec.steps)} /> : null}
+      {sec.id === "how-it-works" ? <FlowFigure /> : null}
+      {sec.id === "photo-tips" ? <TipsFigure /> : null}
     </Section>
   );
 }

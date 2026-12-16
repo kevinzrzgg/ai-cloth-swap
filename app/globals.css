@@ -329,6 +329,46 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 /* Reading lines stay within a scan's width. */
 .acw-section p, .acw-faq p, .acw-aside-card p { max-width: 80ch; }
 
+/* How-it-works chain: the four steps as one flow the eye can land on. */
+.acw-flow-figure { margin: var(--space-4, 1.5rem) 0 0; }
+.acw-flow-figure ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.acw-flow-figure li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line, #e5e0d8);
+  border-radius: 0.5rem;
+  background: var(--surface, #fff);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.acw-flow-figure li + li::before {
+  content: "→";
+  font-weight: 700;
+  color: var(--accent, #C9365F);
+}
+
+/* Photo-tips picture from the asset plan, sized to the reading column. */
+.acw-photo-figure { margin: var(--space-4, 1.5rem) 0 0; }
+.acw-photo-figure picture img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line, #e5e0d8);
+}
+.acw-photo-figure figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted, #6b6257); }
+
 /* ---- inner pages ---- */
 .acw-page-head { padding-block: var(--space-xl) var(--space-l); max-inline-size: var(--ss-measure); }
 .acw-page-head h1 { margin: 0 0 var(--space-s-m); text-wrap: balance; font-family: "Instrument Serif", Georgia, serif; }
