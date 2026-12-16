@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usd, type Tier } from "@/lib/pricing-tiers";
+import { perResult, usd, type Tier } from "@/lib/pricing-tiers";
 
 /**
  * A plan card that sells in two periods (the owner's image 2): the card carries
@@ -38,6 +38,22 @@ export default function PaidPlanCard({
           Annual
         </button>
       </div>
+      <ul className="acw-plan-options" aria-label={`${title} plan sizes`}>
+        {[monthly, annual].map((t) => (
+          <li
+            key={t.id}
+            className={t.id === tier.id ? "acw-plan-option acw-plan-option-on" : "acw-plan-option"}
+            data-shipsite-plan-option
+            data-product={t.id}
+          >
+            <span className="acw-plan-option-name">{t.period === "year" ? "Annual" : "Monthly"}</span>
+            <span className="acw-plan-option-size">{t.points[0]}</span>
+            <span className="acw-plan-option-price">
+              {usd(t.price)} {t.period === "year" ? "a year" : "a month"} · ${perResult(t).toFixed(2)} a swap
+            </span>
+          </li>
+        ))}
+      </ul>
       <div className="acw-tier-period" data-shipsite-period="monthly" hidden={annualOn}>
         {monthly.intro ? (
           <>

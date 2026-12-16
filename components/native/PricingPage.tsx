@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container, Section } from "@/components/Layout";
 import { SiteShell } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { TIERS, usd, type Tier } from "@/lib/pricing-tiers";
+import { TIERS, perResult, usd, type Tier } from "@/lib/pricing-tiers";
 import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { md } from "@/components/site/copy";
@@ -16,6 +16,10 @@ const family = (id: string) => ({
   monthly: TIERS.find((t) => t.id === id),
   annual: TIERS.find((t) => t.id === `${id}-annual`),
 });
+/* The paid options as one drawn comparison: cheapest result first. */
+const PAID = [...TIERS].filter((t) => t.perMonth > 0).sort((a, b) => perResult(a) - perResult(b));
+const MAX_PER = PAID.length ? perResult(PAID[PAID.length - 1]) : 1;
+const ladderLabel = (t: Tier) => (t.period === "once" ? t.name : `${t.name} · ${t.period === "year" ? "yearly" : "monthly"}`);
 
 function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
   return (
@@ -25,6 +29,20 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
         <span className="acw-tier-amount">{usd(tier.price)}</span>
         <span> / {PERIOD[tier.period]}</span>
       </p>
+      <ul className="acw-plan-options">
+        <li
+          className="acw-plan-option acw-plan-option-on"
+          data-shipsite-plan-option
+          data-product={tier.id}
+        >
+          <span className="acw-plan-option-name">{tier.period === "once" ? "One-time" : "Free"}</span>
+          <span className="acw-plan-option-size">{tier.perMonth ? tier.points[0] : "No cloud swaps — runs on your device"}</span>
+          <span className="acw-plan-option-price">
+            {usd(tier.price)} {PERIOD[tier.period]}
+            {tier.perMonth ? <> · ${perResult(tier).toFixed(2)} a swap</> : null}
+          </span>
+        </li>
+      </ul>
       <p className="acw-tier-body">{md(item.body)}</p>
       {tier.period === "none" ? (
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
@@ -80,6 +98,20 @@ export default function PricingPage({ content, config }: { content: PageContent;
             return tier ? <PlanCard key={it.title} item={it} tier={tier} /> : null;
           })}
         </div>
+        <figure className="acw-price-ladder">
+          <figcaption>What one cloud swap costs on each paid option</figcaption>
+          <div className="acw-ladder">
+            {PAID.map((t) => (
+              <div className="acw-ladder-row" key={t.id}>
+                <span className="acw-ladder-label">{ladderLabel(t)}</span>
+                <span className="acw-ladder-track">
+                  <span className="acw-ladder-bar" style={{ width: `${Math.round((perResult(t) / MAX_PER) * 100)}%` }} />
+                </span>
+                <span className="acw-ladder-value">${perResult(t).toFixed(2)} a swap</span>
+              </div>
+            ))}
+          </div>
+        </figure>
         <p className="acw-note">
           Already have a paid plan? <a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel it</a> — you sign in first, then the billing portal opens.
         </p>
