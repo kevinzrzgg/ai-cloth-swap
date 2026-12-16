@@ -58,6 +58,9 @@ export default function PricingPage({ content, config }: { content: PageContent;
         <p>{md(content.heroText)}</p>
       </Container>
       <Section id="plans" title={plans?.title ?? "Plans"} lead={md(plans?.body ?? "")} className="acw-plans">
+        <p className="acw-note">
+          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get Credit pack — $3.99 once</a> for 5 cloud results that never expire. Running every month: Pro at $7 a month, or $70 a year (a $14 saving) with the yearly plan.
+        </p>
         <div className="acw-tiers">
           {(plans?.items ?? []).map((it) => {
             const tier = BY_TITLE[it.title];
@@ -77,6 +80,9 @@ export default function PricingPage({ content, config }: { content: PageContent;
             return tier ? <PlanCard key={it.title} item={it} tier={tier} /> : null;
           })}
         </div>
+        <p className="acw-note">
+          Already have a paid plan? <a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel it</a> — you sign in first, then the billing portal opens.
+        </p>
         <WeekResults />
       </Section>
       {table?.rows?.length ? (

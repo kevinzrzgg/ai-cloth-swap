@@ -136,6 +136,17 @@ export function plans() {
   return {
     project: null,
     free: { id: "free", name: "Free", price: 0, perMonth: null, unit: "in-browser swaps", note: "Free in-browser swaps, no account" },
+    // Every tier the Worker enforces, with the numbers its limits come from (QA measures
+    // each entitlement from this map): cloud swaps a month for the subscriptions, a
+    // one-off credit total for the pack.
+    plans: {
+      free: { name: "Free", price: 0, period: "none", limits: { in_browser_swaps_per_month: null, max_image_bytes: 15 * 1024 * 1024 } },
+      pro: { name: "Pro", price: 7, period: "month", limits: { metered_units_per_month: 20 } },
+      "pro-annual": { name: "Pro annual", price: 70, period: "year", limits: { metered_units_per_month: 20 } },
+      studio: { name: "Studio", price: 19, period: "month", limits: { metered_units_per_month: 60 } },
+      "studio-annual": { name: "Studio annual", price: 190, period: "year", limits: { metered_units_per_month: 60 } },
+      pack: { name: "Credit pack", price: 3.99, period: "once", limits: { metered_units_total: 5 } },
+    },
     tiers: [
       { ...TIERS.pro, checkout: true },
       { ...TIERS["pro-annual"], checkout: true },

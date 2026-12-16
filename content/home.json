@@ -145,7 +145,7 @@
     },
     {
       "question": "How many free swaps do I get?",
-      "answer": "As many as you like. Free use has no daily count, no sign-in and no payment. Each swap is made on your own device and costs nothing, so you can try different garments on the same photo as often as you want."
+      "answer": "Free swaps run on your own device, with no sign-in and no payment, so you can try different garments on the same photo as often as you like. Each picture you add is capped at 15 MB, and nothing is uploaded. Paid plans make the result in the cloud instead, counted by a monthly allowance or a one-time credit pack."
     },
     {
       "question": "Can I use the result in my shop or on social media?",
@@ -222,7 +222,7 @@
             "name": "How many free swaps do I get?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "As many as you like. Free use has no daily count, no sign-in and no payment. Each swap is made on your own device and costs nothing, so you can try different garments on the same photo as often as you want."
+              "text": "Free swaps run on your own device, with no sign-in and no payment, so you can try different garments on the same photo as often as you like. Each picture you add is capped at 15 MB, and nothing is uploaded. Paid plans make the result in the cloud instead, counted by a monthly allowance or a one-time credit pack."
             }
           },
           {
