@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-17 · 换装引擎在站点服务端跑（浏览器内无可行开源模型），免费首试免登录不设付费墙；付费只在结果出现后强推（P23/P28），Pro 首月 $2.49 为主入口价。 — why: PRD 与调研结论（ev_026/ev_027：IDM-VTON、OOTDiffusion 均为 GPU 流水线，无浏览器路径）；站长明确等待期付费墙弱、出结果后强。 (from run_ef24816a-cde-design)
 - 2026-12-15 · Header sign-in is live: <AccountArea /> renders after the Try-the-tool CTA in SiteChrome's SiteHeader, and lib/site-config.json freeFirstLaunch.deferred no longer lists google_sign_in. — why: Owner asked for a homepage sign-in button (orq_rrqrdjz1iy); Google sign-in is now connected on the Worker (GOOGLE_CLIENT_ID/SECRET bound, /api/auth/config answers {"enabled":true,"methods":["google"],"salesOpen":true}), so the earlier 2026-12-15 deferral no lo (from run_80f975af-a68)
 - 2026-12-10 · 方向「Red dye fitting room」：染红底 #C9365F、白卡、Instrument Serif 标题；唯一签名是两个上传位之间及结果前后对比上的锯齿缝线。首屏工具卡约 430px 高：左两上传位＋主按钮，右结果区，桌面整屏闭环；手机首屏上半部就是「Your photo」上传位。 — why: 首页渲染实测：上传位 300px 高、结果在下方，手机首个操作落到 511px；且渲染已用完，后续修正只能写进文档由工程师执行。 (from run_fcd333cb-4d1)
 
@@ -34,6 +35,7 @@ _(none yet)_
 - 2026-12-10 · The home tool spec is caught between two gate rules: the PRD promise sentence is 265 characters and must be copied verbatim as the tool's jtbd, but a jtbd is capped at 240. A shorter wording fails as a rewording. The des — why: check_design returned tool-spec-promise-overlong and tool-spec-promise-uncovered for the same field in this run. (from run_5aed0ac9-780-design)
 
 ## Lessons
+- 2026-12-17 · 缝线签名 SVG（锯齿 seam）必须写 fill="none" stroke="#F7CE5B" stroke-width="3"，漏写 fill 会渲染成黑色实心三角带；工具卡与面板一律靠色阶分层，静止元素禁止 box-shadow，拖放区用 2px 虚线边、有文件时改实线。 — why: 首页渲染实测 [design-tell:shadow] 与 1px 描边框告警；锯齿第一次渲染时默认 fill 把签名画成了黑块。 (from run_ef24816a-cde-design)
 - 2026-12-15 · taste-hairline on this site is fixed at the root in app/globals.css (~lines 219–241): `.acw-tool details` and `.acw-faq details` drop the kit's 1px rules (separation by space/tone only); live production and preview both  — why: QA's ver_581ba924-f4a re-check counted 9 hairlines (details.ss-tool-more + bare details) that frame.css 323–332 draws; the globals.css overrides predate the finding and beat the kit's :where() specificity — do not re-investigate or re-fix. (from run_3ec2a6c1-bea)
 - 2026-12-15 · Waffo API notes: .d.ts at node_modules/@waffo/pancake-ts/dist/index.d.ts documents OnetimeProductsResource/SubscriptionProductsResource (multi-currency prices), CheckoutResource (anonymous + authenticated sessions; USD i — why: Cost turn 5 several read rounds; the SDK surface is the fastest path for the pay.mjs rewrite. (from run_7996a7af-59d)
 - 2026-12-15 · 首屏白卡工具台必须是一张有边界的卡：两个上传位、缝线、主按钮、结果区全部在卡缘内，桌面两列 grid（左 340px 上传列）实测才会不散卡；页眉品牌 nowrap、手机一个菜单按钮，否则 390 横向溢出（实测 474px）。 — why: 2026-12 设计渲染实测：上传位与结果区溢出白卡散成两张卡，页眉品牌换行成三行、手机横向滚动 474px；修正已写进 design_system.first_screen_brief 与 Components 段。 (from run_6059ad4d-444-design)

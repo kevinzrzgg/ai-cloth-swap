@@ -211,6 +211,33 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/how-to-swap-clothes-ai/",
+      "contentKey": "how-to-swap-clothes-ai",
+      "title": "How to Swap Clothes with AI: a Step-by-Step Guide",
+      "description": "A step-by-step guide to swapping clothes with AI: pick a good person photo, pick a good garment photo, use the on-page tool and fix the results that go wrong.",
+      "index": true,
+      "canonical": "/how-to-swap-clothes-ai/",
+      "navLabel": "Guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/how-to-swap-clothes-ai/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
     }
   ],
   "nav": [
@@ -221,6 +248,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Guide",
+      "href": "/how-to-swap-clothes-ai/"
     }
   ],
   "navGroups": [],
@@ -921,6 +952,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Guide",
+          "href": "/how-to-swap-clothes-ai/"
         }
       ]
     },
@@ -959,6 +994,8 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-EPPJKGJFWQ",
+    "clarity": "zu8n6ktmdl",
+    "cloudflare": "7f49baac1771463f9baf0b1fec9a4472",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aiclothswap.org"
