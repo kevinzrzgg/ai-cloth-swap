@@ -1,0 +1,160 @@
+{
+  "title": "AI Cloth Swap pricing: free tool, Pro, Studio and credit pack",
+  "description": "AI Cloth Swap pricing: the free tool runs on your device, Pro is $2 for your first month then $7 a month, and Studio is $19 a month. Compare plans and refunds.",
+  "h1": "AI Cloth Swap pricing",
+  "heroText": "These plans are for anyone who wants to try a garment on a photo: the free tool for a quick virtual try-on on your own device, and a paid plan for a photorealistic result from a stronger cloud model. Checkout is secure and you can cancel anytime. The tool itself is on the [home page](/).",
+  "ctas": [
+    {
+      "label": "Try the free tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick a card to see what it costs and what it includes. Every paid tier is one checkout, and the free tool needs no account.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Fits a garment onto your photo on your own device, with no sign-in and no count. Your photo is never uploaded, and you see the result beside the original as a before and after."
+        },
+        {
+          "title": "Pro",
+          "body": "20 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos. Pay yearly instead at $70."
+        },
+        {
+          "title": "Studio",
+          "body": "$19 a month. 60 cloud results a month from the same stronger cloud model, for a studio or shop that fits garments in volume. Pay yearly instead at $190."
+        },
+        {
+          "title": "Credit pack",
+          "body": "5 cloud results that never expire, for a one-off job with no subscription."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The table lists only the rows where the plans differ.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "Credit pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free trial of the cloud model",
+              "None",
+              "None",
+              "None"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to my photo on a paid plan?",
+      "answer": "Each cloud result sends your person photo and garment image to the site's server so the stronger model can fit the garment. Your face, pose and background stay unchanged in the result. The free tool keeps the same files on your device instead."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Open the billing portal from the link on the [pricing page](/pricing/) — you sign in first, then manage or cancel your plan there — or write through the [contact page](/contact/). Cancelling stops the next charge, and you keep the remaining cloud results until the end of the period you already paid for."
+    },
+    {
+      "question": "What happens to results I do not use this month?",
+      "answer": "The Pro and Studio allowances restart with each new billing period; unused results do not carry over. A credit pack is different: its results wait for you until you use them."
+    },
+    {
+      "question": "How does the $2 first month work?",
+      "answer": "Your first month runs at the intro price shown on the Pro card, and the plan renews at its regular monthly price afterwards. The offer is for first-time customers only, and cancelling in the billing portal (linked from the pricing page) stops the next charge."
+    },
+    {
+      "question": "Can I buy a credit pack while subscribed?",
+      "answer": "Yes. The pack is a one-time purchase that sits beside your monthly allowance, which suits a month with more product photos than usual."
+    },
+    {
+      "question": "Do you refund a plan?",
+      "answer": "Requests are handled under the rules on the [refund page](/refund/), which also explains which purchases are not refundable and what to send with a request."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "AI Cloth Swap",
+    "description": "Tool that fits a garment onto a person photo, free on the visitor's device, with paid cloud results.",
+    "dateModified": "2026-12-10",
+    "brand": {
+      "@type": "Brand",
+      "name": "AI Cloth Swap"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "description": "First month $2 for first-time customers, then $7 a month.",
+        "price": "7",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "7",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M",
+          "unitCode": "MON"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro yearly",
+        "price": "70",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "70",
+          "priceCurrency": "USD",
+          "billingDuration": "P1Y",
+          "unitCode": "ANN"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "19",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "19",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M",
+          "unitCode": "MON"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio yearly",
+        "price": "190",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "190",
+          "priceCurrency": "USD",
+          "billingDuration": "P1Y",
+          "unitCode": "ANN"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Credit pack",
+        "price": "3.99",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+}
