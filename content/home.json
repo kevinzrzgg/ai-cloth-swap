@@ -3,7 +3,7 @@
   "index": true,
   "primary_keyword": "ai cloth swap",
   "title": "AI Cloth Swap – Try Clothes on Your Photo Free, No Sign Up",
-  "description": "Swap the clothes in a photo in your browser. Add a person photo and a garment image, see the result beside the original and download it free, no sign up.",
+  "description": "Free AI clothes changer and cloth swap tool: change the clothes in a photo in your browser. Add a person photo and a garment image, see the result and download it, no sign up.",
   "h1": "AI cloth swap: try clothes on your photo",
   "heroText": "AI Cloth Swap puts a different garment on the person in your photo and shows the result beside the original, with the face, pose and background unchanged. It is free and needs no sign up: the clothes swap runs in your browser on your own device, nothing is uploaded, and you can download the picture when it is done.",
   "ctas": [
@@ -97,6 +97,11 @@
       ]
     },
     {
+      "id": "clothes-changer",
+      "title": "Use it as your AI clothes changer",
+      "body": "AI Cloth Swap is an AI clothes changer: give it a photo of a person and a picture of the garment you would rather see, and it changes the clothes in the photo right in your browser. The face, pose and background stay exactly as they were — only the clothing area is replaced with the new piece.\n\nIt is free and needs no sign up, and the change-clothes AI work happens on your own device, so your pictures are never uploaded. That makes it a quick way to change clothes in a picture before you post it: restyle an old selfie, see how a shop's product photo reads on a body, or try a different shirt on the same photo as often as you like.\n\nTo use it as your clothes changer, add a person photo and a garment image in the tool at the top of this page, press Swap, and compare the new picture with the original before you download it. If your device is slow or you want a sharper fit, the paid cloud plan makes the same change on the server — see the [pricing page](/pricing/)."
+    },
+    {
       "id": "limitations",
       "title": "What it cannot do yet",
       "body": "The tool is honest about its edges, so you know when a result needs a second try.",
@@ -166,6 +171,10 @@
     {
       "question": "What do people use it for?",
       "answer": "Checking a shop's product photo on your own picture before you order, trying a jacket over an outfit for a profile picture or a post, showing one of your garments on a model photo you own the rights to, and comparing two tops on the same photo by fitting again."
+    },
+    {
+      "question": "Does this work as an AI clothes changer?",
+      "answer": "Yes. Upload a photo of a person and a picture of a garment, and the tool changes the clothes in the picture on your device — free, with no sign up and nothing uploaded. The face, pose and background stay as they are; only the clothing area is replaced, and you download the changed photo when it is done."
     }
   ],
   "schema": {

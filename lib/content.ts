@@ -156,7 +156,14 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  const source = String(value ?? "");
+  // Author-approved paragraph breaks (\n\n) are copy, not noise: sanitize each
+  // paragraph on its own and keep the breaks, so sections still render as
+  // separate paragraphs after the sentence pass.
+  if (/\n\n+/.test(source)) {
+    return source.split(/\n\n+/).map((para) => sanitizeProse(para)).filter(Boolean).join("\n\n");
+  }
+  const normalized = stripEvidenceMarkers(source).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())

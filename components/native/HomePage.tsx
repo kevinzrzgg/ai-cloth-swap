@@ -122,8 +122,12 @@ function BodySection({ sec, last, s }: { sec: Sec; last: string; s: ReturnType<t
     </div>
   ) : undefined;
   void last;
+  /* Multi-paragraph bodies from the approved copy: the first paragraph is the
+     section lead, the rest render as their own paragraphs below it. */
+  const paras = sec.body.split(/\n\n+/);
   return (
-    <Section id={sec.id} title={sec.title} lead={md(sec.body)} band={BAND.has(sec.id)} aside={aside}>
+    <Section id={sec.id} title={sec.title} lead={md(paras[0])} band={BAND.has(sec.id)} aside={aside}>
+      {paras.slice(1).map((p, i) => <p key={i}>{md(p)}</p>)}
       {sec.id === "uses" && sec.items?.length ? <UsesTable items={sec.items} s={s} /> : points.length ? <Points items={points} ordered={Boolean(sec.steps)} /> : null}
       {sec.id === "cloud-plan" ? <CloudPlanTable s={s} /> : null}
       {sec.id === "how-it-works" ? <FlowFigure /> : null}
