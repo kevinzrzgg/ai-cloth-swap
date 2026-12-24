@@ -1,0 +1,123 @@
+{
+  "h1": "How to Swap Clothes with AI: a Step-by-Step Guide",
+  "description": "A step-by-step guide to swapping clothes with AI: pick a good person photo, pick a good garment photo, use the on-page tool and fix the results that go wrong.",
+  "heroText": "A clothes swap needs two pictures: one of the person, one of the garment. This guide walks through choosing both, running the [tool on the home page](/#tool), and straightening out a result that comes out looking wrong.",
+  "ctas": [
+    { "label": "Open the tool", "href": "/#tool", "primary": true },
+    { "label": "Back to the home page", "href": "/" }
+  ],
+  "sections": [
+    {
+      "id": "pick-the-person-photo",
+      "title": "Pick a good person photo",
+      "body": "The swap fits the garment to what it can see, so give it a clear, complete view of the body. A phone photo taken by someone else usually works; a selfie usually does not.",
+      "items": [
+        {
+          "title": "Shoot from the front",
+          "body": "A straight-on, full-body shot gives the tool the body shape it needs. A side or three-quarter view leaves it guessing where the garment's edges land."
+        },
+        {
+          "title": "Stand, don't slouch",
+          "body": "Standing upright with arms relaxed works best. A garment fitted over crossed arms or a seated pose comes out warped at the sleeves."
+        },
+        {
+          "title": "Use even light",
+          "body": "Soft, even daylight — outdoors or by a window — beats a single harsh lamp. A deep shadow across the body reads as a different garment colour."
+        },
+        {
+          "title": "Keep the whole outfit visible",
+          "body": "The photo should show everything you want to replace. If the top is hidden under a coat, take the coat off first or swap the coat instead."
+        }
+      ]
+    },
+    {
+      "id": "pick-the-garment-photo",
+      "title": "Pick a good garment photo",
+      "body": "The tool needs to see the garment the way a shop catalogue does: flat, straight-on and alone.",
+      "items": [
+        {
+          "title": "Flat lay, hanger or product shot",
+          "body": "A garment laid flat on a plain surface, hanging on a hanger against a wall, or a store's product photo all work. Each of the three shows the whole shape at once."
+        },
+        {
+          "title": "A straight-on angle beats a draped one",
+          "body": "A photo taken directly above or in front shows the true proportions. A heavily draped shot with folds everywhere is much harder to fit."
+        },
+        {
+          "title": "Whole garment in frame",
+          "body": "Cut nothing off. A sleeve or hem that is cropped out of the garment photo comes out cropped in the swap too."
+        },
+        {
+          "title": "A plain background helps",
+          "body": "A white sheet, a wall or the shop's own grey backdrop separates the garment from everything behind it, so nothing extra gets carried into the swap."
+        }
+      ]
+    },
+    {
+      "id": "use-the-tool",
+      "title": "Use the tool on the home page",
+      "body": "Everything happens on the [home page](/#tool): choose two files, set two sliders, compare the result with the original, download it.",
+      "steps": [
+        {
+          "title": "Choose your person photo",
+          "body": "Open the [home page](/#tool) and select or drop your full-body photo into the first slot."
+        },
+        {
+          "title": "Choose the garment photo",
+          "body": "Select or drop the garment image into the second slot, beside the first."
+        },
+        {
+          "title": "Start the swap",
+          "body": "Press the swap button and give it a few seconds. A progress bar shows where the job is."
+        },
+        {
+          "title": "Adjust the garment size",
+          "body": "If the garment sits too small or too large on the body, move the Garment size slider and set the fit you want."
+        },
+        {
+          "title": "Adjust the blend strength",
+          "body": "The Blend strength slider sets how strongly the new garment takes over the photo. Raise it when the old outfit still shows through, lower it when the edges look too sharp."
+        },
+        {
+          "title": "Compare side by side",
+          "body": "Drag the comparison handle across the result to slide between your original photo and the swap."
+        },
+        {
+          "title": "Download",
+          "body": "Happy with it? Download the image to your device. Not happy? Adjust a slider or try a different photo and run the swap again."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "body": "Most swaps that look wrong come back to the source photos. Find the symptom below and change that one thing first.",
+      "items": [
+        {
+          "title": "The result looks warped",
+          "body": "The person photo is probably a side view or a seated pose. Retake it from the front, standing, with arms relaxed."
+        },
+        {
+          "title": "The garment floats or overlaps wrongly",
+          "body": "The two photos are far apart in scale. Retake the garment photo flat and straight-on, or set Garment size before you run the swap."
+        },
+        {
+          "title": "The colour looks off",
+          "body": "Harsh light on the person photo tints the swap. Retake it in even daylight."
+        },
+        {
+          "title": "The old outfit still shows at the edges",
+          "body": "Raise Blend strength a little and run the swap again."
+        },
+        {
+          "title": "The swap looks blurry",
+          "body": "The source photo is too small or too compressed. Use the original file from the camera, not a screenshot or a copy saved from a social feed."
+        },
+        {
+          "title": "Nothing happens when you press the button",
+          "body": "Check both slots hold an image, and that the files are ordinary JPG or PNG photos."
+        }
+      ]
+    }
+  ]
+}
