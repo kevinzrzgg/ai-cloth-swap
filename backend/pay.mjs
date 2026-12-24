@@ -7,8 +7,29 @@
 // Waffo signs every webhook with its own per-environment key pair, which the SDK
 // carries built in, so webhook verification needs no stored secret.
 import { WaffoPancake, Environment, CouponDiscountType, CouponDuration, verifyWebhook } from "@waffo/pancake-ts";
-import { json, error, nowIso } from "./api.mjs";
+import { json, error, newId, nowIso } from "./api.mjs";
 import { sessionOf } from "./auth.mjs";
+
+// Funnel measurement and recovery (conversion steps 7–8). Every checkout open,
+// error and sign-in request is recorded as an event, and every checkout session is
+// persisted in shipsite_checkouts under a unique merchant reference before the
+// redirect, so an expired unpaid checkout can be identified — and reminded once,
+// only with the buyer's explicit consent, never on unverified evidence. Sending
+// itself stays unwired until the owner's email key exists (backend/site.mjs).
+const track = async (env, name, path, props) => {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(newId("evt_"), String(name).slice(0, 64), String(path).slice(0, 300), JSON.stringify(props ?? {}), nowIso(), "")
+      .run();
+  } catch (thrown) {
+    console.error(`shipsite-pay-track ${String(thrown?.message ?? thrown).slice(0, 200)}`);
+  }
+};
+const digestOf = async (text) => {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text)));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+};
 
 // The approved pricing contract (content/pricing.json): Pro $7/mo · $70/yr, Studio
 // $19/mo · $190/yr, credit pack $3.99 once; Pro's first month is $2 for new customers.
@@ -202,16 +223,20 @@ export async function handlePayApi(request, env, url, pathname, method) {
     return json(p);
   }
   if (pathname === "/api/pay/checkout" && method === "GET") {
-    if (!salesOpen(env)) return error(403, "sales_paused", "Paid plans are not on sale yet.");
+    const fail = (status, code, message) =>
+      track(env, "checkout_error", "/api/pay/checkout", { code, plan: tier ?? null }).then(() => error(status, code, message));
+    if (!salesOpen(env)) return fail(403, "sales_paused", "Paid plans are not on sale yet.");
     const tier = url.searchParams.get("plan");
     const tierInfo = tier && TIERS[tier];
-    if (!tierInfo) return error(400, "unknown_plan", "That plan does not exist.");
+    if (!tierInfo) return fail(400, "unknown_plan", "That plan does not exist.");
     const session = await sessionOf(request, env);
     if (!session) {
       // The account gate: a browser opening the link is sent to sign in and comes back
-      // to this same checkout; a script calling it gets the 401 JSON.
+      // to this same checkout, so the buy click goes straight to the payment page once
+      // signed in; a script calling it gets the 401 JSON. Every sign-in request is counted.
       const back = new URL("/api/pay/checkout", url.origin);
       back.search = url.search;
+      await track(env, "checkout_signin", "/api/pay/checkout", { plan: tier });
       if (wantsHtml(request)) {
         return new Response(null, { status: 302, headers: { Location: `/api/auth/google/start?returnTo=${encodeURIComponent(back.href)}` } });
       }
@@ -219,10 +244,24 @@ export async function handlePayApi(request, env, url, pathname, method) {
     }
     const products = await productsOf(env);
     const productId = products?.[tier];
-    if (!productId) return error(503, "payment_not_connected", "Payment is not connected yet.");
+    if (!productId) return fail(503, "payment_not_connected", "Payment is not connected yet.");
     const client = clientOf(env);
     const back = url.searchParams.get("back");
     const backPath = back && back.startsWith("/") && !back.startsWith("//") ? back : "/pricing/";
+    // A unique merchant reference for this exact checkout, persisted before the
+    // redirect: the signed webhook binds the payment back to this row, and an expired
+    // unpaid row is an identified abandoned checkout (conversion step 8).
+    const checkoutId = newId("chk_");
+    const reference = `shipsite:${checkoutId.slice(4)}`.slice(0, 128);
+    if (env.DB) {
+      try {
+        await env.DB.prepare("INSERT INTO shipsite_checkouts (id, reference, email, tier_id, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)")
+          .bind(checkoutId, reference, session.email, tier, String(tierInfo.intro ? tierInfo.intro.priceUsd : tierInfo.priceUsd), nowIso())
+          .run();
+      } catch (thrown) {
+        console.error(`shipsite-pay-checkout-row ${String(thrown?.message ?? thrown).slice(0, 200)}`);
+      }
+    }
     const params = {
       productId,
       currency: "USD",
@@ -233,7 +272,7 @@ export async function handlePayApi(request, env, url, pathname, method) {
         shipsite_tier_id: tier,
         shipsite_account_email: session.email,
       },
-      orderMerchantExternalId: `shipsite:${session.email}`.slice(0, 128),
+      orderMerchantExternalId: reference,
       // The buyer identity the billing portal later reads this order's plan under.
       buyerIdentity: session.email,
     };
@@ -241,8 +280,15 @@ export async function handlePayApi(request, env, url, pathname, method) {
       const promoCode = await introCouponOf(env, productId);
       if (promoCode) params.promotionCode = promoCode;
     }
-    const checkout = await client.checkout.authenticated.create(params);
-    if (!checkout?.checkoutUrl) return error(502, "checkout_failed", "The payment page could not be opened.");
+    const checkout = await client.checkout.authenticated.create(params).catch((thrown) => {
+      console.error(`shipsite-pay-checkout-create ${String(thrown?.message ?? thrown).slice(0, 200)}`);
+      return null;
+    });
+    if (!checkout?.checkoutUrl) return fail(502, "checkout_failed", "The payment page could not be opened.");
+    // The hosted payment page opened — the funnel step between the buy click and the
+    // payment that was invisible before. The order digest keeps the webhook's purchase
+    // event joinable to this open.
+    await track(env, "checkout_open", "/api/pay/checkout", { plan: tier, ref: await digestOf(reference) });
     return new Response(null, { status: 303, headers: { Location: checkout.checkoutUrl } });
   }
   if (pathname === "/api/pay/return" && method === "GET") {
@@ -298,14 +344,77 @@ export async function handlePayApi(request, env, url, pathname, method) {
       const annual = tier.endsWith("-annual");
       const paid = type === "order.completed" || type === "subscription.activated" || type === "subscription.payment_succeeded" || type === "subscription.renewed";
       const ended = type.startsWith("refund.") || type === "subscription.deactivated" || type === "subscription.canceled";
+      const email = String(data.buyerEmail ?? meta.shipsite_account_email ?? "");
+      const reference = String(data.orderMerchantExternalId ?? "").slice(0, 128);
+      const orderDigest = await digestOf(`${env.SHIPSITE_ENVIRONMENT ?? ""}:${data.orderId}`);
+      // Bind the signed webhook back to the exact checkout row this session opened:
+      // first by its unique merchant reference, then — Waffo metadata does not always
+      // survive — by the buyer's newest still-open checkout of the same tier, matched
+      // on the verified buyer email, never the last pending row of anyone.
+      const bindCheckout = async (status) => {
+        if (reference) {
+          const byRef = await env.DB.prepare("UPDATE shipsite_checkouts SET status = ?, completed_at = ?, order_id = ? WHERE reference = ? AND status = 'pending' RETURNING id")
+            .bind(status, nowIso(), String(data.orderId), reference).first();
+          if (byRef?.id) return byRef.id;
+        }
+        if (!email) return null;
+        const byBuyer = await env.DB
+          .prepare("UPDATE shipsite_checkouts SET status = ?, completed_at = ?, order_id = ? WHERE id = (SELECT id FROM shipsite_checkouts WHERE status = 'pending' AND tier_id = ? AND email = ? ORDER BY created_at DESC LIMIT 1) RETURNING id")
+          .bind(status, nowIso(), String(data.orderId), tier, email).first();
+        return byBuyer?.id ?? null;
+      };
       if (paid) {
-        await grantAccount(env, data.orderId, data.buyerEmail ?? meta.shipsite_account_email ?? "", tier, "active", new Date(Date.now() + (annual ? 365 : 31) * 86400000).toISOString());
+        await grantAccount(env, data.orderId, email, tier, "active", new Date(Date.now() + (annual ? 365 : 31) * 86400000).toISOString());
+        const checkoutId = await bindCheckout("completed");
+        // Retries of the same provider order are deduplicated by order digest, so the
+        // funnel counts one payment once (the same order digest as checkout_open).
+        const seen = await env.DB.prepare("SELECT id FROM shipsite_events WHERE name = 'purchase' AND json_extract(props, '$.order') = ? LIMIT 1").bind(orderDigest).first();
+        if (!seen) await track(env, "purchase", "/api/pay/webhook", { provider: "waffo", tier, amount_usd: amountUsd ?? null, order: orderDigest, checkout: checkoutId });
       } else if (ended) {
-        await grantAccount(env, data.orderId, data.buyerEmail ?? meta.shipsite_account_email ?? "", tier, "cancelled", null);
+        await grantAccount(env, data.orderId, email, tier, "cancelled", null);
+        const checkoutId = await bindCheckout("cancelled");
+        const seen = await env.DB.prepare("SELECT id FROM shipsite_events WHERE name = 'refund' AND json_extract(props, '$.order') = ? LIMIT 1").bind(orderDigest).first();
+        if (!seen) await track(env, "refund", "/api/pay/webhook", { provider: "waffo", tier, amount_usd: amountUsd ?? null, order: orderDigest, checkout: checkoutId });
       }
     }
     console.log(`shipsite-payment ${JSON.stringify({ type, tier, amount_usd: amountUsd ?? null, project: env.SHIPSITE_PROJECT_ID ?? null })}`);
     return json({ received: true });
+  }
+  // Recovery (conversion step 8), identification only: the counts name the expired
+  // unpaid checkouts the funnel could not see before. They are aggregate — no buyer
+  // email is exposed — and a reminder can ever go out only once per checkout
+  // (reminder_sent_at), only after the buyer's explicit consent
+  // (POST /api/pay/remind), and never while the sending service itself is unwired
+  // (backend/site.mjs): on unverified evidence, nobody is contacted.
+  if (pathname === "/api/pay/remind" && method === "POST") {
+    if (!env.DB) return error(503, "database_not_connected", "The checkout store is not connected.");
+    const session = await sessionOf(request, env);
+    if (!session) return error(401, "sign_in_required", "Sign in first.");
+    const row = await env.DB
+      .prepare("UPDATE shipsite_checkouts SET reminder_consent = 1 WHERE id = (SELECT id FROM shipsite_checkouts WHERE email = ? AND status = 'pending' ORDER BY created_at DESC LIMIT 1) RETURNING id")
+      .bind(session.email).first();
+    if (!row?.id) return error(404, "no_pending_checkout", "There is no unfinished checkout to be reminded about.");
+    return json({ ok: true, consent: "recorded", checkoutId: row.id }, 201);
+  }
+  if (pathname === "/api/pay/abandoned" && method === "GET") {
+    const headers = { "Cache-Control": "public, max-age=60" };
+    if (!env.DB) return json({ expiredUnpaid: 0, awaitingReminder: 0, reminded: 0, windowHours: 24 }, 200, headers);
+    const cutoff = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    const row = await env.DB
+      .prepare(
+        "SELECT " +
+          "SUM(CASE WHEN status = 'pending' AND created_at <= ? THEN 1 ELSE 0 END) AS expiredUnpaid, " +
+          "SUM(CASE WHEN status = 'pending' AND created_at <= ? AND reminder_consent = 1 AND reminder_sent_at IS NULL THEN 1 ELSE 0 END) AS awaitingReminder, " +
+          "SUM(CASE WHEN reminder_sent_at IS NOT NULL THEN 1 ELSE 0 END) AS reminded " +
+          "FROM shipsite_checkouts",
+      )
+      .bind(cutoff, cutoff)
+      .first();
+    return json(
+      { expiredUnpaid: row?.expiredUnpaid ?? 0, awaitingReminder: row?.awaitingReminder ?? 0, reminded: row?.reminded ?? 0, windowHours: 24 },
+      200,
+      headers,
+    );
   }
   return error(404, "not_found", "No such API route.");
 }
