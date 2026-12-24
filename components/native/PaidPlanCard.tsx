@@ -75,7 +75,7 @@ export default function PaidPlanCard({
           data-shipsite-checkout
           data-product={monthly.id}
         >
-          Get {title} — {monthly.intro ? `${usd(monthly.intro.price)} first month, then ${usd(monthly.price)} a month` : `${usd(monthly.price)} a month`}
+          Get {title} — {usd(monthly.price)} a month
         </a>
       </div>
       <div className="acw-tier-period" data-shipsite-period="annual" hidden={!annualOn}>
