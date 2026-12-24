@@ -159,6 +159,33 @@
       "lastModified": "2026-12-10"
     },
     {
+      "path": "/acceptable-use/",
+      "contentKey": "acceptable-use",
+      "title": "Acceptable Use Policy | AI Cloth Swap",
+      "description": "What AI Cloth Swap may and may not be used for: prohibited content, prohibited conduct, how violations are enforced, and how to report a violation or appeal a suspension.",
+      "index": true,
+      "canonical": "/acceptable-use/",
+      "navLabel": "Acceptable Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": false,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookie Policy | AI Cloth Swap",
@@ -984,6 +1011,10 @@
           "href": "/terms/"
         },
         {
+          "label": "Acceptable Use",
+          "href": "/acceptable-use/"
+        },
+        {
           "label": "Cookie Policy",
           "href": "/cookies/"
         }
@@ -996,6 +1027,7 @@
     "ga4": "G-EPPJKGJFWQ",
     "clarity": "zu8n6ktmdl",
     "cloudflare": "7f49baac1771463f9baf0b1fec9a4472",
+    "gtm": "GTM-PRMNK2QC",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aiclothswap.org"

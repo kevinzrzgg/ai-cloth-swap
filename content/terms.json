@@ -8,22 +8,12 @@
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "The tool is for trying a garment on a photo you have the right to use.",
-      "items": [
-        {
-          "title": "Photos you may use",
-          "body": "Use photos of yourself or of people who agreed, and garments you own or may show. Do not upload images you have no right to."
-        },
-        {
-          "title": "What is not allowed",
-          "body": "No attempt to overload the service, to get around paying for cloud results, or to use the tool to misrepresent a real product or person."
-        }
-      ]
+      "body": "The tool is for trying a garment on a photo you have the right to use. The full rules — the content that is prohibited, the conduct that is prohibited, how violations are enforced, and how to report a violation or appeal — are set out in the [Acceptable Use Policy](/acceptable-use/)."
     },
     {
       "id": "your-account-and-plan",
       "title": "Your account and plan",
-      "body": "A paid plan renews on the period shown on the [pricing page](/pricing/) until you cancel in the billing portal, which that page links once you are signed in. You are responsible for keeping your sign-in private and for the charges on your plan."
+      "body": "A paid plan renews on the period shown on the [pricing page](/pricing/) until you cancel in the billing portal, which that page links once you are signed in. You are responsible for keeping your sign-in private and for the charges on your plan. Your personal data is handled as described in the [privacy policy](/privacy/), which gives you the right to access your data and to have it deleted."
     },
     {
       "id": "results-and-liability",

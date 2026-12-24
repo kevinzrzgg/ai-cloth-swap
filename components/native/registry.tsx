@@ -12,6 +12,7 @@ import PrivacyPage from "./PrivacyPage";
 import HowToSwapClothesAiPage from "./HowToSwapClothesAiPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
+import AcceptableUsePage from "./AcceptableUsePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -32,5 +33,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-to-swap-clothes-ai/": HowToSwapClothesAiPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
+  "/acceptable-use/": AcceptableUsePage,
 };
 
