@@ -37,10 +37,6 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
         >
           <span className="acw-plan-option-name">{tier.period === "once" ? "One-time" : "Free"}</span>
           <span className="acw-plan-option-size">{tier.perMonth ? tier.points[0] : "No cloud swaps — runs on your device"}</span>
-          <span className="acw-plan-option-price">
-            {usd(tier.price)} {PERIOD[tier.period]}
-            {tier.perMonth ? <> · ${perResult(tier).toFixed(2)} a swap</> : null}
-          </span>
         </li>
       </ul>
       <p className="acw-tier-body">{md(item.body)}</p>
@@ -48,7 +44,7 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
       ) : (
         <a className="acw-button" href={`/api/pay/checkout?plan=${tier.id}`} data-shipsite-checkout data-product={tier.id}>
-          Get {item.title} — {usd(tier.price)} once
+          Get {item.title}
         </a>
       )}
     </article>

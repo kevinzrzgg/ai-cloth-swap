@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { perResult, usd, type Tier } from "@/lib/pricing-tiers";
+import { usd, type Tier } from "@/lib/pricing-tiers";
 
 /**
  * A plan card that sells in two periods (the owner's image 2): the card carries
@@ -48,9 +48,6 @@ export default function PaidPlanCard({
           >
             <span className="acw-plan-option-name">{t.period === "year" ? "Annual" : "Monthly"}</span>
             <span className="acw-plan-option-size">{t.points[0]}</span>
-            <span className="acw-plan-option-price">
-              {usd(t.price)} {t.period === "year" ? "a year" : "a month"} · ${perResult(t).toFixed(2)} a swap
-            </span>
           </li>
         ))}
       </ul>
@@ -75,7 +72,7 @@ export default function PaidPlanCard({
           data-shipsite-checkout
           data-product={monthly.id}
         >
-          Get {title} — {usd(monthly.price)} a month
+          Get {title}
         </a>
       </div>
       <div className="acw-tier-period" data-shipsite-period="annual" hidden={!annualOn}>
@@ -83,14 +80,14 @@ export default function PaidPlanCard({
           <span className="acw-tier-amount">{usd(annual.price)}</span>
           <span> / a year</span>
         </p>
-        <p className="acw-tier-intro">Billed {usd(annual.price)} once a year — save {save}% versus monthly.</p>
+        <p className="acw-tier-intro">Billed once a year — save {save}% versus monthly.</p>
         <a
           className="acw-button"
           href={`/api/pay/checkout?plan=${annual.id}`}
           data-shipsite-checkout
           data-product={annual.id}
         >
-          Get {title} — {usd(annual.price)} a year
+          Get {title}
         </a>
       </div>
       <p className="acw-tier-body">{body}</p>
