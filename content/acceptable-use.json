@@ -1,0 +1,99 @@
+{
+  "title": "Acceptable Use Policy | AI Cloth Swap",
+  "description": "What AI Cloth Swap may and may not be used for: prohibited content, prohibited conduct, how violations are enforced, and how to report a violation or appeal a suspension.",
+  "h1": "AI Cloth Swap acceptable use policy",
+  "heroText": "This policy is part of the [terms](/terms/) and states what the [tool](/) may and may not be used for. It applies to every use of the site, free or paid.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "prohibited-content",
+      "title": "Prohibited content",
+      "body": "The tool may not be used to make any of the following. A request for them is refused and the result is not delivered.",
+      "items": [
+        {
+          "title": "Nudity and sexually explicit material",
+          "body": "No nude, sexual or otherwise NSFW images, and no using the tool to undress a person in a photo."
+        },
+        {
+          "title": "Graphic violence or gore",
+          "body": "No images that depict serious injury, torture or gore."
+        },
+        {
+          "title": "Violation of others' privacy",
+          "body": "No photos taken or shared without the consent of the person in them, and no surveillance, voyeuristic or stalking uses."
+        },
+        {
+          "title": "Child safety",
+          "body": "Absolutely no sexualization or endangerment of minors. Any such attempt is removed and reported to the authorities where the law requires it."
+        },
+        {
+          "title": "Deepfakes and impersonation",
+          "body": "No image that shows a real person doing or saying something they never did, made without their consent."
+        },
+        {
+          "title": "Non-consensual intimate imagery (NCII)",
+          "body": "No intimate image of a person made or shared without their consent, under any circumstances."
+        },
+        {
+          "title": "Intellectual property and counterfeiting",
+          "body": "No garment designs, brand marks or other material you have no right to use, and no counterfeits of products or brands."
+        },
+        {
+          "title": "False or misleading claims",
+          "body": "No fake product photos, fake endorsements or fake documentation presented as real."
+        }
+      ]
+    },
+    {
+      "id": "prohibited-conduct",
+      "title": "Prohibited conduct",
+      "body": "The following ways of using the site are not allowed either.",
+      "items": [
+        {
+          "title": "Photos you have no right to use",
+          "body": "Do not upload a photo you do not own or have permission to use."
+        },
+        {
+          "title": "Bypassing payment",
+          "body": "Do not attempt to obtain paid cloud results without paying for them, including by exploiting errors or reusing another account's allowance."
+        },
+        {
+          "title": "Overloading the service",
+          "body": "Do not submit jobs in a volume or at a rate that degrades the service for other users."
+        },
+        {
+          "title": "Automated abuse",
+          "body": "No bots, scripts or other automated access that the site has not provided for."
+        }
+      ]
+    },
+    {
+      "id": "enforcement",
+      "title": "Enforcement",
+      "body": "A violation may result in removal of the result, in suspension or termination of the account and plan without refund where the terms allow it, and, where required by law, in cooperation with the authorities. Reports are reviewed within 2 business days."
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting a violation",
+      "body": "Anyone may report a violation, including the subject of an image, and reporting is free. Send the report through the [contact page](/contact/) with the result URL or a screenshot."
+    },
+    {
+      "id": "appeals",
+      "title": "Appeals",
+      "body": "A user whose account has been suspended may reply through the [contact page](/contact/) to ask for a review of the decision. The site answers every appeal within 2 business days."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI Cloth Swap acceptable use policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Cloth Swap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Cloth Swap"
+    }
+  }
+}
