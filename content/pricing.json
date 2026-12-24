@@ -30,7 +30,7 @@
         },
         {
           "title": "Credit pack",
-          "body": "$3.99 once. 5 cloud results that never expire, for a one-off job with no subscription."
+          "body": "5 cloud results that never expire, for a one-off job with no subscription."
         }
       ]
     },
@@ -90,6 +90,7 @@
     "@type": "Product",
     "name": "AI Cloth Swap",
     "description": "Tool that fits a garment onto a person photo, free on the visitor's device, with paid cloud results.",
+    "dateModified": "2026-12-10",
     "brand": {
       "@type": "Brand",
       "name": "AI Cloth Swap"

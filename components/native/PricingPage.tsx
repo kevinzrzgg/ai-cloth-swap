@@ -69,15 +69,20 @@ export default function PricingPage({ content, config }: { content: PageContent;
     ["Account needed", "No", "Google sign-in", "Google sign-in", "Google sign-in"],
     ["Renews", "Never", "Monthly or yearly", "Monthly or yearly", "Never"],
   ];
+  const updatedAt = config.routes.find((r) => r.path === "/pricing/")?.lastModified;
+  const updated = updatedAt
+    ? new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric" }).format(new Date(`${updatedAt}T00:00:00`))
+    : null;
   return (
     <SiteShell config={config} strings={s}>
       <Container className="acw-page-head">
         <h1>{content.h1}</h1>
         <p>{md(content.heroText)}</p>
+        {updated ? <p className="acw-updated">{s.legalUpdated}: {updated}</p> : null}
       </Container>
       <Section id="plans" title={plans?.title ?? "Plans"} lead={md(plans?.body ?? "")} className="acw-plans">
         <p className="acw-note">
-          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get Credit pack — $3.99 once</a> for 5 cloud results that never expire. Running every month: Pro at $7 a month, or $70 a year (a $14 saving) with the yearly plan.
+          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get the Credit pack</a> — one payment for 5 cloud results that never expire. Running every month: Pro or Studio, monthly or with the yearly plan that saves two months.
         </p>
         <div className="acw-tiers">
           {(plans?.items ?? []).map((it) => {
