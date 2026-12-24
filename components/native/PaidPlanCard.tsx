@@ -52,20 +52,13 @@ export default function PaidPlanCard({
         ))}
       </ul>
       <div className="acw-tier-period" data-shipsite-period="monthly" hidden={annualOn}>
+        <p className="acw-tier-price">
+          <span className="acw-tier-amount">{usd(monthly.price)}</span>
+          <span> / a month</span>
+        </p>
         {monthly.intro ? (
-          <>
-            <p className="acw-tier-price">
-              <span className="acw-tier-amount">{usd(monthly.intro.price)}</span>
-              <span className="acw-tier-was">{usd(monthly.price)}</span>
-            </p>
-            <p className="acw-tier-intro">First month, then {usd(monthly.price)} a month.</p>
-          </>
-        ) : (
-          <p className="acw-tier-price">
-            <span className="acw-tier-amount">{usd(monthly.price)}</span>
-            <span> / a month</span>
-          </p>
-        )}
+          <p className="acw-tier-intro">{monthly.intro.note}</p>
+        ) : null}
         <a
           className="acw-button"
           href={`/api/pay/checkout?plan=${monthly.id}`}

@@ -382,7 +382,7 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-tier-benefit { margin: 0; color: var(--text-muted); min-height: 3em; }
 .acw-tier-price { margin: 0; display: flex; align-items: baseline; gap: 0.3rem; font-variant-numeric: tabular-nums; }
 .acw-tier-amount { font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-5); line-height: 1; }
-.acw-tier-was { font-size: var(--step-1); font-weight: 400; opacity: 0.7; text-decoration: line-through; }
+
 .acw-tier-terms, .acw-tier-note { margin: 0; font-size: var(--step--1); color: var(--text-muted); }
 .acw-tier-body { margin: 0; display: grid; gap: 0.4rem; flex: 1; }
 .acw-tier-body ul, .acw-tier-body ol { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.4rem; }
