@@ -41,6 +41,10 @@
         {
           "title": "False or misleading claims",
           "body": "No fake product photos, fake endorsements or fake documentation presented as real."
+        },
+        {
+          "title": "Hate speech and harassment",
+          "body": "No hate speech, harassment, bullying, or attacking language targeting people or groups based on race, ethnicity, national origin, religion, belief, disability, gender, gender identity, age or sexual orientation."
         }
       ]
     },
@@ -70,7 +74,7 @@
     {
       "id": "enforcement",
       "title": "Enforcement",
-      "body": "A violation may result in removal of the result, in suspension or termination of the account and plan without refund where the terms allow it, and, where required by law, in cooperation with the authorities. Reports are reviewed within 2 business days."
+      "body": "A violation may result in removal of the result, in suspension or termination of the account and plan without refund where the terms allow it, and, where required by law, in cooperation with the authorities. Hate speech and harassment content is treated the same as the other prohibited categories: the result is removed, the account may be suspended or terminated, and reports are reviewed within 2 business days."
     },
     {
       "id": "reporting",
