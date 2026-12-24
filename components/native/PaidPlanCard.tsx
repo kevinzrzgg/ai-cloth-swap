@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usd, type Tier } from "@/lib/pricing-tiers";
+import { perResult, usd, type Tier } from "@/lib/pricing-tiers";
 
 /**
  * A plan card that sells in two periods (the owner's image 2): the card carries
@@ -47,7 +47,9 @@ export default function PaidPlanCard({
             data-product={t.id}
           >
             <span className="acw-plan-option-name">{t.period === "year" ? "Annual" : "Monthly"}</span>
+            <span className="acw-plan-option-price">{usd(t.price)}</span>
             <span className="acw-plan-option-size">{t.points[0]}</span>
+            <span className="acw-plan-option-per">${perResult(t).toFixed(2)} a swap</span>
           </li>
         ))}
       </ul>

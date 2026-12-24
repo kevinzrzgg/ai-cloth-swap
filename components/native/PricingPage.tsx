@@ -36,10 +36,11 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
           data-product={tier.id}
         >
           <span className="acw-plan-option-name">{tier.period === "once" ? "One-time" : "Free"}</span>
+          <span className="acw-plan-option-price">{usd(tier.price)}</span>
           <span className="acw-plan-option-size">{tier.perMonth ? tier.points[0] : "No cloud swaps — runs on your device"}</span>
+          <span className="acw-plan-option-per">{tier.perMonth ? `$${perResult(tier).toFixed(2)} a swap` : "—"}</span>
         </li>
       </ul>
-      <p className="acw-tier-body">{md(item.body)}</p>
       {tier.period === "none" ? (
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
       ) : (
@@ -47,6 +48,7 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
           Get {item.title}
         </a>
       )}
+      <p className="acw-tier-body">{md(item.body)}</p>
     </article>
   );
 }
@@ -71,15 +73,13 @@ export default function PricingPage({ content, config }: { content: PageContent;
     : null;
   return (
     <SiteShell config={config} strings={s}>
-      <Container className="acw-page-head">
+      <Container className="acw-page-head acw-pricing-head">
         <h1>{content.h1}</h1>
-        <p>{md(content.heroText)}</p>
         {updated ? <p className="acw-updated">{s.legalUpdated}: {updated}</p> : null}
       </Container>
-      <Section id="plans" title={plans?.title ?? "Plans"} lead={md(plans?.body ?? "")} className="acw-plans">
-        <p className="acw-note">
-          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get the Credit pack</a> — one payment for 5 cloud results that never expire. Running every month: Pro or Studio, monthly or with the yearly plan that saves two months.
-        </p>
+      {/* The pricing-page convention: the cards (every price) on the first screen,
+          the prose that explains them below. */}
+      <Container>
         <div className="acw-tiers">
           {(plans?.items ?? []).map((it) => {
             const tier = BY_TITLE[it.title];
@@ -99,6 +99,12 @@ export default function PricingPage({ content, config }: { content: PageContent;
             return tier ? <PlanCard key={it.title} item={it} tier={tier} /> : null;
           })}
         </div>
+      </Container>
+      <Section id="plans" title={plans?.title ?? "Plans"} lead={md(plans?.body ?? "")} className="acw-plans">
+        <p className="acw-note">{md(content.heroText)}</p>
+        <p className="acw-note">
+          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get the Credit pack</a> — one payment for 5 cloud results that never expire. Running every month: Pro or Studio, monthly or with the yearly plan that saves two months.
+        </p>
         <figure className="acw-price-ladder">
           <figcaption>What one cloud swap costs on each paid option</figcaption>
           <div className="acw-ladder">

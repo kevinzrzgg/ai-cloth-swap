@@ -374,7 +374,8 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 .acw-page-head { padding-block: var(--space-xl) var(--space-l); max-inline-size: var(--ss-measure); }
 .acw-page-head h1 { margin: 0 0 var(--space-s-m); text-wrap: balance; font-family: "Instrument Serif", Georgia, serif; }
 .acw-page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: 80ch; }
-.acw-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: var(--space-m); margin-block: var(--space-l); }
+.acw-pricing-head { padding-block: var(--space-m) var(--space-s); }
+.acw-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: var(--space-m); margin-block: var(--space-m) 0; }
 .acw-tier { position: relative; background: var(--surface); border-radius: var(--radius-card, 20px); padding: var(--space-l); display: flex; flex-direction: column; gap: var(--space-s); }
 .acw-tier-lead { background: #DAF0F2; }
 .acw-tier-lead { position: relative; }
@@ -437,13 +438,17 @@ a.acw-button:hover { background: #DAF0F2; color: var(--ink-on-light); }
 
 /* Plan size rows: each billing option with its size, its price and the price of one result. */
 .acw-plan-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
-.acw-plan-option { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.45rem 0.7rem; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+/* Each row carries the whole size: its name, its total price, its count and the price of
+   one result, so the buyer sees the bigger size is cheaper a result. */
+.acw-plan-option { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.6rem; row-gap: 0.05rem; border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.45rem 0.7rem; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
 .acw-plan-option-name { font-weight: 700; }
-.acw-plan-option-size { color: var(--text-muted); }
-.acw-plan-option-price { margin-inline-start: auto; white-space: nowrap; }
+.acw-plan-option-size { grid-row: 2; color: var(--text-muted); }
+.acw-plan-option-price { justify-self: end; font-weight: 600; white-space: nowrap; }
+.acw-plan-option-per { grid-column: 2; grid-row: 2; justify-self: end; color: var(--text-muted); white-space: nowrap; }
 .acw-plan-option-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .acw-tier-lead .acw-plan-option { border-color: var(--on-accent); }
 .acw-tier-lead .acw-plan-option-size { color: var(--on-accent); opacity: 0.85; }
+.acw-tier-lead .acw-plan-option-per { color: var(--on-accent); opacity: 0.85; }
 .acw-tier-lead .acw-plan-option-on { box-shadow: inset 0 0 0 1px var(--on-accent); background: rgba(255, 255, 255, 0.14); }
 
 /* The price ladder: what one cloud result costs across the paid options, drawn, not told. */
