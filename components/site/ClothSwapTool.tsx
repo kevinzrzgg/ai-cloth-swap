@@ -277,13 +277,15 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
               <div className="acw-solo"><img src={personSrc} alt={s.toolTagOriginal} /><span className="acw-tag original">{s.toolTagOriginal}</span></div>
               <p className="acw-note">{working ? s.toolResultWorking : s.toolResultIdle}</p>
               {working ? (
-                <OfferCard
-                  moment="wait"
-                  offer={{ id: "pro-intro", tierId: "pro", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pro" }}
-                  title={s.toolWaitTitle}
-                  bullets={TIERS.find((t) => t.id === "pro")?.points ?? []}
-                  workaround={s.toolResultWorking}
-                />
+                <>
+                  <OfferCard
+                    moment="wait"
+                    offer={{ id: "pack", tierId: "pack", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pack" }}
+                    title={s.toolWaitTitle}
+                    bullets={TIERS.find((t) => t.id === "pack")?.points ?? []}
+                  />
+                  <a className="acw-quiet" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{s.toolProCompare}</a>
+                </>
               ) : null}
             </div>
           ) : (
