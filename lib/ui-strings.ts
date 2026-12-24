@@ -50,7 +50,7 @@ const primary = {
   toolErrCancelled: "Cancelled. Your pictures are still here.",
   toolSharper: "Sharper version on Pro",
   toolWaitTitle: "Skip the wait: Pro renders it in the cloud",
-  toolWaitButton: "Get Pro — $7 a month",
+  toolWaitButton: "Try Pro — $2 for your first month",
   toolWaitTerms: "First month $2 for first-time customers, then $7 a month. Cancel any time.",
   toolZoomIn: "Zoom in",
   toolZoomOut: "Zoom out",

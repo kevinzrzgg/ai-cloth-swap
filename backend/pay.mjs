@@ -250,7 +250,7 @@ export async function handlePayApi(request, env, url, pathname, method) {
     if (!productId) return fail(503, "payment_not_connected", "Payment is not connected yet.");
     const client = clientOf(env);
     const back = url.searchParams.get("back");
-    const backPath = back && back.startsWith("/") && !back.startsWith("//") ? back : "/pricing/";
+    const backPath = back && back.startsWith("/") && !back.startsWith("//") ? back : "/#tool";
     // A unique merchant reference for this exact checkout, persisted before the
     // redirect: the signed webhook binds the payment back to this row, and an expired
     // unpaid row is an identified abandoned checkout (conversion step 8).
@@ -298,7 +298,7 @@ export async function handlePayApi(request, env, url, pathname, method) {
     // The buyer comes back from the hosted checkout; the webhook grants the plan. The
     // visitor lands back on the page they started from, with ?checkout=success.
     const back = url.searchParams.get("back");
-    const backPath = back && back.startsWith("/") && !back.startsWith("//") ? back : "/pricing/";
+    const backPath = back && back.startsWith("/") && !back.startsWith("//") ? back : "/#tool";
     const joiner = backPath.includes("?") ? "&" : "?";
     return new Response(null, { status: 303, headers: { Location: `${backPath}${joiner}checkout=success` } });
   }
