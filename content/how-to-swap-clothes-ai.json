@@ -1,6 +1,6 @@
 {
   "h1": "How to Swap Clothes with AI: a Step-by-Step Guide",
-  "description": "Pick a better person photo and a better garment photo, run the swap on the home page and fix the results that come out looking wrong: a step-by-step guide to swapping clothes with AI.",
+  "description": "A step-by-step guide to swapping clothes with AI: pick a good person photo, pick a good garment photo, use the on-page tool and fix the results that go wrong.",
   "heroText": "A clothes swap needs two pictures: one of the person, one of the garment. This guide walks through choosing both, running the [tool on the home page](/#tool), and straightening out a result that comes out looking wrong.",
   "ctas": [
     { "label": "Open the tool", "href": "/#tool", "primary": true },

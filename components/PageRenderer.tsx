@@ -217,7 +217,10 @@ function completeJsonLd(
   if (types.includes("WebPage") && !node.author && brandAuthor) {
     node.author = brandAuthor;
   }
-  if (types.includes("WebPage") && !node.dateModified && ctx.date) node.dateModified = ctx.date;
+  // WebPage and SoftwareApplication are CreativeWorks: both carry dateModified,
+  // so a route's lastModified still lands when the copy's own schema has no
+  // WebPage node (the home page's schema is a SoftwareApplication).
+  if ((types.includes("WebPage") || types.includes("SoftwareApplication")) && !node.dateModified && ctx.date) node.dateModified = ctx.date;
   for (const [key, child] of Object.entries(node)) {
     if (key === "itemListElement") continue;
     node[key] = completeJsonLd(child, ctx);
@@ -340,7 +343,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // is the Organization above; a real named author comes from the copy's own
   // schema, and without one the content audit says so (an advisory warning).
   const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
-  const lastChecked = latestCheckedAt(content);
+  const lastChecked = latestCheckedAt(content) ?? route.lastModified ?? null;
   const jsonLdCtx = {
     title: pageTitle,
     h1: content.h1,

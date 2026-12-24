@@ -137,6 +137,10 @@ export default function HomePage({ content, config }: { content: PageContent; co
   const sections: Sec[] = content.sections ?? [];
   const faq: FAQ[] = content.faq ?? [];
   const last = sections.length ? sections[sections.length - 1].id : "";
+  const updatedAt = config.routes.find((r) => r.path === "/")?.lastModified;
+  const updated = updatedAt
+    ? new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric" }).format(new Date(`${updatedAt}T00:00:00`))
+    : null;
   return (
     <SiteShell config={config} strings={s}>
       <HeroTool id="tool" className="acw-hero" title={content.h1} lead={firstSentence(content.heroText)}>
@@ -148,6 +152,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
           <BodySection sec={sec} last={last} s={s} />
         </div>
       ))}
+      {updated ? <p className="acw-updated">{s.legalUpdated}: {updated}</p> : null}
     </SiteShell>
   );
 }

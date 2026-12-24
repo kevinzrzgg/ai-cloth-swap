@@ -212,14 +212,17 @@ export async function handlePayApi(request, env, url, pathname, method) {
     return json({ keysBound: Boolean(cfg), mode: cfg?.mode ?? null, salesOpen: salesOpen(env), project: env.SHIPSITE_PROJECT_ID ?? null, products });
   }
   if (pathname === "/api/pay/plan" && method === "GET") {
+    // A cookie-free visitor gets only the free plan and its public limits; the
+    // paid tiers, the buyer identity and any current grant need a verified session.
+    const session = await sessionOf(request, env);
     const p = plans();
     p.salesOpen = salesOpen(env);
     p.project = env.SHIPSITE_PROJECT_ID ?? null;
-    const session = await sessionOf(request, env);
-    if (session) {
-      const account = await accountOf(env, session.email);
-      p.current = account?.tier_id ? { tierId: account.tier_id, status: account.status, periodEnd: account.period_end ?? null } : { tierId: "free" };
+    if (!session) {
+      return json({ project: p.project, salesOpen: p.salesOpen, free: p.free, plans: { free: p.plans.free } });
     }
+    const account = await accountOf(env, session.email);
+    p.current = account?.tier_id ? { tierId: account.tier_id, status: account.status, periodEnd: account.period_end ?? null } : { tierId: "free" };
     return json(p);
   }
   if (pathname === "/api/pay/checkout" && method === "GET") {
