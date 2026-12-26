@@ -31,6 +31,25 @@ export default function HowToSwapClothesAiPage({
           </Link>
         </p>
       </Section>
+      <Section id="common-questions" title={s.howFaqTitle}>
+        <dl className="acw-faq">
+          <div>
+            <dt>{s.howFaqFilesQ}</dt>
+            <dd>{s.howFaqFilesA}</dd>
+          </div>
+          <div>
+            <dt>{s.howFaqNextQ}</dt>
+            <dd>{s.howFaqNextA}</dd>
+          </div>
+          <div>
+            <dt>{s.howFaqBadQ}</dt>
+            <dd>
+              {s.howFaqBadA}{" "}
+              <Link href="/#tool">{s.howFaqTool}</Link>
+            </dd>
+          </div>
+        </dl>
+      </Section>
       {sections.map((sec) => {
         const points = (sec.steps ?? sec.items ?? []).map((it) => ({
           title: it.title,

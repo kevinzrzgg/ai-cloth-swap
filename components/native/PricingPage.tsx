@@ -45,7 +45,7 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
       ) : (
         <a className="acw-button" href={`/api/pay/checkout?plan=${tier.id}`} data-shipsite-checkout data-product={tier.id}>
-          Get {item.title}
+          Get {item.title} once
         </a>
       )}
       <p className="acw-tier-body">{md(item.body)}</p>
@@ -103,7 +103,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
       <Section id="plans" title={plans?.title ?? "Plans"} lead={md(plans?.body ?? "")} className="acw-plans">
         <p className="acw-note">{md(content.heroText)}</p>
         <p className="acw-note">
-          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get the Credit pack</a> — one payment for 5 cloud results that never expire. Running every month: Pro or Studio, monthly or with the yearly plan that saves two months.
+          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get Credit pack once</a> — one payment for 5 cloud results that never expire. Running every month: <a href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">Get Pro</a>, or the yearly plan that saves two months.
         </p>
         <figure className="acw-price-ladder">
           <figcaption>What one cloud swap costs on each paid option</figcaption>

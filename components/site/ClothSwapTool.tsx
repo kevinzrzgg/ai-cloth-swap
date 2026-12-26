@@ -20,12 +20,14 @@ export type ToolStrings = Record<string, string> & {
   toolErrPersonType: string; toolErrGarmentType: string; toolErrTooLarge: string; toolErrUnreadable: string;
   toolErrRun: string; toolErrCancelled: string;
   toolPersonTitle: string; toolPersonHint: string; toolGarmentTitle: string; toolGarmentHint: string;
+  toolFileReady: string; toolFormats: string; toolBothReady: string; toolFilledNote: string;
   toolZoomIn: string; toolZoomOut: string; toolColourLabel: string; toolColourOriginal: string; toolColourShift: string;
 };
 
 const MAX_BYTES = 15 * 1024 * 1024;
 const fmt = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
-const isImage = (file: File) => file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(file.name);
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const isImage = (file: File) => IMAGE_TYPES.includes(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
 
 type SlotValue = { file: File; pic: Picture; url: string };
 type Run = { out: HTMLCanvasElement; resultUrl: string; personUrl: string };
@@ -48,10 +50,14 @@ function Slot({ id, target, title, hint, value, error, strings, onFile, onClear 
   const [over, setOver] = useState(false);
   useEffect(() => { if (error) zone.current?.focus(); }, [error]);
   const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files?.[0]; if (f) onFile(f); };
+  const openPicker = () => input.current?.click();
   const body: ReactNode = value ? (
     <>
-      <img className="acw-thumb" src={value.url} alt="" />
+      <img className="acw-thumb" src={value.url} alt={title} />
       <span className="acw-name">{value.file.name}</span>
+      <p className="acw-slot-status" role="status">{fmt(strings.toolFileReady, { name: value.file.name })}</p>
+      <p className="acw-slot-hint">{strings.toolFormats}</p>
+      <p className="acw-slot-hint">{strings.toolFilledNote}</p>
       <button type="button" className="acw-link" onClick={onClear}>{strings.toolRemove}</button>
     </>
   ) : (
@@ -64,7 +70,23 @@ function Slot({ id, target, title, hint, value, error, strings, onFile, onClear 
   return (
     <div className="acw-slot" data-filled={value ? "" : undefined} data-invalid={error ? "" : undefined}>
       <div ref={zone} className="ss-drop acw-zone" data-over={over ? "" : undefined} data-error={error ? "" : undefined}
-        tabIndex={-1} role="group" aria-label={title}
+        tabIndex={value ? 0 : -1} role="group" aria-label={title}
+        onClick={(e) => {
+          const target = e.target as HTMLElement;
+          if (target.closest("button, label, input")) return;
+          if (value) {
+            zone.current?.focus();
+            return;
+          }
+          openPicker();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (value) zone.current?.focus();
+            else openPicker();
+          }
+        }}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}>
         {body}
         <input ref={input} id={target} className="acw-input" type="file" accept="image/*" name={target} title={target} data-tool-input={id.toLowerCase()} tabIndex={value ? -1 : undefined}
@@ -80,6 +102,10 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   const [garment, setGarment] = useState<SlotValue | null>(null);
   const [personErr, setPersonErr] = useState<string | null>(null);
   const [garmentErr, setGarmentErr] = useState<string | null>(null);
+  const fitRef = useRef<HTMLDivElement>(null);
+  const scrolledBoth = useRef(false);
+  const personHeld = useRef<SlotValue | null>(null);
+  const garmentHeld = useRef<SlotValue | null>(null);
   const [scale, setScale] = useState(100);
   const [alpha, setAlpha] = useState(70);
   const [working, setWorking] = useState(false);
@@ -109,12 +135,27 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
     const set = which === "person" ? setPerson : setGarment;
     const setErr = which === "person" ? setPersonErr : setGarmentErr;
     setErr(null); setRunError(null); setRun(null);
-    if (!isImage(file)) { setErr(which === "person" ? s.toolErrPersonType : s.toolErrGarmentType); return; }
-    if (file.size > MAX_BYTES) { set(null); setErr(fmt(s.toolErrTooLarge, { limit: "15 MB" })); return; }
+    const held = which === "person" ? personHeld : garmentHeld;
+    if (!isImage(file)) {
+      if (held.current) { URL.revokeObjectURL(held.current.url); held.current = null; }
+      set(null);
+      setErr(which === "person" ? s.toolErrPersonType : s.toolErrGarmentType);
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      if (held.current) { URL.revokeObjectURL(held.current.url); held.current = null; }
+      set(null);
+      setErr(fmt(s.toolErrTooLarge, { limit: "15 MB" }));
+      return;
+    }
     try {
       const pic = await loadPicture(file, 1600);
-      set({ file, pic, url: URL.createObjectURL(file) });
+      const next = { file, pic, url: URL.createObjectURL(file) };
+      if (held.current) URL.revokeObjectURL(held.current.url);
+      held.current = next;
+      set(next);
     } catch {
+      if (held.current) { URL.revokeObjectURL(held.current.url); held.current = null; }
       set(null);
       setErr(s.toolErrUnreadable);
     }
@@ -171,6 +212,22 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
 
   useEffect(() => { if (run && !working) resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [Boolean(run && !working)]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (!(person && garment)) { scrolledBoth.current = false; return; }
+    if (scrolledBoth.current) return;
+    if (!window.matchMedia("(max-width: 720px)").matches) return;
+    scrolledBoth.current = true;
+    fitRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [person, garment]);
+
+  const clearSlot = (which: "person" | "garment") => {
+    const held = which === "person" ? personHeld : garmentHeld;
+    if (held.current) { URL.revokeObjectURL(held.current.url); held.current = null; }
+    if (which === "person") { setPerson(null); setPersonErr(null); }
+    else { setGarment(null); setGarmentErr(null); }
+    setRun(null);
+  };
+
   const download = () => {
     if (!run) return;
     run.out.toBlob((blob) => {
@@ -209,10 +266,10 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
       input={
         <div className="acw-inputs">
           <Slot id="acwPerson" target="acwPerson" title={s.toolPersonTitle} hint={s.toolPersonHint} value={person} error={personErr} strings={s}
-            onFile={(f) => accept("person", f)} onClear={() => { setPerson(null); setPersonErr(null); setRun(null); }} />
+            onFile={(f) => accept("person", f)} onClear={() => clearSlot("person")} />
           <Seam className="acw-seam" />
           <Slot id="acwGarment" target="acwGarment" title={s.toolGarmentTitle} hint={s.toolGarmentHint} value={garment} error={garmentErr} strings={s}
-            onFile={(f) => accept("garment", f)} onClear={() => { setGarment(null); setGarmentErr(null); setRun(null); }} />
+            onFile={(f) => accept("garment", f)} onClear={() => clearSlot("garment")} />
           {working ? (
             <div className="acw-progress" aria-live="polite">
               <p className="acw-progress-title">{s.toolWorkingTitle}</p>
@@ -233,10 +290,15 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
               <button type="button" className="acw-secondary" onClick={start}>{run ? s.toolPrimaryAgain : s.toolPrimaryReady}</button>
             </div>
           ) : (
-            <PrimaryAction className="acw-primary" data-tool-primary="true" data-tool-action="primary" onClick={start} aria-disabled={!ready} aria-busy={false}
-              hint={!ready ? s.toolPrimaryWaiting : undefined}>
-              {!ready ? s.toolPrimaryWaiting : run ? s.toolPrimaryAgain : s.toolPrimaryReady}
-            </PrimaryAction>
+            <>
+              {person && garment ? <p className="acw-slot-status" role="status">{s.toolBothReady}</p> : null}
+              <div ref={fitRef}>
+                <PrimaryAction className="acw-primary" data-tool-primary="true" data-tool-action="primary" onClick={start} aria-disabled={!ready} aria-busy={false}
+                  hint={!ready ? s.toolPrimaryWaiting : undefined}>
+                  {!ready ? s.toolPrimaryWaiting : run ? s.toolPrimaryAgain : s.toolPrimaryReady}
+                </PrimaryAction>
+              </div>
+            </>
           )}
         </div>
       }

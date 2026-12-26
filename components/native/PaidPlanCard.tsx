@@ -67,7 +67,7 @@ export default function PaidPlanCard({
           data-shipsite-checkout
           data-product={monthly.id}
         >
-          Get {title}
+          Get {title} monthly
         </a>
       </div>
       <div className="acw-tier-period" data-shipsite-period="annual" hidden={!annualOn}>
@@ -82,7 +82,7 @@ export default function PaidPlanCard({
           data-shipsite-checkout
           data-product={annual.id}
         >
-          Get {title}
+          Get {title} annual
         </a>
       </div>
       <p className="acw-tier-body">{body}</p>
