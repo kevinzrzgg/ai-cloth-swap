@@ -36,7 +36,6 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
           data-product={tier.id}
         >
           <span className="acw-plan-option-name">{tier.period === "once" ? "One-time" : "Free"}</span>
-          <span className="acw-plan-option-price">{usd(tier.price)}</span>
           <span className="acw-plan-option-size">{tier.perMonth ? tier.points[0] : "No cloud swaps — runs on your device"}</span>
         </li>
       </ul>
