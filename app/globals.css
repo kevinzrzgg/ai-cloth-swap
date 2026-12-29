@@ -405,7 +405,10 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 .acw-page-head h1 { margin: 0 0 var(--space-s-m); text-wrap: balance; font-family: "Instrument Serif", Georgia, serif; }
 .acw-page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: var(--ss-measure); }
 .acw-pricing-head { padding-block: var(--space-m) var(--space-s); }
+/* Two cards a row on the desktop: each plan's body and size rows keep a
+   readable measure, and the per-swap comparison lives in the ladder below. */
 .acw-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: var(--space-m); margin-block: var(--space-m) 0; }
+@media (min-width: 861px) { .acw-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .acw-tier { position: relative; background: var(--surface); border-radius: var(--radius-card, 20px); padding: var(--space-l); display: flex; flex-direction: column; gap: var(--space-s); }
 .acw-tier-lead { background: #DAF0F2; }
 .acw-tier-lead { position: relative; }
