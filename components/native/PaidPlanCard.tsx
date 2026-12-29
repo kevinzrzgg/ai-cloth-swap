@@ -97,7 +97,6 @@ export default function PaidPlanCard({
             <span className="acw-plan-option-name">{t.period === "year" ? "Annual" : "Monthly"}</span>
             <span className="acw-plan-option-price">{usd(t.price)}</span>
             <span className="acw-plan-option-size">{t.points[0]}</span>
-            <span className="acw-plan-option-per">${perResult(t).toFixed(2)} a swap</span>
           </li>
         ))}
       </ul>

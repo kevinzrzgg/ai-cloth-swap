@@ -43,7 +43,7 @@ export const TIERS: Tier[] = [
     price: 9,
     period: "month",
     perMonth: 20,
-    intro: { price: 3.99, note: "First month $3.99 for first-time customers, then $9 a month." },
+    intro: { price: 3.99, note: "First month at the intro price, then the regular monthly price." },
     benefit: "Sharper results when a free picture is too soft",
     points: [
       "20 cloud swaps a month",

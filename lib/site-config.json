@@ -997,6 +997,15 @@
   ],
   "footerNote": "AI Cloth Swap is an independent tool run by its owner and is not affiliated with any AI model provider. Results are AI-generated and may be imperfect. Questions: hello@aiclothswap.org.",
   "attribution": false,
+  "qualityData": {
+    "cloudUploads": true,
+    "retentionDays": 7,
+    "donation": false,
+    "uploadNotice": {
+      "notice": "Uploaded files are deleted automatically after 7 days; until then they may be used to improve quality. You can switch this off.",
+      "optOut": "Allow use to improve quality"
+    }
+  },
   "analyticsTags": {
     "ga4": "G-EPPJKGJFWQ",
     "clarity": "zu8n6ktmdl",
@@ -1005,15 +1014,6 @@
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aiclothswap.org"
-    }
-  },
-  "qualityData": {
-    "cloudUploads": true,
-    "retentionDays": 7,
-    "donation": false,
-    "uploadNotice": {
-      "notice": "Uploaded files are deleted automatically after 7 days; until then they may be used to improve quality. You can switch this off.",
-      "optOut": "Allow use to improve quality"
     }
   }
 }
