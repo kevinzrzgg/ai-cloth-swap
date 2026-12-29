@@ -24,7 +24,7 @@ export default function HowToSwapClothesAiPage({
   const sections: Sec[] = content.sections ?? [];
   return (
     <SiteShell config={config} strings={s}>
-      <Section id="intro" title={content.h1} lead={md(content.heroText)}>
+      <Section id="intro" title={content.h1} level={1} lead={md(content.heroText)}>
         <p className="acw-guide-start">
           <Link className="acw-button acw-button-lg" href="/#tool">
             {content.ctas?.find((c) => c.primary)?.label ?? "Open the tool"}
