@@ -42,21 +42,9 @@ export default function PaidPlanCard({
       </div>
       <div className="acw-tier-period" data-shipsite-period="monthly" hidden={annualOn}>
         <p className="acw-tier-price">
-          {monthly.intro ? (
-            <>
-              <span className="acw-tier-amount">{usd(monthly.intro.price)}</span>
-              <span className="acw-tier-was">{usd(monthly.price)}</span>
-            </>
-          ) : (
-            <>
-              <span className="acw-tier-amount">{usd(monthly.price)}</span>
-              <span> / a month</span>
-            </>
-          )}
+          <span className="acw-tier-amount">{usd(monthly.price)}</span>
+          <span> / a month</span>
         </p>
-        {monthly.intro ? (
-          <p className="acw-tier-intro">{monthly.intro.note}</p>
-        ) : null}
         <a
           className="acw-button"
           href={`/api/pay/checkout?plan=${monthly.id}`}
@@ -64,7 +52,6 @@ export default function PaidPlanCard({
           data-product={monthly.id}
           data-shipsite-cta
           data-shipsite-moment="page"
-          data-shipsite-offer={monthly.intro ? "pro-intro" : undefined}
         >
           Get {title}
         </a>
@@ -97,7 +84,6 @@ export default function PaidPlanCard({
             <span className="acw-plan-option-name">{t.period === "year" ? "Annual" : "Monthly"}</span>
             <span className="acw-plan-option-price">{usd(t.price)}</span>
             <span className="acw-plan-option-size">{t.points[0]}</span>
-            <span className="acw-plan-option-per">${perResult(t).toFixed(2)} a swap</span>
           </li>
         ))}
       </ul>

@@ -1,99 +1,53 @@
 {
-  "title": "Contact | AI Cloth Swap",
-  "description": "A swap that looks wrong, a billing question on a paid plan or a deletion request: write to AI Cloth Swap through the form on this page and say what happened.",
+  "title": "Contact AI Cloth Swap",
+  "description": "Reach AI Cloth Swap through the message form: report a wrong result, ask about billing or privacy, or suggest a feature. Include your inputs so the message can be acted on.",
   "h1": "Contact AI Cloth Swap",
-  "heroText": "Use the form on this page to write to AI Cloth Swap. Tell us what kind of message it is and what happened, and we answer at the email address you type into the form, so write from one you check. The tool itself is at the top of the [home page](/).",
-  "ctas": [
-    {
-      "label": "Send my message",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "AI Cloth Swap is an independent site run by its owner. The message form below reaches that owner directly, and every message is read.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to include",
-      "body": "The right details let a message be answered without a back-and-forth. Pick the kind that matches yours and add what it lists.",
+      "id": "messages",
+      "title": "What to write",
+      "body": "One message per topic, with enough detail to act on. What to include depends on what you are writing about.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say what you expected instead. Name your device and browser, and attach the person photo and the garment image if you can."
+          "body": "Attach the person photo and the garment image you used, say what the result showed, and describe what you expected instead. Without the inputs, a wrong-looking result cannot be checked."
         },
         {
-          "title": "A paid plan or a charge",
-          "body": "Name the plan, the date of the charge and the email you used at checkout. Never include card numbers; the payment provider holds those, not this site."
+          "title": "A paid plan or billing question",
+          "body": "Include the email address you paid with and roughly when, so the payment can be found. Questions about refunds are answered on the [refund policy](/refund/) page."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Give the email of the account concerned and what should be deleted. The [privacy policy](/privacy/) describes what is kept and for how long."
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and the email the purchase or account was made with. The [privacy policy](/privacy/) explains what the site stores and for how long."
         },
         {
-          "title": "A feature you would like",
-          "body": "Describe what you wanted to do and where the tool stopped short. One example of the photo or garment helps most."
+          "title": "A feature request",
+          "body": "Describe the job you were trying to finish and what stopped you. Concrete use cases shape what gets built next."
         }
       ]
     },
     {
-      "id": "cannot-help",
-      "title": "What this page cannot help with",
-      "body": "Some requests need someone else, so it is fair to say so before you write.",
+      "id": "scope",
+      "title": "What this site cannot help with",
+      "body": "Some messages this site cannot act on, however politely they arrive.",
       "items": [
         {
-          "title": "Editing a picture by hand",
-          "body": "Nobody here retouches photos for you. The tool on the home page is the only way results are made."
+          "title": "Photos without consent",
+          "body": "Swapping clothes onto photos of people who have not agreed is against the [acceptable use policy](/acceptable-use/). Messages asking for help with that get no assistance."
         },
         {
-          "title": "Other sites and apps",
-          "body": "A swap made with a different tool, or an account on another site, is not something this site can open or fix."
-        },
-        {
-          "title": "Refunds",
-          "body": "Whether a payment can be returned follows the rules on the [refund page](/refund/), which also says how to ask."
+          "title": "Other sites and services",
+          "body": "This contact form reaches AI Cloth Swap only, not any other tool or store. Nothing here offers photo editing as a manual service; the tool on the home page is the product."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/contact/",
-        "url": "https://site.example/contact/",
-        "name": "Contact | AI Cloth Swap",
-        "description": "How to reach AI Cloth Swap and what to include in a message.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://site.example/#website",
-          "url": "https://site.example/",
-          "name": "AI Cloth Swap"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://site.example/#organization",
-          "name": "AI Cloth Swap"
-        }
-      },
-      {
-        "@type": "Article",
-        "@id": "https://site.example/contact/#article",
-        "headline": "Contact AI Cloth Swap",
-        "description": "How to reach AI Cloth Swap and what to include in a message.",
-        "author": {
-          "@type": "Organization",
-          "@id": "https://site.example/#organization",
-          "name": "AI Cloth Swap"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://site.example/#organization",
-          "name": "AI Cloth Swap"
-        },
-        "mainEntityOfPage": {
-          "@id": "https://site.example/contact/"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Contact AI Cloth Swap",
+    "url": "https://aiclothswap.org/contact/"
   }
 }

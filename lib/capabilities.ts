@@ -6,7 +6,7 @@ export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
     "title": "Send a message",
-    "summary": "The contact form trims and collapses the message text, then sends it through the site's mail lane.",
+    "summary": "The contact page's message form: trims the message text and reports whether it was sent",
     "operation": "text-transform",
     "params": {
       "pipeline": [
@@ -17,7 +17,7 @@ export const capabilityContracts: CapabilityContract[] = [
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The message text is sent to the site owner's inbox; no profile is built from it.",
+    "privacyNote": "Messages go to the site owner's inbox; nothing is published",
     "inputs": [
       {
         "id": "email",
@@ -26,43 +26,62 @@ export const capabilityContracts: CapabilityContract[] = [
         "required": true
       },
       {
+        "id": "topic",
+        "kind": "select",
+        "label": "What is it about",
+        "required": true,
+        "options": [
+          {
+            "value": "wrong-result",
+            "label": "A wrong or broken result"
+          },
+          {
+            "value": "billing",
+            "label": "Billing or a refund"
+          },
+          {
+            "value": "privacy",
+            "label": "Privacy"
+          },
+          {
+            "value": "other",
+            "label": "Something else"
+          }
+        ]
+      },
+      {
         "id": "message",
         "kind": "text",
-        "label": "What happened",
-        "required": true
+        "label": "Your message",
+        "required": true,
+        "multiline": true
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Confirmation"
+        "label": "Sending status"
       }
     ],
     "states": {
-      "idle": "Form ready",
-      "working": "Sending…",
-      "success": "Your message is sent. We reply within two business days.",
-      "error": "The message did not send. Try again or write to the email in the footer.",
-      "empty": "Form ready"
+      "idle": "The form waits, every field empty",
+      "working": "Sending your message…",
+      "success": "Thanks — we reply within two working days",
+      "error": "Say what went wrong beside the field that failed",
+      "empty": "No result yet"
     },
     "validation": [
       {
         "id": "email-format",
-        "rule": "the email field must contain an @",
-        "message": "Add a valid email so we can reply."
-      },
-      {
-        "id": "message-length",
-        "rule": "the message must be at least 10 characters",
-        "message": "Tell us a little more about what happened."
+        "rule": "email must contain @",
+        "message": "Enter a valid email so we can reply"
       }
     ],
     "limits": {
-      "maxInputBytes": 10240,
-      "notes": "Plain text only"
+      "notes": "Message field up to 2000 characters"
     },
     "telemetry": [
-      "contact-submit"
+      "cta-click"
     ]
   }
 ];

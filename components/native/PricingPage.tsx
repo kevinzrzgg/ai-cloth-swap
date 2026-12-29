@@ -38,7 +38,6 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
           <span className="acw-plan-option-name">{tier.period === "once" ? "One-time" : "Free"}</span>
           <span className="acw-plan-option-price">{usd(tier.price)}</span>
           <span className="acw-plan-option-size">{tier.perMonth ? tier.points[0] : "No cloud swaps — runs on your device"}</span>
-          <span className="acw-plan-option-per">{tier.perMonth ? `$${perResult(tier).toFixed(2)} a swap` : "—"}</span>
         </li>
       </ul>
       {tier.period === "none" ? (
@@ -103,7 +102,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
       <Section id="plans" title={plans?.title ?? "Plans"} lead={md(plans?.body ?? "")} className="acw-plans">
         <p className="acw-note">{md(content.heroText)}</p>
         <p className="acw-note">
-          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get the Credit pack</a> — one payment for 5 cloud results that never expire. Running every month: Pro, monthly or with the yearly plan at $70.
+          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get the Credit pack</a> — one payment for 65 cloud swaps that never expire. Running every month: Pro, monthly or with the yearly plan at $60.
         </p>
         <figure className="acw-price-ladder">
           <figcaption>What one cloud swap costs on each paid option</figcaption>

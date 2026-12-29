@@ -6,7 +6,7 @@
 // keys are picked by the environment the Worker runs in, never by which are present.
 // Waffo signs every webhook with its own per-environment key pair, which the SDK
 // carries built in, so webhook verification needs no stored secret.
-import { WaffoPancake, Environment, CouponDiscountType, CouponDuration, verifyWebhook } from "@waffo/pancake-ts";
+import { WaffoPancake, Environment, verifyWebhook } from "@waffo/pancake-ts";
 import { json, error, newId, nowIso } from "./api.mjs";
 import { sessionOf } from "./auth.mjs";
 
@@ -32,13 +32,14 @@ const digestOf = async (text) => {
 };
 
 // The approved pricing contract (.shipsite/plan/pricing.md, 2026-12-29, with
-// offer-decisions.md): Pro $9/mo · $70/yr billed yearly, credit pack $3.99 once
-// for 5 swaps; Pro's first month is $3.99 for first-time customers
-// (owner request orq_r12auebm19), renewing at $9. No Studio tier.
+// offer-decisions.md): Pro $6/mo, Pro annual $60/yr billed yearly, credit pack $2.99 once
+// for 65 swaps. One plain price per tier — pricing.md omits the intro offer;
+// the free device lane is the trial. No Studio tier.
 const TIERS = {
-  pro: { id: "pro", name: "Pro", priceUsd: 9, period: "month", perMonth: 20, unit: "cloud swaps", kind: "subscription", intro: { priceUsd: 3.99, note: "first month for first-time customers" } },
-  "pro-annual": { id: "pro-annual", name: "Pro annual", priceUsd: 70, period: "year", perMonth: 20, unit: "cloud swaps", kind: "subscription" },
-  pack: { id: "pack", name: "Credit pack", priceUsd: 3.99, period: "once", perPack: 5, unit: "cloud swaps", kind: "onetime" },
+  // One plain price per tier (pricing.md: intro_offer omitted — the free device lane is the trial).
+  pro: { id: "pro", name: "Pro", priceUsd: 6, period: "month", perMonth: 270, unit: "cloud swaps", kind: "subscription" },
+  "pro-annual": { id: "pro-annual", name: "Pro annual", priceUsd: 60, period: "year", perMonth: 270, unit: "cloud swaps", kind: "subscription" },
+  pack: { id: "pack", name: "Credit pack", priceUsd: 2.99, period: "once", perPack: 65, unit: "cloud swaps", kind: "onetime" },
 };
 
 const salesOpen = (env) => env.SHIPSITE_PUBLIC_SALES !== "false";
@@ -114,44 +115,11 @@ async function productsOf(env) {
   return map;
 }
 
-// Pro's intro: $3.99 for the first month, renewed at $9 — Waffo's own way is a coupon for
-// one billing cycle, restricted to a customer's first purchase, applied locked to the
-// checkout session. Made once per environment (test on the preview, live in production)
-// with an idempotency key; an already-made coupon answers the same id.
-// $9 first month charged as $3.99, off the Pro product only.
-const INTRO_OFF = "5.01";
-const INTRO_CODE = "PRO-FIRST-MONTH-399";
-let introCouponCache = null;
-async function introCouponOf(env, productId) {
-  if (!TIERS.pro.intro) return null;
-  const cfg = payEnv(env);
-  if (!cfg) return null;
-  const key = `${cfg.merchantId}:${cfg.environment}`;
-  if (introCouponCache && introCouponCache.key === key) return introCouponCache.code;
-  const client = clientOf(env);
-  try {
-    const coupon = await client.coupons.create(
-      {
-        storeId: env.WAFFO_STORE_ID,
-        name: "AI Cloth Swap — Pro first month $3.99",
-        discount: { type: CouponDiscountType.FixedAmount, amountOff: { USD: INTRO_OFF } },
-        duration: CouponDuration.Once,
-        productIds: productId ? [productId] : undefined,
-        // First-time customers only: the checkout applies the promotion code, whose
-        // per-customer limit is one, so a buyer who cancels cannot get it again.
-        promotionCodes: [{ code: INTRO_CODE, restrictions: { perCustomerLimit: 1 } }],
-      },
-      { idempotencyKey: `shipsite-pro-intro-399-${env.SHIPSITE_PROJECT_ID ?? "site"}` },
-    );
-    if (coupon?.id) {
-      introCouponCache = { key, code: INTRO_CODE };
-      return INTRO_CODE;
-    }
-  } catch (thrown) {
-    console.error(`shipsite-intro-coupon ${String(thrown?.message ?? thrown).slice(0, 200)}`);
-  }
-  return null;
-}
+// One plain price per tier: pricing.md omits the intro offer ("the free device
+// lane is the trial"), so no coupon machinery exists. If the owner ever brings a
+// first-period price back, make it the platform's own way — a coupon for one
+// billing period restricted to a customer's first purchase — never a manual
+// discount on the product itself.
 
 export function plans() {
   return {
@@ -162,9 +130,9 @@ export function plans() {
     // one-off credit total for the pack.
     plans: {
       free: { name: "Free", price: 0, period: "none", limits: { in_browser_swaps_per_month: null, max_image_bytes: 15 * 1024 * 1024 } },
-      pro: { name: "Pro", price: 9, period: "month", limits: { metered_units_per_month: 20 } },
-      "pro-annual": { name: "Pro annual", price: 70, period: "year", limits: { metered_units_per_month: 20 } },
-      pack: { name: "Credit pack", price: 3.99, period: "once", limits: { metered_units_total: 5 } },
+      pro: { name: "Pro", price: 6, period: "month", limits: { metered_units_per_month: 270 } },
+  "pro-annual": { name: "Pro annual", price: 60, period: "year", limits: { metered_units_per_month: 270 } },
+  pack: { name: "Credit pack", price: 2.99, period: "once", limits: { metered_units_total: 65 } },
     },
     tiers: [
       { ...TIERS.pro, checkout: true },
@@ -255,7 +223,7 @@ export async function handlePayApi(request, env, url, pathname, method) {
     if (env.DB) {
       try {
         await env.DB.prepare("INSERT INTO shipsite_checkouts (id, reference, email, tier_id, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)")
-          .bind(checkoutId, reference, session.email, tier, String(tierInfo.intro ? tierInfo.intro.priceUsd : tierInfo.priceUsd), nowIso())
+          .bind(checkoutId, reference, session.email, tier, String(tierInfo.priceUsd), nowIso())
           .run();
       } catch (thrown) {
         console.error(`shipsite-pay-checkout-row ${String(thrown?.message ?? thrown).slice(0, 200)}`);
@@ -275,10 +243,6 @@ export async function handlePayApi(request, env, url, pathname, method) {
       // The buyer identity the billing portal later reads this order's plan under.
       buyerIdentity: session.email,
     };
-    if (tierInfo.intro) {
-      const promoCode = await introCouponOf(env, productId);
-      if (promoCode) params.promotionCode = promoCode;
-    }
     const checkout = await client.checkout.authenticated.create(params).catch((thrown) => {
       console.error(`shipsite-pay-checkout-create ${String(thrown?.message ?? thrown).slice(0, 200)}`);
       return null;

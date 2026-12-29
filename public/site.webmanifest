@@ -4,8 +4,8 @@
   "description": "Swap the clothes in your photo in your browser. Add a person photo and a garment image, see the result beside the original and download it.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#fbedef",
-  "theme_color": "#fbedef",
+  "background_color": "#f7ecea",
+  "theme_color": "#f7ecea",
   "icons": [
     {
       "src": "/favicon.svg",

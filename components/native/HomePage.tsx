@@ -117,7 +117,7 @@ function BodySection({ sec, last, s }: { sec: Sec; last: string; s: ReturnType<t
   const points = (sec.steps ?? sec.items ?? []).map((it) => ({ title: it.title, text: md(it.body) }));
   const aside = sec.id === "cloud-plan" ? (
     <div className="acw-aside-card">
-      <a className="acw-button" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-intro">{s.homeProCta}</a>
+      <a className="acw-button" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta data-shipsite-moment="page">{s.homeProCta}</a>
       <p className="acw-note">{s.homeProNote}</p>
       <p className="acw-price">{s.homePackLine}</p>
       <a className="acw-quiet" href="/api/pay/checkout?plan=pack" data-shipsite-checkout="true" data-product="pack" data-shipsite-cta data-shipsite-moment="page">{s.homePackCompare}</a>

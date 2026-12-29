@@ -1,19 +1,16 @@
 {
-  "path": "/",
-  "index": true,
-  "primary_keyword": "ai cloth swap",
   "title": "AI Cloth Swap – Try Clothes on Your Photo Free, No Sign Up",
-  "description": "Free AI clothes changer and cloth swap tool: change the clothes in a photo in your browser. Add a person photo and a garment image, see the result and download it, no sign up.",
-  "h1": "AI cloth swap: try clothes on your photo",
-  "heroText": "AI Cloth Swap puts a different garment on the person in your photo and shows the result beside the original, with the face, pose and background unchanged. It is free and needs no sign up: the clothes swap runs in your browser on your own device, nothing is uploaded, and you can download the picture when it is done.",
+  "description": "Swap clothes in any photo right in your browser. Add a person photo and a garment image, keep face, pose and background, and download the result free, no sign up.",
+  "h1": "AI Cloth Swap: try clothes on your photo, free",
+  "heroText": "AI Cloth Swap fits a garment image onto the person in your photo and keeps the face, pose and background exactly as they were. The swap runs entirely in your browser, so the photo never leaves your device. No account, no daily count, and the download comes without a watermark. Most people are done in under a minute — the step-by-step version is in [our how-to guide](/how-to-swap-clothes-ai/).",
   "ctas": [
     {
       "label": "Swap my clothes now",
-      "href": "/",
+      "href": "/#tool",
       "primary": true
     },
     {
-      "label": "See the paid cloud plan",
+      "label": "See what the paid plan adds",
       "href": "/pricing/",
       "primary": false
     }
@@ -22,159 +19,121 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "A clothes swap needs two pictures and four short moments of your time. Everything below happens on this page. Want the full walkthrough? [Read the step-by-step guide](/how-to-swap-clothes-ai/).",
+      "body": "Four steps, no settings to learn. Everything happens on the device you are holding, and the whole method is explained further in the [how it works page](/how-it-works/).",
       "steps": [
         {
           "title": "Add a person photo",
-          "body": "Choose one photo of one person. A front view, standing, with the clothes easy to see gives the steadiest fit."
+          "body": "Pick a photo of yourself — or of someone whose photo you have the right to use. A standing pose with the whole outfit visible works best; a seated or half-body photo also swaps."
         },
         {
-          "title": "Add the garment",
-          "body": "Add one picture of the garment you want to see worn: laid flat, on a hanger or as a product shot."
+          "title": "Add the garment you want to try",
+          "body": "Drop in a garment photo: a product shot, a screenshot from a shop, or a picture of the piece on a hanger. The garment photo is the second image the swap reads; there is nothing to type."
         },
         {
-          "title": "Your device fits it",
-          "body": "The browser finds the clothing area on the person and fits the garment into it. The work happens on your own device, the way an [open-source guide to running image models in a browser](https://huggingface.co/docs/transformers.js/index) describes, and the [privacy policy](/privacy/) explains what that means for your photos."
+          "title": "Let the swap run on your device",
+          "body": "The tool finds the clothing area in your photo and fits the new garment onto it. Face, pose and background are not touched. It takes a few seconds to a minute, depending on how fast your phone or computer is."
         },
         {
-          "title": "Compare and download",
-          "body": "The new picture appears beside the original. Look at both, then download the one you want to keep."
+          "title": "Compare and save",
+          "body": "The result appears beside the original so you can check the fit before you keep it. Save it straight from the browser — a watermark free download, in the same resolution as the photo you gave it."
         }
       ]
     },
     {
-      "id": "photo-tips",
-      "title": "Photos that work well",
-      "body": "The fit is only as good as the two pictures you give it. Virtual try-on research, such as the [public CatVTON demo](https://huggingface.co/spaces/zhengchong/CatVTON), works from the same two inputs, so the same habits apply.",
+      "id": "what-it-does",
+      "title": "What an AI clothes changer does",
+      "body": "An AI clothes changer edits only the clothing in a picture and leaves the rest of it alone. Here is what that means in practice on this site.",
       "items": [
         {
-          "title": "Use a front view",
-          "body": "Stand facing the camera with arms slightly away from the body. A person photo taken from the side or from above makes the garment sit at an odd angle."
+          "title": "Only the clothing area changes",
+          "body": "The swap replaces what the person is wearing and stitches the new garment where the old one sat. Nothing about the picture outside that area is redrawn."
         },
         {
-          "title": "Show the area the garment covers",
-          "body": "For a jacket, the torso and both arms should be in frame. For a dress or trousers, use a full-length photo."
+          "title": "Face, pose and background stay yours",
+          "body": "Your face, your posture and the room behind you are carried through untouched, so the result still looks like your photo, not a render of a stranger."
         },
         {
-          "title": "Keep the light even",
-          "body": "Soft daylight without hard shadows lets the tool tell where the old clothing ends and the background begins."
+          "title": "One garment image is enough",
+          "body": "You do not need a studio photo or a flat-lay. A clear picture of the piece — from a shop page, a screenshot, a friend's photo — gives the tool what it reads."
         },
         {
-          "title": "Give the garment as a flat lay",
-          "body": "Lay the garment flat on a plain surface and photograph it from above, sleeves and hem spread out. A hanger shot or a shop product photo also works."
-        },
-        {
-          "title": "One garment per picture",
-          "body": "Do not fold the garment or cover it with hands, hair or another piece. A coat worn open over a jumper in the reference confuses the fit."
-        },
-        {
-          "title": "Prefer a sharp photo",
-          "body": "A small screenshot or a blurry image gives a blurry garment. Use the largest clear copy of each picture you have."
+          "title": "Before and after, side by side",
+          "body": "The finished swap is shown next to your original photo, so you judge the fit against what you actually wore, not from memory."
         }
       ]
     },
     {
-      "id": "uses",
-      "title": "What people use it for",
-      "body": "Most visitors arrive with a photo and one item they are curious about. These are the usual reasons.",
+      "id": "good-photo",
+      "title": "For a good try-on photo",
+      "body": "The swap is only as good as the photo you feed it. Three things decide most of the result, and none of them need special gear.",
       "items": [
         {
-          "title": "Before buying online",
-          "body": "See how a jacket or dress from a shop listing might look on you before you order it."
+          "title": "Stand in even light",
+          "body": "Harsh shadows across the clothes make the clothing area harder to separate. Soft, even light — near a window, outdoors in the shade — gives the cleanest edge."
         },
         {
-          "title": "Restyling a photo you have",
-          "body": "Use it as a quick outfit changer on an old selfie to try a different colour, a suit, or a plainer shirt."
+          "title": "Keep the outfit fully visible",
+          "body": "If a jacket is behind your back or a skirt runs off the frame, the tool has to guess where it ends. Fill the frame with the outfit you want replaced."
         },
         {
-          "title": "Small shop pictures",
-          "body": "Put a garment from a flat lay onto a person photo you have the right to use, to preview how it reads on a body."
-        },
-        {
-          "title": "Planning an outfit",
-          "body": "Check whether a coat you own goes with the clothes in another photo before you pack or dress for an event."
+          "title": "Give the garment photo a clean background",
+          "body": "A garment photo on a plain background reads better than one taken on a busy floor. The piece should fill the image and lie flat."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/photo-tips-standing-light.png",
+        "alt": "A person standing in even light, the kind of photo that works best for a virtual try on",
+        "credit": "Zura Modebadze via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/silhouette-of-man-standing-near-fence-4368613/"
+      }
     },
     {
-      "id": "clothes-changer",
-      "title": "Use it as your AI clothes changer",
-      "body": "AI Cloth Swap is an AI clothes changer: give it a photo of a person and a picture of the garment you would rather see, and it changes the clothes in the photo right in your browser. The face, pose and background stay exactly as they were — only the clothing area is replaced with the new piece.\n\nIt is free and needs no sign up, and the change-clothes AI work happens on your own device, so your pictures are never uploaded. That makes it a quick way to change clothes in a picture before you post it: restyle an old selfie, see how a shop's product photo reads on a body, or try a different shirt on the same photo as often as you like.\n\nTo use it as your clothes changer, add a person photo and a garment image in the tool at the top of this page, press Swap, and compare the new picture with the original before you download it. If your device is slow or you want a sharper fit, the paid cloud plan makes the same change on the server — see the [pricing page](/pricing/)."
+      "id": "privacy-note",
+      "title": "Your photo never leaves your device",
+      "body": "The free swap runs browser based, on your own phone or computer. Your photo and the garment image are processed in the page itself and are never uploaded to a server — no account exists to attach them to. Photo privacy is the reason this tool works the way it does: the clothing area is found by image segmentation, the technique Google documents in its [official guide to running image segmentation on a phone or laptop](https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter), and the fitting is done where the picture already is. Close the tab and nothing is left behind; nothing is kept, stored or shared, because nothing was ever sent."
     },
     {
-      "id": "limitations",
-      "title": "What it cannot do yet",
-      "body": "The tool is honest about its edges, so you know when a result needs a second try.",
+      "id": "free-vs-cloud",
+      "title": "Free on your device, or higher quality in the cloud",
+      "body": "The free swap costs nothing and runs without a limit, because it never touches a server. Most tools in this category do the opposite: Codia's AI Clothes Changer, for example, gives its free tier a single credit a month and watermarks the preview, and sells paid plans from $7.99 a month for watermark-free downloads (as of 29 Dec 2026, per [Codia's published pricing](https://codia.ai/pricing/ai_clothes_changer)). Here, the paid plan buys quality, not permission: a stronger cloud model for higher-quality, more realistic results on the hardest photos, charged per processed image. What each tier includes, with prices, is on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "who-for",
+      "title": "Who this is for",
+      "body": "People came here to settle one question — what does that piece actually look like on me? — without paying per attempt.",
       "items": [
         {
-          "title": "It takes time on a phone",
-          "body": "The free fit needs a recent browser such as Chrome or Edge. The first run loads the model, and an older phone or computer is slower."
-        },
-        {
-          "title": "Hard poses fit less well",
-          "body": "Crossed arms, a seated person, loose or layered garments and a cropped body can make the new garment sit wrong."
-        },
-        {
-          "title": "One person, one garment",
-          "body": "Group photos and outfits made of several pieces are not handled. Swap one piece at a time."
-        },
-        {
-          "title": "Photos only",
-          "body": "Video is not supported, and the face is never replaced. Only the clothing area changes."
-        },
-        {
-          "title": "Results vary",
-          "body": "Each run can differ a little, so keep the take you prefer and run the same two pictures again for another one."
+          "title": "Deciding before you buy",
+          "body": "You are hovering over a checkout page with a garment photo open in the next tab. Run the outfit swap on your own photo first and let the result make the call."
         }
       ]
     },
     {
-      "id": "cloud-plan",
-      "title": "A sharper result from the cloud",
-      "body": "When the free picture is too soft or your device too slow, a paid plan sends your two pictures to the site's server, where a stronger cloud model renders the swap. Pro costs $9 a month for 20 cloud swaps, and the [pricing page](/pricing/) shows the yearly plan and the one-time pack."
-    },
-    {
-      "id": "start-swapping",
-      "title": "Ready to see yourself in it?",
-      "body": "Add a person photo and a garment image above, and your download is a moment away."
+      "id": "start",
+      "title": "Try your first swap",
+      "body": "The tool is at the top of this page, ready when you are."
     }
   ],
   "faq": [
     {
-      "question": "Do I need to install an app?",
-      "answer": "No. AI Cloth Swap runs in a web browser on your phone or computer, so there is nothing to install. Open the page, add your two pictures and the tool starts."
+      "question": "Can I swap the clothes in a photo of someone else?",
+      "answer": "Only use photos you have the right to edit and share — your own pictures, or ones the person agreed to. The tool is built for trying clothes on your own photos, not for changing what a real, identifiable person appears to wear without their consent. The [Acceptable Use page](/acceptable-use/) sets out the full rules, and the tool refuses photos that break them."
     },
     {
-      "question": "How long does one swap take?",
-      "answer": "It depends on your device. A recent laptop or desktop finishes fastest; an older phone takes longer. If waiting is a problem for you, the paid plan makes the picture in the cloud instead."
+      "question": "Can I type an outfit description instead of uploading a garment photo?",
+      "answer": "Not in the free swap. It reads a garment image and fits that exact piece, so what you see is the real garment rather than an AI guess from an outfit description prompt. Some cloud tools accept text instead; that is part of what the paid plan here compares against."
     },
     {
-      "question": "How many free swaps do I get?",
-      "answer": "Free swaps run on your own device, with no sign-in and no payment, so you can try different garments on the same photo as often as you like. Each picture you add is capped at 15 MB, and nothing is uploaded. Paid plans make the result in the cloud instead, counted by a monthly allowance or a one-time credit pack."
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The swap runs in the browser on the device you are holding, so a recent phone or a desktop browser both work, with nothing to install."
     },
     {
-      "question": "Can I use the result in my shop or on social media?",
-      "answer": "Yes, if the pictures you started with are yours to use. The person in the photo should agree, and the garment photo should be one you took or have permission to use. A result that still looks edited is better kept for personal use."
+      "question": "Something went wrong with my swap — what now?",
+      "answer": "Try a brighter photo with the whole outfit visible. If the tool will not start at all, or a result is clearly broken, [write through the form on the contact page](/contact/) and include the kind of photo and what you expected."
     },
     {
-      "question": "The swap looks wrong. What should I do?",
-      "answer": "First try a front-view person photo and a flat lay of the garment on a plain background. If it still looks wrong, write through the form on the [contact page](/contact/): say what you expected, which device and browser you used, and attach the two pictures if you can."
-    },
-    {
-      "question": "What photo should I use?",
-      "answer": "A full-body front view works best, with arms a little away from the torso so the sleeves have room, in flat daylight or soft indoor light, and with the area the new garment covers visible rather than hidden."
-    },
-    {
-      "question": "What garment picture works best?",
-      "answer": "A flat lay of the garment alone on a plain background, sharp and unwrinkled. A photo on a hanger works too. Avoid a model shot with several pieces, and heavy blur or compression, which show as fringes in the result."
-    },
-    {
-      "question": "What do people use it for?",
-      "answer": "Checking a shop's product photo on your own picture before you order, trying a jacket over an outfit for a profile picture or a post, showing one of your garments on a model photo you own the rights to, and comparing two tops on the same photo by fitting again."
-    },
-    {
-      "question": "Does this work as an AI clothes changer?",
-      "answer": "Yes. Upload a photo of a person and a picture of a garment, and the tool changes the clothes in the picture on your device — free, with no sign up and nothing uploaded. The face, pose and background stay as they are; only the clothing area is replaced, and you download the changed photo when it is done."
+      "question": "Is there a page just about using it free?",
+      "answer": "Yes — the [free AI cloth swap page](/free-ai-cloth-swap/) walks through one example from upload to saved result, with no paid features mixed in."
     }
   ],
   "schema": {
@@ -182,72 +141,66 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://site.example/#tool",
+        "@id": "https://aiclothswap.org/#software",
         "name": "AI Cloth Swap",
-        "url": "https://site.example/",
+        "url": "https://aiclothswap.org/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "description": "Fits a garment from one image onto the person in another photo, in the browser, with face, pose and background unchanged.",
+        "operatingSystem": "Any (runs in the web browser)",
+        "browserRequirements": "Requires a modern browser",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "USD",
+          "description": "Free on-device swap, no sign-up"
         },
-        "browserRequirements": "Requires a recent browser such as Chrome or Edge"
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
-        "url": "https://site.example/",
-        "name": "AI Cloth Swap",
         "publisher": {
           "@type": "Organization",
-          "@id": "https://site.example/#organization",
-          "name": "AI Cloth Swap"
+          "name": "AI Cloth Swap",
+          "url": "https://aiclothswap.org/"
         }
       },
       {
         "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
+        "@id": "https://aiclothswap.org/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do I need to install an app?",
+            "name": "Can I swap the clothes in a photo of someone else?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. AI Cloth Swap runs in a web browser on your phone or computer, so there is nothing to install. Open the page, add your two pictures and the tool starts."
+              "text": "Only use photos you have the right to edit and share — your own pictures, or ones the person agreed to. The tool is built for trying clothes on your own photos, not for changing what a real, identifiable person appears to wear without their consent."
             }
           },
           {
             "@type": "Question",
-            "name": "How long does one swap take?",
+            "name": "Can I type an outfit description instead of uploading a garment photo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It depends on your device. A recent laptop or desktop finishes fastest; an older phone takes longer. If waiting is a problem for you, the paid plan makes the picture in the cloud instead."
+              "text": "Not in the free swap. It reads a garment image and fits that exact piece, so what you see is the real garment rather than an AI guess from an outfit description prompt."
             }
           },
           {
             "@type": "Question",
-            "name": "How many free swaps do I get?",
+            "name": "Does it work on a phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Free swaps run on your own device, with no sign-in and no payment, so you can try different garments on the same photo as often as you like. Each picture you add is capped at 15 MB, and nothing is uploaded. Paid plans make the result in the cloud instead, counted by a monthly allowance or a one-time credit pack."
+              "text": "Yes. The swap runs in the browser on the device you are holding, so a recent phone or a desktop browser both work, with nothing to install."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use the result in my shop or on social media?",
+            "name": "Something went wrong with my swap — what now?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, if the pictures you started with are yours to use. The person in the photo should agree, and the garment photo should be one you took or have permission to use. A result that still looks edited is better kept for personal use."
+              "text": "Try a brighter photo with the whole outfit visible. If the tool will not start at all, or a result is clearly broken, write through the form on the contact page and include the kind of photo and what you expected."
             }
           },
           {
             "@type": "Question",
-            "name": "The swap looks wrong. What should I do?",
+            "name": "Is there a page just about using it free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "First try a front-view person photo and a flat lay of the garment on a plain background. If it still looks wrong, write through the form on the contact page: say what you expected, which device and browser you used, and attach the two pictures if you can."
+              "text": "Yes — the free swap page walks through one example from upload to saved result, with no paid features mixed in."
             }
           }
         ]

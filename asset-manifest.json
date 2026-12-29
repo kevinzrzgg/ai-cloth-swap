@@ -2,7 +2,11 @@
   "available": [
     "/images/photo-tips-standing-light.png",
     "/images/vision-manifest.json",
-    "/images/entities/free-trial-of-the-cloud-model.svg"
+    "/images/entities/plan-where.svg",
+    "/images/entities/plan-minutes.svg",
+    "/images/entities/plan-signup.svg",
+    "/images/entities/plan-resolution.svg",
+    "/images/entities/plan-renews.svg"
   ],
   "missing": []
 }

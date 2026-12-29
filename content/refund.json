@@ -1,52 +1,35 @@
 {
-  "title": "Refund Policy | AI Cloth Swap",
-  "description": "How refunds work at AI Cloth Swap for the Pro plan, the yearly plan and the credit pack, including what is not refundable and how to ask.",
-  "h1": "AI Cloth Swap refund policy",
-  "heroText": "This page explains which purchases on the [pricing page](/pricing/) can be refunded and how to ask. There is nothing to refund on the free tool.",
+  "title": "Refund Policy – AI Cloth Swap",
+  "description": "Cancelling a plan, what happens to paid time and credit packs, and how to ask for a refund from AI Cloth Swap.",
+  "h1": "Refund Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "subscriptions",
-      "title": "Subscriptions",
-      "body": "Pro, monthly or yearly, is billed in advance for a period of cloud results.",
-      "items": [
-        {
-          "title": "Unused allowance",
-          "body": "A subscription can be refunded within 14 days of purchase if none of its cloud results have been used. Each cloud result has a real cost, so a used allowance is not refundable."
-        },
-        {
-          "title": "After renewing",
-          "body": "A renewal charge you did not expect can be refunded the same way if the new period's results are unused. Cancel first so no further charge follows."
-        }
-      ]
+      "id": "cancel",
+      "title": "Cancelling a plan",
+      "body": "You can cancel a plan at any time. Cancelling stops the next charge; your plan stays active to the end of the period you already paid for, and no further charge is made. The plan prices are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "refunds",
+      "title": "When a refund applies",
+      "body": "If a charge was made in error, or a paid result failed and could not be delivered, ask for a refund through the [contact form](/contact/) within 14 days of the charge, naming the email the plan was bought with. Refunds go back to the original payment method."
     },
     {
       "id": "credit-packs",
       "title": "Credit packs",
-      "body": "A credit pack follows the same rule: it is refundable while all 5 of its results are unused. A partly used pack is not refundable, and its results never expire so they can be used later."
+      "body": "A credit pack is a one-time purchase whose included cloud audio minutes never expire, so there is nothing to renew and no renewal charge to cancel. Once the minutes in a pack have been used, the pack itself is not refundable; unused minutes are covered by the refunds rule above."
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Write through the form on the [contact page](/contact/) with the email you paid with, the date of purchase and the plan name. Approved refunds go back to the original payment method and can take several days to appear."
-    },
-    {
-      "id": "not-covered",
-      "title": "Not covered",
-      "body": "Results you are unhappy with but have received are not a fault in the purchase; the [home page](/) explains what the tool can and cannot do before you buy."
+      "id": "misuse",
+      "title": "Misuse",
+      "body": "A plan ended under the [acceptable use policy](/acceptable-use/) for misuse is not refunded. The [terms of service](/terms/) govern everything this page does not cover."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "AI Cloth Swap refund policy",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Cloth Swap"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Cloth Swap"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy – AI Cloth Swap",
+    "url": "https://aiclothswap.org/refund/"
   }
 }

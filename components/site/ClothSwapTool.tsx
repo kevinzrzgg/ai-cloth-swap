@@ -95,11 +95,11 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   const resultRef = useRef<HTMLDivElement>(null);
   const paywallSeen = useRef(false);
   useEffect(() => {
-    if (working && !paywallSeen.current) {
+    if (run && !paywallSeen.current) {
       paywallSeen.current = true;
-      track("paywall_shown", { where: "swap-tool", reason: "wait", moment: "wait", offer_id: "pro-intro" });
+      track("paywall_shown", { where: "swap-tool", reason: "result", moment: "result", offer_id: "pro" });
     }
-  }, [working]);
+  }, [run]);
   const personZone = useRef<HTMLInputElement>(null);
   const garmentZone = useRef<HTMLInputElement>(null);
   const ready = Boolean(person && garment) && !working;
@@ -270,7 +270,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
                 </div>
                 <OfferCard
                   moment="result"
-                  offer={{ id: "pro-intro", tierId: "pro", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pro" }}
+                  offer={{ id: "pro", tierId: "pro", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pro" }}
                   title={s.toolResultTitle}
                   bullets={TIERS.find((t) => t.id === "pro")?.points ?? []}
                 />
@@ -280,16 +280,6 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
             <div className="acw-waiting" aria-live="polite">
               <div className="acw-solo"><img src={personSrc} alt={s.toolTagOriginal} /><span className="acw-tag original">{s.toolTagOriginal}</span></div>
               <p className="acw-note">{working ? s.toolResultWorking : s.toolResultIdle}</p>
-              {working ? (
-                <>
-                  <OfferCard
-                    moment="wait"
-                    offer={{ id: "pro-intro", tierId: "pro", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pro" }}
-                    title={s.toolWaitTitle}
-                    bullets={TIERS.find((t) => t.id === "pro")?.points ?? []}
-                  />
-                </>
-              ) : null}
             </div>
           ) : (
             <p className="acw-note acw-idle">{s.toolResultIdle}</p>

@@ -1,6 +1,6 @@
 {
   "title": "AI Cloth Swap pricing: free tool, Pro and credit pack",
-  "description": "AI Cloth Swap pricing: the free tool runs on your device, Pro is $3.99 for your first month then $9 a month ($70 billed yearly), and a credit pack is $3.99 once. Compare plans and refunds.",
+  "description": "AI Cloth Swap pricing: the free tool runs on your device, Pro is $6 a month for 270 cloud swaps ($60 billed yearly), and a credit pack is $2.99 once for 65 cloud results. Compare plans and refunds.",
   "h1": "AI Cloth Swap pricing",
   "heroText": "These plans are for anyone who wants to try a garment on a photo: the free tool for a quick virtual try-on on your own device, and a paid plan for a photorealistic result from a stronger cloud model. Checkout is secure and you can cancel anytime. The tool itself is on the [home page](/).",
   "ctas": [
@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro",
-          "body": "20 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos. Monthly, or yearly at $70 (billed once a year)."
+          "body": "270 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos. Monthly, or yearly at $60 (billed once a year)."
         },
         {
           "title": "Credit pack",
-          "body": "5 cloud results that never expire, for a one-off job with no subscription."
+          "body": "65 cloud results that never expire, for a one-off job with no subscription."
         }
       ]
     },
@@ -67,8 +67,8 @@
       "answer": "The Pro allowance restarts with each new billing period; unused results do not carry over. A credit pack is different: its results wait for you until you use them."
     },
     {
-      "question": "How does the $3.99 first month work?",
-      "answer": "Your first month runs at the intro price shown on the Pro card, and the plan renews at its regular monthly price afterwards. The offer is for first-time customers only, and cancelling in the billing portal (linked from the pricing page) stops the next charge."
+      "question": "Is there a first-month discount?",
+      "answer": "No. Pro is one plain price, $6 a month, and the free tool on your device is the trial: fit a garment there as often as you like before paying anything. If you only need a few cloud results, the credit pack is a one-time $2.99 for 65 results with nothing to renew."
     },
     {
       "question": "Can I buy a credit pack while subscribed?",
@@ -93,12 +93,12 @@
       {
         "@type": "Offer",
         "name": "Pro",
-        "description": "First month $3.99 for first-time customers, then $9 a month.",
-        "price": "9",
+        "description": "270 cloud swaps a month from the stronger cloud model.",
+        "price": "6",
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "9",
+          "price": "6",
           "priceCurrency": "USD",
           "billingDuration": "P1M",
           "unitCode": "MON"
@@ -107,12 +107,12 @@
       {
         "@type": "Offer",
         "name": "Pro yearly",
-        "description": "$70 billed once a year (about $5.83 a month).",
-        "price": "70",
+        "description": "$60 billed once a year (about $5.00 a month).",
+        "price": "60",
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "70",
+          "price": "60",
           "priceCurrency": "USD",
           "billingDuration": "P1Y",
           "unitCode": "ANN"
@@ -121,8 +121,8 @@
       {
         "@type": "Offer",
         "name": "Credit pack",
-        "description": "5 cloud results that never expire.",
-        "price": "3.99",
+        "description": "65 cloud results that never expire.",
+        "price": "2.99",
         "priceCurrency": "USD"
       }
     ]
