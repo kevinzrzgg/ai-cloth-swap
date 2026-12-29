@@ -89,6 +89,33 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Here is one swap from start to finish, with the settings that produced a clean result: a navy crew-neck sweatshirt swapped onto a standing full-body photo taken indoors by a window.",
+      "items": [
+        {
+          "title": "The person photo",
+          "body": "A full-body phone photo taken by a friend, straight on, at eye level about two metres back: arms relaxed at the sides, plain wooden floor, white wall behind. The subject wears a plain grey T-shirt and jeans, and both are going to be replaced."
+        },
+        {
+          "title": "The garment photo",
+          "body": "The sweatshirt laid flat on a white table and photographed straight from above, with the whole silhouette in frame: sleeves out, hem and collar visible, nothing else in the shot."
+        },
+        {
+          "title": "First run",
+          "body": "Both files dropped into the tool, sliders left at their defaults, swap button pressed. The result comes back in a few seconds: the sweatshirt sits on the body, but it reads a size small — the hem stops above the jeans' waistband and the sleeves stop short of the wrists."
+        },
+        {
+          "title": "First correction",
+          "body": "Garment size moved up two steps and the swap run again. Now the hem meets the jeans and the sleeves reach the wrists, but the old grey T-shirt still shows faintly along the neckline."
+        },
+        {
+          "title": "Second correction",
+          "body": "Blend strength raised one step. The third run keeps the fit from the second and covers the neckline completely, and the sweatshirt's navy reads true. The side-by-side comparison confirms the swap against the original, and the image downloads at full size."
+        }
+      ]
+    },
+    {
       "id": "troubleshooting",
       "title": "Troubleshooting",
       "body": "Most swaps that look wrong come back to the source photos. Find the symptom below and change that one thing first.",
@@ -112,6 +139,18 @@
         {
           "title": "The swap looks blurry",
           "body": "The source photo is too small or too compressed. Use the original file from the camera, not a screenshot or a copy saved from a social feed."
+        },
+        {
+          "title": "The collar or neckline sits wrong",
+          "body": "A collar that floats, folds in on itself or rides up over the chin almost always comes from the garment photo: the collar was folded under, hidden by the hanger or photographed at an angle. Retake the garment photo so the collar keeps its natural shape, straight-on, and run the swap again."
+        },
+        {
+          "title": "Hands, wrists or feet come out distorted",
+          "body": "The tool needs to see the body's edges to fit a garment around them. Hands in pockets, arms cropped by the frame or feet cut off at the ankles leave it nothing to fit against. Retake the person photo with the whole body, arms and feet inside the frame."
+        },
+        {
+          "title": "When to retry with a different photo",
+          "body": "The sliders fix scale and blending; they cannot fix a weak source. If two runs with adjusted sliders still look wrong — a warped pose, a garment that will not sit, colours that will not read true — stop adjusting and retake the photo that is the weaker of the two. A fresh, well-lit, straight-on photo fixes in one run what the sliders never will."
         },
         {
           "title": "Nothing happens when you press the button",

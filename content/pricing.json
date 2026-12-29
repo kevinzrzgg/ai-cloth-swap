@@ -81,49 +81,83 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "AI Cloth Swap",
-    "description": "Tool that fits a garment onto a person photo, free on the visitor's device, with paid cloud results.",
-    "dateModified": "2026-12-29",
-    "brand": {
-      "@type": "Brand",
-      "name": "AI Cloth Swap"
-    },
-    "offers": [
+    "@graph": [
       {
-        "@type": "Offer",
+        "@type": "Product",
         "name": "Pro",
-        "description": "First month $3.99 for first-time customers, then $9 a month.",
-        "price": "9",
-        "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
+        "description": "20 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos.",
+        "image": "https://ai-cloth-swap.example/images/photo-tips-standing-light.png",
+        "dateModified": "2026-12-29",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Cloth Swap"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Pro",
+          "description": "First month $3.99 for first-time customers, then $9 a month.",
           "price": "9",
           "priceCurrency": "USD",
-          "billingDuration": "P1M",
-          "unitCode": "MON"
+          "url": "https://ai-cloth-swap.example/pricing/",
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "9",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M",
+            "unitCode": "MON"
+          }
         }
       },
       {
-        "@type": "Offer",
+        "@type": "Product",
         "name": "Pro yearly",
-        "description": "$70 billed once a year (about $5.83 a month).",
-        "price": "70",
-        "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
+        "description": "The Pro plan billed yearly: 20 cloud results a month, $70 billed once a year.",
+        "image": "https://ai-cloth-swap.example/images/photo-tips-standing-light.png",
+        "dateModified": "2026-12-29",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Cloth Swap"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Pro yearly",
+          "description": "$70 billed once a year (about $5.83 a month).",
           "price": "70",
           "priceCurrency": "USD",
-          "billingDuration": "P1Y",
-          "unitCode": "ANN"
+          "url": "https://ai-cloth-swap.example/pricing/",
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "70",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y",
+            "unitCode": "ANN"
+          }
         }
       },
       {
-        "@type": "Offer",
+        "@type": "Product",
         "name": "Credit pack",
-        "description": "5 cloud results that never expire.",
-        "price": "3.99",
-        "priceCurrency": "USD"
+        "description": "5 cloud results that never expire, for a one-off job with no subscription.",
+        "image": "https://ai-cloth-swap.example/images/photo-tips-standing-light.png",
+        "dateModified": "2026-12-29",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Cloth Swap"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Credit pack",
+          "description": "5 cloud results that never expire.",
+          "price": "3.99",
+          "priceCurrency": "USD",
+          "url": "https://ai-cloth-swap.example/pricing/",
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition"
+        }
       }
     ]
   }
