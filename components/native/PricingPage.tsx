@@ -35,10 +35,9 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
           data-shipsite-plan-option
           data-product={tier.id}
         >
-          <span className="acw-plan-option-name">{tier.period === "once" ? "One-time" : "Free"}</span>
-          <span className="acw-plan-option-price">{usd(tier.price)}</span>
+          <span className="acw-plan-option-name">{tier.period === "once" ? "One-time" : "Free"}</span>{" "}
+          <span className="acw-plan-option-price">{usd(tier.price)}</span>{" "}
           <span className="acw-plan-option-size">{tier.perMonth ? tier.points[0] : "No cloud swaps — runs on your device"}</span>
-          <span className="acw-plan-option-per">{tier.perMonth ? `$${perResult(tier).toFixed(2)} a swap` : "—"}</span>
         </li>
       </ul>
       {tier.period === "none" ? (
@@ -114,7 +113,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
                 <span className="acw-ladder-track">
                   <span className="acw-ladder-bar" style={{ width: `${Math.round((perResult(t) / MAX_PER) * 100)}%` }} />
                 </span>
-                <span className="acw-ladder-value">${perResult(t).toFixed(2)} a swap</span>
+                <span className="acw-ladder-value">{Math.round(perResult(t) * 100)}¢ a swap</span>
               </div>
             ))}
           </div>
