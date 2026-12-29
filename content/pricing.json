@@ -1,6 +1,6 @@
 {
-  "title": "AI Cloth Swap pricing: free tool, Pro, Studio and credit pack",
-  "description": "AI Cloth Swap pricing: the free tool runs on your device, Pro is $2 for your first month then $7 a month, and Studio is $19 a month. Compare plans and refunds.",
+  "title": "AI Cloth Swap pricing: free tool, Pro and credit pack",
+  "description": "AI Cloth Swap pricing: the free tool runs on your device, Pro is $3.99 for your first month then $9 a month ($70 billed yearly), and a credit pack is $3.99 once. Compare plans and refunds.",
   "h1": "AI Cloth Swap pricing",
   "heroText": "These plans are for anyone who wants to try a garment on a photo: the free tool for a quick virtual try-on on your own device, and a paid plan for a photorealistic result from a stronger cloud model. Checkout is secure and you can cancel anytime. The tool itself is on the [home page](/).",
   "ctas": [
@@ -22,11 +22,7 @@
         },
         {
           "title": "Pro",
-          "body": "20 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos."
-        },
-        {
-          "title": "Studio",
-          "body": "60 cloud results a month from the same stronger cloud model, for a studio or shop that fits garments in volume."
+          "body": "20 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos. Monthly, or yearly at $70 (billed once a year)."
         },
         {
           "title": "Credit pack",
@@ -43,14 +39,12 @@
         "columns": [
           "Free",
           "Pro",
-          "Studio",
           "Credit pack"
         ],
         "rows": [
           {
             "cells": [
               "Free trial of the cloud model",
-              "None",
               "None",
               "None"
             ]
@@ -70,10 +64,10 @@
     },
     {
       "question": "What happens to results I do not use this month?",
-      "answer": "The Pro and Studio allowances restart with each new billing period; unused results do not carry over. A credit pack is different: its results wait for you until you use them."
+      "answer": "The Pro allowance restarts with each new billing period; unused results do not carry over. A credit pack is different: its results wait for you until you use them."
     },
     {
-      "question": "How does the $2 first month work?",
+      "question": "How does the $3.99 first month work?",
       "answer": "Your first month runs at the intro price shown on the Pro card, and the plan renews at its regular monthly price afterwards. The offer is for first-time customers only, and cancelling in the billing portal (linked from the pricing page) stops the next charge."
     },
     {
@@ -90,7 +84,7 @@
     "@type": "Product",
     "name": "AI Cloth Swap",
     "description": "Tool that fits a garment onto a person photo, free on the visitor's device, with paid cloud results.",
-    "dateModified": "2026-12-10",
+    "dateModified": "2026-12-29",
     "brand": {
       "@type": "Brand",
       "name": "AI Cloth Swap"
@@ -99,12 +93,12 @@
       {
         "@type": "Offer",
         "name": "Pro",
-        "description": "First month $2 for first-time customers, then $7 a month.",
-        "price": "7",
+        "description": "First month $3.99 for first-time customers, then $9 a month.",
+        "price": "9",
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "7",
+          "price": "9",
           "priceCurrency": "USD",
           "billingDuration": "P1M",
           "unitCode": "MON"
@@ -113,6 +107,7 @@
       {
         "@type": "Offer",
         "name": "Pro yearly",
+        "description": "$70 billed once a year (about $5.83 a month).",
         "price": "70",
         "priceCurrency": "USD",
         "priceSpecification": {
@@ -125,33 +120,8 @@
       },
       {
         "@type": "Offer",
-        "name": "Studio",
-        "price": "19",
-        "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "19",
-          "priceCurrency": "USD",
-          "billingDuration": "P1M",
-          "unitCode": "MON"
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Studio yearly",
-        "price": "190",
-        "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "190",
-          "priceCurrency": "USD",
-          "billingDuration": "P1Y",
-          "unitCode": "ANN"
-        }
-      },
-      {
-        "@type": "Offer",
         "name": "Credit pack",
+        "description": "5 cloud results that never expire.",
         "price": "3.99",
         "priceCurrency": "USD"
       }

@@ -43,7 +43,7 @@
       "copyContractRef": "copy:505beb944d3a97085d7ef8b825fb456127c7dd72cd1fcb438a038df15babd605",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/pricing/",
@@ -72,7 +72,7 @@
       "copyContractRef": "copy:ecaf4b8a31ca4fbb82ce302813806c779f1725cfbf2ecdff9a0e6f470b87131a",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/contact/",
@@ -100,7 +100,7 @@
       "copyContractRef": "copy:3bd185eefcb6d688b3c08d8605459a29bade33bed62e85d8b080a3767b3d571b",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/privacy/",
@@ -128,7 +128,7 @@
       "copyContractRef": "copy:870a7a93b3e96341912a1237288a416b18f9b60d863aed98373b3f73bfbd8112",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/terms/",
@@ -156,7 +156,7 @@
       "copyContractRef": "copy:14ba66ae17de7af9c7d8ac3ffe695103be9e47281e5abdde09fb0349dfb25b82",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/acceptable-use/",
@@ -183,7 +183,7 @@
       ],
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-17"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/cookies/",
@@ -210,7 +210,7 @@
       "copyContractRef": "copy:831ce7465f9771871162e3dfa4039665df783a55f5b0a7fbd3d6d4de434f96d2",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/refund/",
@@ -237,7 +237,7 @@
       "copyContractRef": "copy:db764db4c68b0c73d72d1a245422fa665678446f93bda1a303326746dbbacf1f",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/how-to-swap-clothes-ai/",
@@ -264,7 +264,7 @@
       "copyContractRef": null,
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-17"
+      "lastModified": "2026-12-29"
     }
   ],
   "nav": [

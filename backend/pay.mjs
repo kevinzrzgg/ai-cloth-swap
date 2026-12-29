@@ -31,13 +31,13 @@ const digestOf = async (text) => {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
 };
 
-// The approved pricing contract (content/pricing.json): Pro $7/mo · $70/yr, Studio
-// $19/mo · $190/yr, credit pack $3.99 once; Pro's first month is $2 for new customers.
+// The approved pricing contract (.shipsite/plan/pricing.md, 2026-12-29, with
+// offer-decisions.md): Pro $9/mo · $70/yr billed yearly, credit pack $3.99 once
+// for 5 swaps; Pro's first month is $3.99 for first-time customers
+// (owner request orq_r12auebm19), renewing at $9. No Studio tier.
 const TIERS = {
-  pro: { id: "pro", name: "Pro", priceUsd: 7, period: "month", perMonth: 20, unit: "cloud swaps", kind: "subscription", intro: { priceUsd: 2, note: "first month for first-time customers" } },
+  pro: { id: "pro", name: "Pro", priceUsd: 9, period: "month", perMonth: 20, unit: "cloud swaps", kind: "subscription", intro: { priceUsd: 3.99, note: "first month for first-time customers" } },
   "pro-annual": { id: "pro-annual", name: "Pro annual", priceUsd: 70, period: "year", perMonth: 20, unit: "cloud swaps", kind: "subscription" },
-  studio: { id: "studio", name: "Studio", priceUsd: 19, period: "month", perMonth: 60, unit: "cloud swaps", kind: "subscription" },
-  "studio-annual": { id: "studio-annual", name: "Studio annual", priceUsd: 190, period: "year", perMonth: 60, unit: "cloud swaps", kind: "subscription" },
   pack: { id: "pack", name: "Credit pack", priceUsd: 3.99, period: "once", perPack: 5, unit: "cloud swaps", kind: "onetime" },
 };
 
@@ -114,13 +114,13 @@ async function productsOf(env) {
   return map;
 }
 
-// Pro's intro: $2 for the first month, renewed at $7 — Waffo's own way is a coupon for
+// Pro's intro: $3.99 for the first month, renewed at $9 — Waffo's own way is a coupon for
 // one billing cycle, restricted to a customer's first purchase, applied locked to the
 // checkout session. Made once per environment (test on the preview, live in production)
 // with an idempotency key; an already-made coupon answers the same id.
-// $7 first month charged as $2, off the Pro product only.
-const INTRO_OFF = "5.00";
-const INTRO_CODE = "PRO-FIRST-MONTH-2";
+// $9 first month charged as $3.99, off the Pro product only.
+const INTRO_OFF = "5.01";
+const INTRO_CODE = "PRO-FIRST-MONTH-399";
 let introCouponCache = null;
 async function introCouponOf(env, productId) {
   if (!TIERS.pro.intro) return null;
@@ -133,7 +133,7 @@ async function introCouponOf(env, productId) {
     const coupon = await client.coupons.create(
       {
         storeId: env.WAFFO_STORE_ID,
-        name: "AI Cloth Swap — Pro first month $2",
+        name: "AI Cloth Swap — Pro first month $3.99",
         discount: { type: CouponDiscountType.FixedAmount, amountOff: { USD: INTRO_OFF } },
         duration: CouponDuration.Once,
         productIds: productId ? [productId] : undefined,
@@ -141,7 +141,7 @@ async function introCouponOf(env, productId) {
         // per-customer limit is one, so a buyer who cancels cannot get it again.
         promotionCodes: [{ code: INTRO_CODE, restrictions: { perCustomerLimit: 1 } }],
       },
-      { idempotencyKey: `shipsite-pro-intro-${env.SHIPSITE_PROJECT_ID ?? "site"}` },
+      { idempotencyKey: `shipsite-pro-intro-399-${env.SHIPSITE_PROJECT_ID ?? "site"}` },
     );
     if (coupon?.id) {
       introCouponCache = { key, code: INTRO_CODE };
@@ -162,17 +162,13 @@ export function plans() {
     // one-off credit total for the pack.
     plans: {
       free: { name: "Free", price: 0, period: "none", limits: { in_browser_swaps_per_month: null, max_image_bytes: 15 * 1024 * 1024 } },
-      pro: { name: "Pro", price: 7, period: "month", limits: { metered_units_per_month: 20 } },
+      pro: { name: "Pro", price: 9, period: "month", limits: { metered_units_per_month: 20 } },
       "pro-annual": { name: "Pro annual", price: 70, period: "year", limits: { metered_units_per_month: 20 } },
-      studio: { name: "Studio", price: 19, period: "month", limits: { metered_units_per_month: 60 } },
-      "studio-annual": { name: "Studio annual", price: 190, period: "year", limits: { metered_units_per_month: 60 } },
       pack: { name: "Credit pack", price: 3.99, period: "once", limits: { metered_units_total: 5 } },
     },
     tiers: [
       { ...TIERS.pro, checkout: true },
       { ...TIERS["pro-annual"], checkout: true },
-      { ...TIERS.studio, checkout: true },
-      { ...TIERS["studio-annual"], checkout: true },
       { ...TIERS.pack, checkout: true },
     ],
     salesOpen: true,

@@ -1,4 +1,7 @@
-/** The plans this site sells, as the pricing contract states them (pricing.md tiers). One source for the pricing page. */
+/** The plans this site sells, as the approved pricing contract states them
+ * (.shipsite/plan/pricing.md, tiers): Pro $9 a month with the first month at
+ * $3.99 for first-time customers, Pro annual $70 billed yearly, and a $3.99
+ * credit pack of 5 swaps. One source for the pricing page. */
 export type Tier = {
   id: string;
   name: string;
@@ -37,10 +40,10 @@ export const TIERS: Tier[] = [
   {
     id: "pro",
     name: "Pro",
-    price: 7,
+    price: 9,
     period: "month",
     perMonth: 20,
-    intro: { price: 2, note: "First month $2 for first-time customers, then $7 a month." },
+    intro: { price: 3.99, note: "First month $3.99 for first-time customers, then $9 a month." },
     benefit: "Sharper results when a free picture is too soft",
     points: [
       "20 cloud swaps a month",
@@ -55,37 +58,9 @@ export const TIERS: Tier[] = [
     price: 70,
     period: "year",
     perMonth: 20,
-    benefit: "The same Pro plan, ten months' price for a year",
+    benefit: "The same Pro plan, billed once a year",
     points: [
       "20 cloud swaps every month",
-      "A stronger cloud model renders the swap",
-      "Sign in with Google to use the plan",
-      "Cancel any time from your account",
-    ],
-  },
-  {
-    id: "studio",
-    name: "Studio",
-    price: 19,
-    period: "month",
-    perMonth: 60,
-    benefit: "The most cloud swaps a month, for a studio or shop",
-    points: [
-      "60 cloud swaps a month",
-      "A stronger cloud model renders the swap",
-      "Sign in with Google to use the plan",
-      "Cancel any time from your account",
-    ],
-  },
-  {
-    id: "studio-annual",
-    name: "Studio",
-    price: 190,
-    period: "year",
-    perMonth: 60,
-    benefit: "The same Studio plan, ten months' price for a year",
-    points: [
-      "60 cloud swaps every month",
       "A stronger cloud model renders the swap",
       "Sign in with Google to use the plan",
       "Cancel any time from your account",
@@ -97,7 +72,7 @@ export const TIERS: Tier[] = [
     price: 3.99,
     period: "once",
     perMonth: 5,
-    benefit: "A few cloud swaps without a subscription",
+    benefit: "Cloud swaps without a subscription",
     points: [
       "5 cloud swaps, to use whenever you like",
       "The same stronger cloud model",

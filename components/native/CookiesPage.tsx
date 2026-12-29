@@ -25,12 +25,14 @@ export default function CookiesPage({ content, config }: { content: PageContent;
         <h1>{content.h1}</h1>
         <p>{md(content.heroText)}</p>
       </Container>
+      <article>
       {sections.map((sec, i) => (
         <Section key={sec.id} id={sec.id} title={sec.title} band={i === 1}>
           {paras(sec.body)}
           {i === 0 ? <DataTable caption="What this site sets" columns={["Kind", "Set on this site"]} rows={ROWS} /> : null}
         </Section>
       ))}
+      </article>
       <Closing id="back-to-tool" title={s.legalBackTitle} line={s.legalBackLine}
         action={<Link className="acw-button acw-button-lg" href="/#tool">{s.legalBackAction}</Link>} />
     </SiteShell>

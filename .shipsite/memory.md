@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-29 · Pricing contract (final): Free $0; Pro $9/month with first-month $3.99 intro; Pro annual $70/year; Credit pack $3.99/5 cloud results; no Studio tier. Waffo store STO_0vGeUSphCC08EMy1eUyIqO aligned: Pro monthly $9.00 + Pr — why: pricing_off_contract blocked the build check until content matched; store products must stay in lockstep with the page or QA re-fails both. (from run_53e29167-a77)
 - 2026-12-17 · 换装引擎在站点服务端跑（浏览器内无可行开源模型），免费首试免登录不设付费墙；付费只在结果出现后强推（P23/P28），Pro 首月 $2.49 为主入口价。 — why: PRD 与调研结论（ev_026/ev_027：IDM-VTON、OOTDiffusion 均为 GPU 流水线，无浏览器路径）；站长明确等待期付费墙弱、出结果后强。 (from run_ef24816a-cde-design)
 - 2026-12-15 · Header sign-in is live: <AccountArea /> renders after the Try-the-tool CTA in SiteChrome's SiteHeader, and lib/site-config.json freeFirstLaunch.deferred no longer lists google_sign_in. — why: Owner asked for a homepage sign-in button (orq_rrqrdjz1iy); Google sign-in is now connected on the Worker (GOOGLE_CLIENT_ID/SECRET bound, /api/auth/config answers {"enabled":true,"methods":["google"],"salesOpen":true}), so the earlier 2026-12-15 deferral no lo (from run_80f975af-a68)
 - 2026-12-10 · 方向「Red dye fitting room」：染红底 #C9365F、白卡、Instrument Serif 标题；唯一签名是两个上传位之间及结果前后对比上的锯齿缝线。首屏工具卡约 430px 高：左两上传位＋主按钮，右结果区，桌面整屏闭环；手机首屏上半部就是「Your photo」上传位。 — why: 首页渲染实测：上传位 300px 高、结果在下方，手机首个操作落到 511px；且渲染已用完，后续修正只能写进文档由工程师执行。 (from run_fcd333cb-4d1)
@@ -35,6 +36,7 @@ _(none yet)_
 - 2026-12-10 · The home tool spec is caught between two gate rules: the PRD promise sentence is 265 characters and must be copied verbatim as the tool's jtbd, but a jtbd is capped at 240. A shorter wording fails as a rewording. The des — why: check_design returned tool-spec-promise-overlong and tool-spec-promise-uncovered for the same field in this run. (from run_5aed0ac9-780-design)
 
 ## Lessons
+- 2026-12-29 · The site's dark footer (.acw-footer, ground #3a121c) inherits --text-muted (ink #4a2130) into .ss-footer-small smallprint → 1.20:1 contrast fails. Fix already in app/globals.css: .acw-footer .ss-footer-small, .acw-footer — why: QA flagged 12 text-invisible contrast violations on every page; keep the override whenever footer or palette changes. (from run_53e29167-a77)
 - 2026-12-29 · 本站内容盒一律用色阶分层（surface 一档），不用 1px 描边盒；上传区虚线描边作为表单可供性唯一保留。渲染曾测出 [design-tell:outlined-box]（4 个 1px 描边盒）判原创性阻断。 — why: render_draft measured_broken 实测；工程师须沿用色阶分层而非描边。 (from run_de1b0d5c-f41-design)
 - 2026-12-29 · 契约校验器要求 --text 在 background 与 surface 两种底面上都 ≥4.5:1：染红底 #C9365F 配深字方案因此改为浅胭粉地 #FBEDEF + 白工作台 + 染红 #8F1D3E 强调。 — why: 本站设计阶段 check_design 实测返回后调整色彩才通过。 (from run_de1b0d5c-f41-design)
 - 2026-12-17 · 缝线签名 SVG（锯齿 seam）必须写 fill="none" stroke="#F7CE5B" stroke-width="3"，漏写 fill 会渲染成黑色实心三角带；工具卡与面板一律靠色阶分层，静止元素禁止 box-shadow，拖放区用 2px 虚线边、有文件时改实线。 — why: 首页渲染实测 [design-tell:shadow] 与 1px 描边框告警；锯齿第一次渲染时默认 fill 把签名画成了黑块。 (from run_ef24816a-cde-design)

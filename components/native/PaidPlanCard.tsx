@@ -9,6 +9,8 @@ import { perResult, usd, type Tier } from "@/lib/pricing-tiers";
  * line is computed from the two prices, so the copy can never drift from them.
  * Both periods' price and checkout link stay in the card's HTML (the switch
  * only hides the other one), so either tier can be bought from the page.
+ * Order on the card: price first (what the buyer pays today), then the two
+ * size rows as the comparison, then the plan's own paragraph.
  */
 export default function PaidPlanCard({
   title,
@@ -38,6 +40,52 @@ export default function PaidPlanCard({
           Annual
         </button>
       </div>
+      <div className="acw-tier-period" data-shipsite-period="monthly" hidden={annualOn}>
+        <p className="acw-tier-price">
+          {monthly.intro ? (
+            <>
+              <span className="acw-tier-amount">{usd(monthly.intro.price)}</span>
+              <span className="acw-tier-was">{usd(monthly.price)}</span>
+            </>
+          ) : (
+            <>
+              <span className="acw-tier-amount">{usd(monthly.price)}</span>
+              <span> / a month</span>
+            </>
+          )}
+        </p>
+        {monthly.intro ? (
+          <p className="acw-tier-intro">{monthly.intro.note}</p>
+        ) : null}
+        <a
+          className="acw-button"
+          href={`/api/pay/checkout?plan=${monthly.id}`}
+          data-shipsite-checkout
+          data-product={monthly.id}
+          data-shipsite-cta
+          data-shipsite-moment="page"
+          data-shipsite-offer={monthly.intro ? "pro-intro" : undefined}
+        >
+          Get {title}
+        </a>
+      </div>
+      <div className="acw-tier-period" data-shipsite-period="annual" hidden={!annualOn}>
+        <p className="acw-tier-price">
+          <span className="acw-tier-amount">{usd(Math.round((annual.price / 12) * 100) / 100)}</span>
+          <span> / a month</span>
+        </p>
+        <p className="acw-tier-intro">Billed {usd(annual.price)} once a year — save {save}% versus monthly.</p>
+        <a
+          className="acw-button"
+          href={`/api/pay/checkout?plan=${annual.id}`}
+          data-shipsite-checkout
+          data-product={annual.id}
+          data-shipsite-cta
+          data-shipsite-moment="page"
+        >
+          Get {title}
+        </a>
+      </div>
       <ul className="acw-plan-options" aria-label={`${title} plan sizes`}>
         {[monthly, annual].map((t) => (
           <li
@@ -53,38 +101,6 @@ export default function PaidPlanCard({
           </li>
         ))}
       </ul>
-      <div className="acw-tier-period" data-shipsite-period="monthly" hidden={annualOn}>
-        <p className="acw-tier-price">
-          <span className="acw-tier-amount">{usd(monthly.price)}</span>
-          <span> / a month</span>
-        </p>
-        {monthly.intro ? (
-          <p className="acw-tier-intro">{monthly.intro.note}</p>
-        ) : null}
-        <a
-          className="acw-button"
-          href={`/api/pay/checkout?plan=${monthly.id}`}
-          data-shipsite-checkout
-          data-product={monthly.id}
-        >
-          Get {title}
-        </a>
-      </div>
-      <div className="acw-tier-period" data-shipsite-period="annual" hidden={!annualOn}>
-        <p className="acw-tier-price">
-          <span className="acw-tier-amount">{usd(annual.price)}</span>
-          <span> / a year</span>
-        </p>
-        <p className="acw-tier-intro">Billed once a year — save {save}% versus monthly.</p>
-        <a
-          className="acw-button"
-          href={`/api/pay/checkout?plan=${annual.id}`}
-          data-shipsite-checkout
-          data-product={annual.id}
-        >
-          Get {title}
-        </a>
-      </div>
       <p className="acw-tier-body">{body}</p>
     </article>
   );

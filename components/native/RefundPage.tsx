@@ -10,8 +10,6 @@ import { DataTable, paras } from "@/components/site/primitives";
 const ROWS = [
   ["Pro (monthly)", "14 days", "Only if no cloud result of the period is used"],
   ["Pro (yearly)", "14 days", "Only if no cloud result of the period is used"],
-  ["Studio (monthly)", "14 days", "Only if no cloud result of the period is used"],
-  ["Studio (yearly)", "14 days", "Only if no cloud result of the period is used"],
   ["Credit pack", "14 days", "Only while all 5 results are unused"],
   ["Free tool", "Nothing to refund", "It costs nothing"],
 ];
@@ -25,6 +23,7 @@ export default function RefundPage({ content, config }: { content: PageContent; 
         <h1>{content.h1}</h1>
         <p>{md(content.heroText)}</p>
       </Container>
+      <article>
       <Section id="refund-windows" title="The refund window at a glance">
         <DataTable caption="Refund windows by plan" columns={["Plan", "Window", "Condition"]} rows={ROWS} />
       </Section>
@@ -39,6 +38,7 @@ export default function RefundPage({ content, config }: { content: PageContent; 
           {sec.id === "how-to-ask" ? <Link className="acw-button" href="/contact/">{s.contactSend}</Link> : null}
         </Section>
       ))}
+      </article>
       <Closing id="back-to-tool" title={s.legalBackTitle} line={s.legalBackLine}
         action={<Link className="acw-button acw-button-lg" href="/#tool">{s.legalBackAction}</Link>} />
     </SiteShell>

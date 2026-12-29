@@ -17,11 +17,13 @@ export default function PrivacyPage({ content, config }: { content: PageContent;
         <h1>{content.h1}</h1>
         <p>{md(content.heroText)}</p>
       </Container>
+      <article>
       {sections.map((sec) => (
         <Section key={sec.id} id={sec.id} title={sec.title} lead={md(sec.body)} band={BAND.has(sec.id)}>
           {sec.items?.length ? <Points items={sec.items.map((it) => ({ title: it.title, text: md(it.body) }))} /> : null}
         </Section>
       ))}
+      </article>
       <Closing id="back-to-tool" title={s.legalBackTitle} line={s.legalBackLine}
         action={<Link className="acw-button acw-button-lg" href="/#tool">{s.legalBackAction}</Link>} />
     </SiteShell>

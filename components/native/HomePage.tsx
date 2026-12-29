@@ -117,10 +117,10 @@ function BodySection({ sec, last, s }: { sec: Sec; last: string; s: ReturnType<t
   const points = (sec.steps ?? sec.items ?? []).map((it) => ({ title: it.title, text: md(it.body) }));
   const aside = sec.id === "cloud-plan" ? (
     <div className="acw-aside-card">
-      <a className="acw-button" href="/api/pay/checkout?plan=pack" data-shipsite-checkout="true" data-product="pack">{s.homePackCta}</a>
-      <p className="acw-note">{s.homePackNote}</p>
-      <p className="acw-price">{s.homeProLine}</p>
-      <a className="acw-quiet" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro">{s.homeSeePlans}</a>
+      <a className="acw-button" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-intro">{s.homeProCta}</a>
+      <p className="acw-note">{s.homeProNote}</p>
+      <p className="acw-price">{s.homePackLine}</p>
+      <a className="acw-quiet" href="/api/pay/checkout?plan=pack" data-shipsite-checkout="true" data-product="pack" data-shipsite-cta data-shipsite-moment="page">{s.homePackCompare}</a>
     </div>
   ) : undefined;
   void last;
@@ -149,7 +149,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
     : null;
   return (
     <SiteShell config={config} strings={s}>
-      <HeroTool id="tool" className="acw-hero" title={content.h1} lead={firstSentence(content.heroText)}>
+      <HeroTool id="tool" className="acw-hero ss-band" title={content.h1} lead={firstSentence(content.heroText)}>
         <ClothSwapTool strings={s} pricingHref="/pricing/" />
       </HeroTool>
       {sections.map((sec) => (

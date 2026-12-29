@@ -2,7 +2,7 @@
 import { json, error, newId, nowIso } from "./api.mjs";
 import { sessionOf } from "./auth.mjs";
 
-const LIMITS = { pro: 20, "pro-annual": 20, studio: 60, "studio-annual": 60, pack: 5 };
+const LIMITS = { pro: 20, "pro-annual": 20, pack: 5 };
 const MAX_BYTES = 8 * 1024 * 1024;
 const KEEP_DAYS = 7;
 

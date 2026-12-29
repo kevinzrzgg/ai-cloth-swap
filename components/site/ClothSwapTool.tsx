@@ -233,8 +233,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
               <button type="button" className="acw-secondary" onClick={start}>{run ? s.toolPrimaryAgain : s.toolPrimaryReady}</button>
             </div>
           ) : (
-            <PrimaryAction className="acw-primary" data-tool-primary="true" data-tool-action="primary" onClick={start} aria-disabled={!ready} aria-busy={false}
-              hint={!ready ? s.toolPrimaryWaiting : undefined}>
+            <PrimaryAction className="acw-primary" data-tool-primary="true" data-tool-action="primary" onClick={start} aria-disabled={!ready} aria-busy={false}>
               {!ready ? s.toolPrimaryWaiting : run ? s.toolPrimaryAgain : s.toolPrimaryReady}
             </PrimaryAction>
           )}
@@ -260,7 +259,6 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
                 <div className="acw-actions">
                   <button type="button" className="acw-secondary" onClick={download} data-download="png">{s.toolDownload}</button>
                   <button type="button" className="acw-secondary" onClick={() => setZoom((z) => !z)} aria-pressed={zoom}>{zoom ? s.toolZoomOut : s.toolZoomIn}</button>
-                  <a className="acw-quiet" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{s.toolSharper}</a>
                 </div>
                 <div className="acw-colours" role="group" aria-label={s.toolColourLabel}>
                   {[0, 90, 180, 270].map((deg) => (
@@ -270,6 +268,12 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
                       onClick={() => setHue(deg)} />
                   ))}
                 </div>
+                <OfferCard
+                  moment="result"
+                  offer={{ id: "pro-intro", tierId: "pro", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pro" }}
+                  title={s.toolResultTitle}
+                  bullets={TIERS.find((t) => t.id === "pro")?.points ?? []}
+                />
               </div>
             </div>
           ) : personSrc ? (
@@ -280,11 +284,10 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
                 <>
                   <OfferCard
                     moment="wait"
-                    offer={{ id: "pack", tierId: "pack", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pack" }}
+                    offer={{ id: "pro-intro", tierId: "pro", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pro" }}
                     title={s.toolWaitTitle}
-                    bullets={TIERS.find((t) => t.id === "pack")?.points ?? []}
+                    bullets={TIERS.find((t) => t.id === "pro")?.points ?? []}
                   />
-                  <a className="acw-quiet" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{s.toolProCompare}</a>
                 </>
               ) : null}
             </div>
