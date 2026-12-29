@@ -1,0 +1,99 @@
+{
+  "title": "Contact | AI Cloth Swap",
+  "description": "A swap that looks wrong, a billing question on a paid plan or a deletion request: write to AI Cloth Swap through the form on this page and say what happened.",
+  "h1": "Contact AI Cloth Swap",
+  "heroText": "Use the form on this page to write to AI Cloth Swap. Tell us what kind of message it is and what happened, and we answer at the email address you type into the form, so write from one you check. The tool itself is at the top of the [home page](/).",
+  "ctas": [
+    {
+      "label": "Send my message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "The right details let a message be answered without a back-and-forth. Pick the kind that matches yours and add what it lists.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what you expected instead. Name your device and browser, and attach the person photo and the garment image if you can."
+        },
+        {
+          "title": "A paid plan or a charge",
+          "body": "Name the plan, the date of the charge and the email you used at checkout. Never include card numbers; the payment provider holds those, not this site."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Give the email of the account concerned and what should be deleted. The [privacy policy](/privacy/) describes what is kept and for how long."
+        },
+        {
+          "title": "A feature you would like",
+          "body": "Describe what you wanted to do and where the tool stopped short. One example of the photo or garment helps most."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this page cannot help with",
+      "body": "Some requests need someone else, so it is fair to say so before you write.",
+      "items": [
+        {
+          "title": "Editing a picture by hand",
+          "body": "Nobody here retouches photos for you. The tool on the home page is the only way results are made."
+        },
+        {
+          "title": "Other sites and apps",
+          "body": "A swap made with a different tool, or an account on another site, is not something this site can open or fix."
+        },
+        {
+          "title": "Refunds",
+          "body": "Whether a payment can be returned follows the rules on the [refund page](/refund/), which also says how to ask."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/contact/",
+        "url": "https://site.example/contact/",
+        "name": "Contact | AI Cloth Swap",
+        "description": "How to reach AI Cloth Swap and what to include in a message.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://site.example/#website",
+          "url": "https://site.example/",
+          "name": "AI Cloth Swap"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://site.example/#organization",
+          "name": "AI Cloth Swap"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://site.example/contact/#article",
+        "headline": "Contact AI Cloth Swap",
+        "description": "How to reach AI Cloth Swap and what to include in a message.",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://site.example/#organization",
+          "name": "AI Cloth Swap"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://site.example/#organization",
+          "name": "AI Cloth Swap"
+        },
+        "mainEntityOfPage": {
+          "@id": "https://site.example/contact/"
+        }
+      }
+    ]
+  }
+}
