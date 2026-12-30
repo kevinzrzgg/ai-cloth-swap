@@ -1013,5 +1013,14 @@
       "optOut": "Allow use to improve quality"
     }
   },
-  "freeFirstLaunch": null
+  "analyticsTags": {
+    "ga4": "G-EPPJKGJFWQ",
+    "clarity": "zu8n6ktmdl",
+    "cloudflare": "7f49baac1771463f9baf0b1fec9a4472",
+    "gtm": "GTM-PRMNK2QC",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aiclothswap.org"
+    }
+  }
 }
