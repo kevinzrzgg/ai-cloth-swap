@@ -32,9 +32,9 @@ main p { max-inline-size: var(--ss-measure); }
 
 /* ---------- header ---------- */
 .acw-header {
-  background: var(--background);
-  border-block-end: 3px solid var(--accent);
+  background: var(--accent);
   position: sticky; inset-block-start: 0; z-index: 20;
+  color: #FDF2F5;
 }
 .acw-header .ss-header-row { min-block-size: 64px; }
 .acw-brand {
@@ -42,22 +42,26 @@ main p { max-inline-size: var(--ss-measure); }
   font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-2); line-height: 1;
   text-decoration: none; white-space: nowrap;
 }
-.acw-brand:hover { color: var(--accent); }
+.acw-brand:hover { text-decoration: underline; text-decoration-color: #F3E3C0; text-underline-offset: 5px; }
 .acw-brand img { border-radius: 8px; }
 .acw-header .ss-nav-link {
   display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 0.85rem;
-  color: var(--text); text-decoration: none; font-weight: 500; border-radius: var(--radius-control);
+  color: #FDF2F5; text-decoration: none; font-weight: 500; border-radius: var(--radius-control);
   transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
 }
-.acw-header .ss-nav-link:hover { background: var(--surface-alt); color: var(--accent); }
-.acw-header .ss-nav-link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.acw-header .ss-nav-link:hover { background: rgb(255 255 255 / 0.14); color: #FFFFFF; }
+.acw-header .ss-nav-link[aria-current="page"] { text-decoration: underline; text-decoration-color: #FDF2F5; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* The phone drawer floats on its own surface: its links keep the page's reading colours. */
+.acw-header .ss-header-drawer .ss-nav-link { color: var(--text); }
+.acw-header .ss-header-drawer .ss-nav-link:hover { background: var(--surface-alt); color: var(--accent); }
+.acw-header .ss-header-drawer .ss-nav-link[aria-current="page"] { text-decoration-color: var(--accent); }
 .acw-header .ss-header-menu summary {
   display: inline-flex; align-items: center; justify-content: center;
   inline-size: 44px; block-size: 44px; border-radius: var(--radius-control);
-  border: 2px solid var(--line); cursor: pointer; list-style: none;
+  border: 2px solid rgb(253 242 245 / 0.6); cursor: pointer; list-style: none;
 }
 .acw-header .ss-header-menu summary::-webkit-details-marker { display: none; }
-.acw-header .ss-header-menu summary:hover { border-color: var(--accent); color: var(--accent); }
+.acw-header .ss-header-menu summary:hover { border-color: #FFFFFF; color: #FFFFFF; }
 
 /* The kit folds the nav into the drawer below a 60rem header (frame.css, @container
    ss-nav). That rule sits in the kit's cascade layer, so any unlayered display rule on
@@ -75,15 +79,25 @@ main p { max-inline-size: var(--ss-measure); }
 .acw-header .ss-header-drawer a:hover { background: var(--surface-alt); }
 .acw-header-cta {
   display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 1.1rem;
-  border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent);
+  border-radius: var(--radius-control); background: #F3E3C0; color: var(--ground-deep);
   font-weight: 600; text-decoration: none; white-space: nowrap;
   transition: background-color 0.15s ease-in-out, transform 0.15s ease-in-out;
 }
-.acw-header-cta:hover { background: #B3244E; color: var(--on-accent); }
-.acw-header-cta:active { background: #721732; transform: scale(0.97); }
+.acw-header-cta:hover { background: #E6D2A8; color: var(--ground-deep); }
+.acw-header-cta:active { background: #D8C296; transform: scale(0.97); }
+
+/* The kit's sign-in control keeps its own fill; on the raspberry header it reads as an outlined button. */
+.acw-header [data-shipsite-account="signed-out"] [data-shipsite-google-login] {
+  background: transparent !important; color: #FDF2F5 !important;
+  border: 2px solid rgb(253 242 245 / 0.85) !important;
+  font-weight: 600; text-decoration: none;
+}
+.acw-header [data-shipsite-account="signed-out"] [data-shipsite-google-login]:hover {
+  background: rgb(255 255 255 / 0.14) !important; border-color: #FFFFFF !important; color: #FFFFFF !important;
+}
 
 /* ---------- hero ---------- */
-.acw-hero { padding-block-start: var(--space-s-m); }
+.acw-hero { padding-block: var(--space-s-m) var(--space-l); }
 .acw-hero .ss-hero-head { max-inline-size: var(--ss-feature); text-align: center; margin-inline: auto; display: flex; flex-direction: column; gap: var(--space-xs-m); }
 .acw-hero h1 { font-size: var(--step-5); line-height: 1.05; }
 .acw-hero .ss-hero-lead { margin-inline: auto; max-inline-size: 52ch; color: var(--text); }
@@ -145,17 +159,16 @@ main p { max-inline-size: var(--ss-measure); }
 
 .acw-tool .ss-action { margin-block-start: var(--space-xs-m); }
 /* The step that can happen now leads: while a photo is missing the slot's
-   Choose-a-file label carries the emphasis and the swap button steps back into
-   a quiet outline; once both are chosen the labels leave the DOM and the swap
-   button takes the emphasis back (aria-disabled flips to false). */
+   Choose-a-file label carries the emphasis and the swap button keeps its shape
+   and hue at lowered contrast; once both are chosen the labels leave the DOM
+   and the swap button takes the emphasis back (aria-disabled flips to false). */
 .acw-slot:not([data-filled]) .acw-file { min-block-size: 56px; font-size: var(--step-0); }
 .acw-tool .ss-primary { inline-size: 100%; min-block-size: 52px; font-size: var(--step-1); cursor: pointer; }
 .acw-tool button.acw-primary[aria-disabled="true"] {
-  min-block-size: 44px; font-size: var(--step-0);
-  background: none; border: 2px dashed color-mix(in srgb, currentColor 30%, transparent);
-  color: var(--muted); opacity: 1;
+  background: color-mix(in srgb, var(--accent) 30%, var(--surface));
+  color: var(--accent-deep);
 }
-.acw-tool button.acw-primary[aria-disabled="true"]:hover { background: none; }
+.acw-tool button.acw-primary[aria-disabled="true"]:hover { background: color-mix(in srgb, var(--accent) 34%, var(--surface)); }
 .acw-tool .ss-primary[aria-disabled="true"] { cursor: not-allowed; }
 .acw-tool .ss-hint { margin: 0.5rem 0 0; text-align: center; font-size: var(--step--1); color: var(--muted); }
 
@@ -244,9 +257,21 @@ main p { max-inline-size: var(--ss-measure); }
 
 /* The dye-red fitting-room band: the one brand moment. The hero carries the
    tool bench on the dye-red ground; the rest of the page sits on blush. */
-.acw-hero.ss-band { background: var(--secondary); }
+.acw-hero.ss-band { background: var(--accent); }
 .acw-hero .ss-hero-head h1 { color: #ffffff; }
-.acw-hero .ss-hero-intro { color: #ffffff; }
+.acw-hero .ss-hero-intro { color: #FDF2F5; }
+/* The band's anchors keep the band ink: the base link colour is a ground ink and
+   fails here. They read as links by underline. */
+.acw-hero .ss-hero-intro a, .acw-hero .ss-hero-lead a { color: #FDF2F5; }
+.acw-hero .ss-hero-intro a:hover, .acw-hero .ss-hero-lead a:hover { color: #FFFFFF; }
+
+/* Links in running text carry an underline, so a link reads as a link without
+   colour (link-in-text-block); buttons and controls keep their own look. */
+.ss-section a:not(.acw-button), .ss-lead a, .acw-faq a, .acw-page-head a,
+.acw-tier-body a, .acw-legal a, .acw-prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* ---------- below the tool ---------- */
 .acw-hero + .ss-section { padding-block-start: var(--space-l-xl); }
@@ -280,15 +305,15 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 .acw-closing .ss-head { text-align: center; margin-inline: auto; }
 
 /* ---------- footer ---------- */
-.acw-footer { background: var(--ground-deep); border-block-start: 3px solid var(--accent); }
+.acw-footer { background: var(--accent); }
 .acw-footer .ss-footer-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-l) var(--space-l-xl); }
-.acw-footer-col h2 { font-family: "Instrument Sans", system-ui, sans-serif; font-size: var(--step-0); font-weight: 600; margin-block-end: var(--space-xs-s); color: #F6DDE3; }
+.acw-footer-col h2 { font-family: "Instrument Sans", system-ui, sans-serif; font-size: var(--step-0); font-weight: 600; margin-block-end: var(--space-xs-s); color: #FFFFFF; }
 .acw-footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
-.acw-footer-col a { display: inline-flex; align-items: center; min-block-size: 36px; text-decoration: none; color: var(--muted); }
+.acw-footer-col a { display: inline-flex; align-items: center; min-block-size: 36px; text-decoration: none; color: #FDF2F5; }
 .acw-footer-col a:hover { color: #FFFFFF; text-decoration: underline; }
-.acw-footer-pitch p { margin: 0; max-inline-size: 34ch; font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-2); line-height: 1.2; color: #F6DDE3; }
-.acw-footer-small { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: var(--step--1); color: var(--muted); }
-.acw-footer-small a { color: var(--text); }
+.acw-footer-pitch p { margin: 0; max-inline-size: 34ch; font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-2); line-height: 1.2; color: #FDF2F5; }
+.acw-footer-small { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: var(--step--1); color: #FDF2F5; }
+.acw-footer-small a { color: #FDF2F5; }
 
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
@@ -348,45 +373,19 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
   .acw-tool .ss-tool-body[data-split] { grid-template-columns: minmax(0, 1fr); gap: var(--space-m); }
 }
 /* Footer on the deep ground: links read light, with room between them. */
+/* The recipe sheet sets .ss-footer a to a ground tone that fails on the dye-red
+   band; these rules carry higher specificity than it, so the footers' links stay
+   #FDF2F5 (4.6:1 on the band) whatever the sheet order. */
 .acw-footer .ss-footer-small,
-.acw-footer .ss-footer-small a { color: #F6DDE3; }
-.acw-footer-col a,
-.acw-footer-small,
-.acw-footer-small a { color: #F6DDE3; }
-.acw-footer-col a:hover { color: #FFFFFF; }
+.acw-footer .ss-footer-small a,
+.acw-footer .acw-footer-col a,
+.acw-footer .acw-footer-small a { color: #FDF2F5; }
+.acw-footer .acw-footer-col a:hover { color: #FFFFFF; }
 .acw-footer-small { gap: 0.5rem 1.75rem; }
 
 /* Reading lines stay within a scan's width. */
 .acw-section p, .acw-faq p, .acw-aside-card p { max-width: var(--ss-measure); }
 .acw-updated { margin: 1.25rem 0 0; font-size: var(--step--1); color: var(--muted); }
-
-/* How-it-works chain: the four steps as one flow the eye can land on. */
-.acw-flow-figure { margin: var(--space-4, 1.5rem) 0 0; }
-.acw-flow-figure ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0.5rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.acw-flow-figure li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--line, #E8C6CF);
-  border-radius: 0.5rem;
-  background: var(--surface, #fff);
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-.acw-flow-figure li + li::before {
-  content: "→";
-  font-weight: 700;
-  color: var(--accent, #C9365F);
-}
 
 /* Photo-tips picture from the asset plan, sized to the reading column. */
 .acw-photo-figure { margin: var(--space-4, 1.5rem) 0 0; }
@@ -410,7 +409,6 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 .acw-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: var(--space-m); margin-block: var(--space-m) 0; }
 @media (min-width: 861px) { .acw-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .acw-tier { position: relative; background: var(--surface); border-radius: var(--radius-card, 20px); padding: var(--space-l); display: flex; flex-direction: column; gap: var(--space-s); }
-.acw-tier-lead { background: #DAF0F2; }
 .acw-tier-lead { position: relative; }
 .acw-tier h3 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-3); }
 .acw-tier-benefit { margin: 0; color: var(--text-muted); min-height: 3em; }

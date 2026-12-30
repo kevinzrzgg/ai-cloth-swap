@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { perResult, usd, type Tier } from "@/lib/pricing-tiers";
+import { usd, type Tier } from "@/lib/pricing-tiers";
 
 /**
  * A plan card that sells in two periods (the owner's image 2): the card carries
@@ -50,6 +50,7 @@ export default function PaidPlanCard({
           href={`/api/pay/checkout?plan=${monthly.id}`}
           data-shipsite-checkout
           data-product={monthly.id}
+          data-shipsite-offer={monthly.id}
           data-shipsite-cta
           data-shipsite-moment="page"
         >
@@ -67,6 +68,7 @@ export default function PaidPlanCard({
           href={`/api/pay/checkout?plan=${annual.id}`}
           data-shipsite-checkout
           data-product={annual.id}
+          data-shipsite-offer={annual.id}
           data-shipsite-cta
           data-shipsite-moment="page"
         >

@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps, no settings to learn. Everything happens on the device you are holding, and the whole method is explained further in the [how it works page](/how-it-works/).",
+      "body": "Four steps, no settings to learn. Everything happens on the device you are holding, and the whole method is explained further in the [step-by-step guide](/how-to-swap-clothes-ai/).",
       "steps": [
         {
           "title": "Add a person photo",
@@ -82,7 +82,7 @@
       ],
       "image": {
         "src": "/images/photo-tips-standing-light.png",
-        "alt": "A person standing in even light, the kind of photo that works best for a virtual try on",
+        "alt": "A person standing in a full-length photo, the pose that works best for a virtual try on",
         "credit": "Zura Modebadze via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/silhouette-of-man-standing-near-fence-4368613/"
       }
@@ -133,7 +133,7 @@
     },
     {
       "question": "Is there a page just about using it free?",
-      "answer": "Yes — the [free AI cloth swap page](/free-ai-cloth-swap/) walks through one example from upload to saved result, with no paid features mixed in."
+      "answer": "Yes — the [step-by-step guide](/how-to-swap-clothes-ai/) walks through one example from upload to saved result, all of it on the free swap."
     }
   ],
   "schema": {
@@ -200,7 +200,7 @@
             "name": "Is there a page just about using it free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — the free swap page walks through one example from upload to saved result, with no paid features mixed in."
+              "text": "Yes — the step-by-step guide walks through one example from upload to saved result, all of it on the free swap."
             }
           }
         ]

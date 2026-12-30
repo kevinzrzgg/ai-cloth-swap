@@ -9,6 +9,7 @@
 import { WaffoPancake, Environment, verifyWebhook } from "@waffo/pancake-ts";
 import { json, error, newId, nowIso } from "./api.mjs";
 import { sessionOf } from "./auth.mjs";
+import { allowanceOf } from "./cloud-swap.mjs";
 
 // Funnel measurement and recovery (conversion steps 7–8). Every checkout open,
 // error and sign-in request is recorded as an event, and every checkout session is
@@ -187,6 +188,13 @@ export async function handlePayApi(request, env, url, pathname, method) {
     }
     const account = await accountOf(env, session.email);
     p.current = account?.tier_id ? { tierId: account.tier_id, status: account.status, periodEnd: account.period_end ?? null } : { tierId: "free" };
+    // The contract's allowance fields (backend-contract.md): tier, metered_units_per_month,
+    // used and pack_credits for the signed-in buyer, computed the same way the cloud lane meters.
+    const allowance = await allowanceOf(env, session.email);
+    p.tier = account?.tier_id ?? "free";
+    p.metered_units_per_month = allowance.limit;
+    p.used = allowance.used;
+    p.pack_credits = allowance.remaining;
     return json(p);
   }
   if (pathname === "/api/pay/checkout" && method === "GET") {

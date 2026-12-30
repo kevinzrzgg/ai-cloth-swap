@@ -43,7 +43,7 @@ function PlanCard({ item, tier }: { item: Item; tier: Tier }) {
       {tier.period === "none" ? (
         <Link className="acw-button" href="/#tool">Use the free tool</Link>
       ) : (
-        <a className="acw-button" href={`/api/pay/checkout?plan=${tier.id}`} data-shipsite-checkout data-product={tier.id}>
+        <a className="acw-button" href={`/api/pay/checkout?plan=${tier.id}`} data-shipsite-checkout data-product={tier.id} data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={tier.id}>
           Get {item.title}
         </a>
       )}
@@ -62,7 +62,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
   const columns = table?.columns ?? [];
   const rows = [
     ...(table?.rows ?? []).map((r) => r.cells),
-    ["Cloud results", "None", "20 a month", "5, never expire"],
+    ["Cloud swaps", "None", "270 a month", "65, never expire"],
     ["Account needed", "No", "Google sign-in", "Google sign-in"],
     ["Renews", "Never", "Monthly or yearly", "Never"],
   ];

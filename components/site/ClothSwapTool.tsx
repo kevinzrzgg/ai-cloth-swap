@@ -11,12 +11,11 @@ import { track } from "@/lib/shipsite-events";
 export type ToolStrings = Record<string, string> & {
   toolDropPerson: string; toolDropGarment: string; toolChoose: string; toolRemove: string;
   toolPrimaryWaiting: string; toolPrimaryReady: string; toolPrimaryAgain: string; toolOptionsLabel: string;
-  toolScaleLabel: string; toolAlphaLabel: string; toolPercent: string;
+  toolScaleLabel: string; toolAlphaLabel: string; toolRotationLabel: string; toolFeatherLabel: string; toolOffsetLabel: string; toolPercent: string; toolDegrees: string; toolPixels: string;
   toolWorkingTitle: string; toolWorkingStageFind: string; toolWorkingStageFit: string; toolWorkingStageBlend: string;
   toolWorkingTime: string; toolWorkingCancel: string;
-  toolWaitTitle: string; toolWaitButton: string; toolWaitTerms: string;
   toolResultIdle: string; toolResultWorking: string; toolTagOriginal: string; toolTagResult: string;
-  toolSeamLabel: string; toolResultNote: string; toolDownload: string; toolSharper: string;
+  toolSeamLabel: string; toolResultNote: string; toolDownload: string; toolResultButton: string; toolResultTerms: string;
   toolErrPersonType: string; toolErrGarmentType: string; toolErrTooLarge: string; toolErrUnreadable: string;
   toolErrRun: string; toolErrCancelled: string;
   toolPersonTitle: string; toolPersonHint: string; toolGarmentTitle: string; toolGarmentHint: string;
@@ -81,7 +80,10 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   const [personErr, setPersonErr] = useState<string | null>(null);
   const [garmentErr, setGarmentErr] = useState<string | null>(null);
   const [scale, setScale] = useState(100);
-  const [alpha, setAlpha] = useState(70);
+  const [alpha, setAlpha] = useState(100);
+  const [rotation, setRotation] = useState(0);
+  const [feather, setFeather] = useState(30);
+  const [offsetY, setOffsetY] = useState(50);
   const [working, setWorking] = useState(false);
   const [stage, setStage] = useState<Stage>("find");
   const [progress, setProgress] = useState(0);
@@ -97,7 +99,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   useEffect(() => {
     if (run && !paywallSeen.current) {
       paywallSeen.current = true;
-      track("paywall_shown", { where: "swap-tool", reason: "result", moment: "result", offer_id: "pro" });
+      track("paywall_shown", { where: "swap-tool", reason: "result", moment: "result", offer_id: "pack" });
     }
   }, [run]);
   const personZone = useRef<HTMLInputElement>(null);
@@ -120,8 +122,8 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
     }
   }, [s]);
 
-  const makeRun = (p: SlotValue, g: SlotValue, sc: number, al: number, hu: number): Run => {
-    const out = renderSwap(p.pic, cutOutGarment(shiftHue(g.pic, hu)), locateClothing(p.pic), sc, al);
+  const makeRun = (p: SlotValue, g: SlotValue, sc: number, al: number, hu: number, ro: number, fe: number, oy: number): Run => {
+    const out = renderSwap(p.pic, cutOutGarment(shiftHue(g.pic, hu)), locateClothing(p.pic), sc, al, ro, fe, oy);
     const old = run;
     if (old) URL.revokeObjectURL(old.resultUrl);
     return { out, resultUrl: out.toDataURL("image/png"), personUrl: p.url };
@@ -144,7 +146,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
       if (!alive()) return;
       const sc = scale, al = alpha;
       setProgress(45); setStage("fit");
-      const res = await fitGarment(p.file, g.file, { scale, alpha, hue });
+      const res = await fitGarment(p.file, g.file, { scale, alpha, hue, rotation, feather, offsetY });
       setStage("blend");
       await new Promise((r) => setTimeout(r, 260));
       if (!alive()) return;
@@ -164,10 +166,10 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   useEffect(() => {
     if (!run || !person || !garment || working) return;
     const id = window.setTimeout(() => {
-      try { setRun(makeRun(person, garment, scale, alpha, hue)); } catch { /* keep the last result */ }
+      try { setRun(makeRun(person, garment, scale, alpha, hue, rotation, feather, offsetY)); } catch { /* keep the last result */ }
     }, 40);
     return () => window.clearTimeout(id);
-  }, [scale, alpha, hue]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [scale, alpha, hue, rotation, feather, offsetY]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (run && !working) resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [Boolean(run && !working)]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -239,7 +241,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
           )}
         </div>
       }
-      result={
+      result={run || personSrc ? (
         <div className="acw-result" ref={resultRef}>
           {run ? (
             <div className="acw-pair-wrap" data-result-in="" data-tool-output="">
@@ -270,9 +272,9 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
                 </div>
                 <OfferCard
                   moment="result"
-                  offer={{ id: "pro", tierId: "pro", button: s.toolWaitButton, terms: s.toolWaitTerms, href: "/api/pay/checkout?plan=pro" }}
+                  offer={{ id: "pack", tierId: "pack", button: s.toolResultButton, terms: s.toolResultTerms, href: "/api/pay/checkout?plan=pack" }}
                   title={s.toolResultTitle}
-                  bullets={TIERS.find((t) => t.id === "pro")?.points ?? []}
+                  bullets={TIERS.find((t) => t.id === "pack")?.points ?? []}
                 />
               </div>
             </div>
@@ -285,14 +287,23 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
             <p className="acw-note acw-idle">{s.toolResultIdle}</p>
           )}
         </div>
-      }
+      ) : null}
       options={
         <Fields>
           <Field label={s.toolScaleLabel} htmlFor="acwscale" value={fmt(s.toolPercent, { value: scale })}>
-            <input id="acwscale" type="range" min={30} max={200} step={1} value={scale} onChange={(e) => setScale(Number(e.target.value))} />
+            <input id="acwscale" type="range" min={20} max={300} step={1} value={scale} onChange={(e) => setScale(Number(e.target.value))} />
           </Field>
           <Field label={s.toolAlphaLabel} htmlFor="acwalpha" value={fmt(s.toolPercent, { value: alpha })}>
-            <input id="acwalpha" type="range" min={20} max={100} step={1} value={alpha} onChange={(e) => setAlpha(Number(e.target.value))} />
+            <input id="acwalpha" type="range" min={30} max={100} step={1} value={alpha} onChange={(e) => setAlpha(Number(e.target.value))} />
+          </Field>
+          <Field label={s.toolRotationLabel} htmlFor="acwrotation" value={fmt(s.toolDegrees, { value: rotation })}>
+            <input id="acwrotation" type="range" min={-45} max={45} step={1} value={rotation} onChange={(e) => setRotation(Number(e.target.value))} />
+          </Field>
+          <Field label={s.toolFeatherLabel} htmlFor="acwfeather" value={fmt(s.toolPixels, { value: feather })}>
+            <input id="acwfeather" type="range" min={5} max={120} step={1} value={feather} onChange={(e) => setFeather(Number(e.target.value))} />
+          </Field>
+          <Field label={s.toolOffsetLabel} htmlFor="acwoffset" value={fmt(s.toolPixels, { value: offsetY })}>
+            <input id="acwoffset" type="range" min={20} max={90} step={1} value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} />
           </Field>
         </Fields>
       }

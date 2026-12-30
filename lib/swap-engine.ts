@@ -144,25 +144,51 @@ function analysisCopy(picture: Picture): { data: Uint8ClampedArray; w: number; h
  * skin nor background. When no person is found (a flat lay, a drawing), the middle of the picture
  * is used so that any two pictures still give a result.
  */
-export function locateClothing(person: Picture): Box {
-  const { data, w, h } = analysisCopy(person);
-  const bg = backgroundColours(data, w, h);
-  const figure = new Uint8Array(w * h); // 1 silhouette, 2 skin, 3 clothing
+/**
+ * The figure's own pixels: not background, plus background-coloured holes inside the
+ * silhouette's own row extent — a pale garment on a pale ground would otherwise vanish,
+ * shrinking the clothing box to the hair and the props. 1 silhouette, 2 skin.
+ */
+function figureWithHoles(data: Uint8ClampedArray, w: number, h: number, bg: Rgb[], tol: number): { figure: Uint8Array; top: number; bottom: number } {
+  const figure = new Uint8Array(w * h);
+  const minX = new Int32Array(h).fill(w);
+  const maxX = new Int32Array(h).fill(-1);
+  const count = new Int32Array(h);
   let top = -1;
   let bottom = -1;
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4;
       if (data[i + 3] < 128) continue;
-      const r = data[i];
-      const g = data[i + 1];
-      const b = data[i + 2];
-      if (nearColour(r, g, b, bg, 34)) continue;
-      figure[y * w + x] = isSkin(r, g, b) ? 2 : 1;
+      if (nearColour(data[i], data[i + 1], data[i + 2], bg, tol)) continue;
+      figure[y * w + x] = isSkin(data[i], data[i + 1], data[i + 2]) ? 2 : 1;
+      count[y] += 1;
+      if (x < minX[y]) minX[y] = x;
+      if (x > maxX[y]) maxX[y] = x;
       if (top < 0) top = y;
       bottom = y;
     }
   }
+  const least = Math.max(3, Math.round(w * 0.015));
+  for (let y = 0; y < h; y++) {
+    if (maxX[y] < 0 || count[y] < least) continue;
+    const span = maxX[y] - minX[y];
+    // A row of stray specks (props, shadows) far apart must not smear the fill across the frame.
+    if (span > w * 0.92 && count[y] * 4 < span) continue;
+    for (let x = minX[y]; x <= maxX[y]; x++) {
+      if (figure[y * w + x]) continue;
+      const i = (y * w + x) * 4;
+      if (data[i + 3] < 128) continue;
+      figure[y * w + x] = isSkin(data[i], data[i + 1], data[i + 2]) ? 2 : 1;
+    }
+  }
+  return { figure, top, bottom };
+}
+
+export function locateClothing(person: Picture): Box {
+  const { data, w, h } = analysisCopy(person);
+  const bg = backgroundColours(data, w, h);
+  const { figure, top, bottom } = figureWithHoles(data, w, h, bg, 34);
   if (top < 0 || bottom - top < h * 0.12) return { x: person.width * 0.2, y: person.height * 0.2, w: person.width * 0.6, h: person.height * 0.62 };
 
   // Reclassify clothing against the skin found on the figure (handles warm backgrounds and dim light).
@@ -319,6 +345,7 @@ export function cutOutGarment(garment: Picture): HTMLCanvasElement {
 function figureMask(person: Picture, box: Box): HTMLCanvasElement | null {
   const { data, w, h } = analysisCopy(person);
   const bg = backgroundColours(data, w, h);
+  const { figure } = figureWithHoles(data, w, h, bg, 34);
   const small = makeCanvas(w, h);
   const sctx = small.getContext("2d");
   if (!sctx) return null;
@@ -352,13 +379,13 @@ function blendAlpha(alpha: number): number {
 }
 
 /** The person with the garment drawn over the clothing area: the clothing region alone changes. */
-export function renderSwap(person: Picture, garmentCanvas: HTMLCanvasElement, box: Box, scale: number, alpha: number): HTMLCanvasElement {
+export function renderSwap(person: Picture, garmentCanvas: HTMLCanvasElement, box: Box, scale: number, alpha: number, rotation = 0, featherPx = 30, offsetY = 50): HTMLCanvasElement {
   const canvas = makeCanvas(person.width, person.height);
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("unreadable");
   ctx.drawImage(person.canvas, 0, 0);
 
-  const s = Math.min(200, Math.max(30, scale)) / 100;
+  const s = Math.min(300, Math.max(20, scale)) / 100;
   const bw = box.w * s;
   const bh = box.h * s;
   // Cover-fit: the garment fills the box, cropped.
@@ -369,20 +396,28 @@ export function renderSwap(person: Picture, garmentCanvas: HTMLCanvasElement, bo
   if (gRatio > bRatio) dw = bh * gRatio;
   else dh = bw / gRatio;
   const dx = box.x + box.w / 2 - dw / 2;
-  const dy = box.y + box.h / 2 - dh / 2;
+  const oy = Math.min(90, Math.max(20, offsetY));
+  const dy = box.y + box.h * (oy / 100) - dh / 2;
 
   const layer = makeCanvas(canvas.width, canvas.height);
   const lctx = layer.getContext("2d");
   if (!lctx) throw new Error("unreadable");
   lctx.imageSmoothingQuality = "high";
-  lctx.drawImage(garmentCanvas, dx, dy, dw, dh);
+  const deg = Math.min(45, Math.max(-45, rotation));
+  if (deg) {
+    lctx.translate(dx + dw / 2, dy + dh / 2);
+    lctx.rotate((deg * Math.PI) / 180);
+    lctx.drawImage(garmentCanvas, -dw / 2, -dh / 2, dw, dh);
+  } else {
+    lctx.drawImage(garmentCanvas, dx, dy, dw, dh);
+  }
 
   // A rounded window the size of the clothing area, feathered so the edge melts into the photo.
   const mask = makeCanvas(canvas.width, canvas.height);
   const mctx = mask.getContext("2d");
   if (!mctx) throw new Error("unreadable");
   const radius = Math.min(box.w, box.h) * 0.12;
-  const feather = Math.max(4, Math.min(box.w, box.h) * 0.05);
+  const feather = Math.min(120, Math.max(5, featherPx));
   mctx.filter = "blur(" + feather.toFixed(1) + "px)";
   mctx.fillStyle = "#fff";
   roundRect(mctx, box.x, box.y, box.w, box.h, radius);
@@ -449,9 +484,9 @@ export function shiftHue(picture: Picture, degrees: number): Picture {
 
 
 /** The whole job for two files: decode both, find the clothing area, fit the garment. */
-export async function fitGarment(person: File, garment: File, opts: { scale: number; alpha: number; hue: number }) {
+export async function fitGarment(person: File, garment: File, opts: { scale: number; alpha: number; hue: number; rotation?: number; feather?: number; offsetY?: number }) {
   const p = await loadPicture(person, 1600);
   const g = await loadPicture(garment, 1600);
-  const canvas = renderSwap(p, cutOutGarment(shiftHue(g, opts.hue)), locateClothing(p), opts.scale, opts.alpha);
+  const canvas = renderSwap(p, cutOutGarment(shiftHue(g, opts.hue)), locateClothing(p), opts.scale, opts.alpha, opts.rotation ?? 0, opts.feather ?? 30, opts.offsetY ?? 50);
   return { canvas, url: canvas.toDataURL("image/png") };
 }

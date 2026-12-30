@@ -26,7 +26,7 @@ export async function handleApi(request, env, ctx) {
     if (pathname.startsWith("/api/_site/")) out = await handleSiteApi(request, env, pathname, method);
     else if (pathname.startsWith("/api/pay/")) out = await handlePayApi(request, env, url, pathname, method);
     else if (pathname.startsWith("/api/auth/")) out = await handleAuthApi(request, env, url, pathname, method);
-    else if (pathname.startsWith("/api/tool/")) out = await handleCloudSwap(request, env, url, pathname, method);
+    else if (pathname.startsWith("/api/swap/")) out = await handleCloudSwap(request, env, url, pathname, method, ctx);
     else out = error(404, "not_found", "No such API route.");
   } catch (thrown) {
     console.error(`api-error:${pathname} ${String(thrown?.stack ?? thrown)}`);
