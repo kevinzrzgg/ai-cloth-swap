@@ -91,7 +91,7 @@
   "faq": [
     {
       "question": "Is it free?",
-      "answer": "Yes. The swap runs in your browser on your device, with no sign-up and no usage count. Paid plans exist only for server-side cloud minutes with high resolution output; the [pricing page](/pricing/) lists them."
+      "answer": "Yes. The swap runs in your browser on your device, with no sign-up and no usage count. Paid plans exist only for the server-side cloud swap, where a stronger model renders the result for you; the [pricing page](/pricing/) lists them."
     },
     {
       "question": "Are my photos uploaded anywhere?",

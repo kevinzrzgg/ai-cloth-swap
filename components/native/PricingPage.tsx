@@ -62,7 +62,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
   const columns = table?.columns ?? [];
   const rows = [
     ...(table?.rows ?? []).map((r) => r.cells),
-    ["Cloud swaps", "None", "270 a month", "600 a month", "65, never expire"],
+    ["Cloud swaps", "None", "270 a month", "450 a month", "65, never expire"],
     ["Account needed", "No", "Google sign-in", "Google sign-in", "Google sign-in"],
     ["Renews", "Never", "Monthly or yearly", "Monthly or yearly", "Never"],
   ];

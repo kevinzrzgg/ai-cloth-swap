@@ -33,7 +33,7 @@ export default function WeekResults() {
         </p>
       ) : null}
       <p className="acw-week-refund">
-        Refund and cancel, plainly: a plan is refundable within 14 days while its cloud results are unused, a credit pack while all 50 of its results are unused. Cancel anytime — cancelling stops the next charge. <Link href="/refund/">How to ask</Link>.
+        Refund and cancel, plainly: a plan is refundable within 14 days while its cloud results are unused, a credit pack while all 65 of its results are unused. Cancel anytime — cancelling stops the next charge. <Link href="/refund/">How to ask</Link>.
       </p>
     </div>
   );

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { HeroTool, Section, Points, Closing } from "@/components/Layout";
+import { Container, HeroTool, Section, Points, Closing } from "@/components/Layout";
 import { SiteShell } from "@/components/site/SiteChrome";
 import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
@@ -129,7 +129,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
           <BodySection sec={sec} last={last} s={s} />
         </div>
       ))}
-      {updated ? <p className="acw-updated">{s.legalUpdated}: {updated}</p> : null}
+      {updated ? <Container><p className="acw-updated">{s.legalUpdated}: {updated}</p></Container> : null}
     </SiteShell>
   );
 }

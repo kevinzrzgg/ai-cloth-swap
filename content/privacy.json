@@ -23,7 +23,7 @@
     {
       "id": "accounts",
       "title": "Accounts and payment",
-      "body": "The free tool works with no sign up, so it stores no account data. If you buy a plan, checkout runs on Stripe; the site receives your email address and the plan you bought, never your card details."
+      "body": "The free tool works with no sign up, so it stores no account data. If you buy a plan, checkout runs on Waffo, the site's payment provider; the site receives your email address and the plan you bought, never your card details."
     },
     {
       "id": "server-logs",

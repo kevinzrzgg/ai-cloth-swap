@@ -67,8 +67,8 @@ const primary = {
   homeClosing: "Swap my clothes now",
   homePackCta: "Get the Credit pack, $2.99",
   homePackNote: "65 cloud swaps, to use whenever you like — nothing renews.",
-  homeProCompare: "Pro: $6 a month, 270 swaps a month.",
-  homeProCta: "Try Pro, $6 a month",
+  homeProCompare: "Pro: $9 a month, 270 swaps a month — first month $3.99.",
+  homeProCta: "Try Pro — $3.99 first month",
   homeProNote: "270 cloud swaps a month, cancel any time",
   homePackLine: "Or 65 swaps for $2.99 once — they never expire.",
   homePackCompare: "Get the Credit pack",
@@ -127,7 +127,7 @@ const primary = {
   priceBuy: "Buy {name}",
   priceFreeCta: "Use the free tool",
   pricePaused: "Checkout is not open yet. Until it opens, every plan here is a description of what it will include, and the free tool is complete as it is.",
-  priceTermsMonthly: "$6 billed every month. Cancel any time from your account.",
+  priceTermsMonthly: "$9 billed every month (first month $3.99). Cancel any time from your account.",
   priceTermsAnnual: "$60 billed once a year. Cancel any time from your account.",
   priceTermsPack: "$2.99 once. No subscription.",
   priceAnnualAsMonth: "about $5.00 a month",
@@ -138,6 +138,11 @@ const primary = {
   legalBackTitle: "Try the cloth swap",
   legalBackLine: "The free tool is on the home page, on your own device, with no sign up.",
   legalBackAction: "Go to the cloth swap",
+  docToc: "On this page",
+  docUpdated: "Last updated {date}",
+  photoTipsAlt: "A silhouette of a person standing in front of a fence, against a bright sunset sky",
+  photoTipsCaption: "A standing, full-length photo taken square to the camera — the pose that fits best.",
+  photoTipsCredit: "Photo: Zura Modebadze via Pexels",
   // Contact
   contactNameLabel: "Your name (optional)",
   pricingRecommended: "Recommended",
@@ -148,6 +153,9 @@ const primary = {
   contactKindFeature: "A feature you would like",
   contactKindOther: "Something else",
   contactPrivacyNote: "The message is stored with the email you give. Do not include card numbers.",
+  // Recovering a missing hashed chunk (a deploy replaced the files an open tab holds)
+  chunkErrorKeep: "Part of this page could not load. Your photos, edits and results are still here.",
+  chunkRetry: "Reload",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

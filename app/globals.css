@@ -5,6 +5,7 @@
 
 :root {
   --stitch: #C9365B;
+  --color-danger: #B4232F;
   --ink-on-light: #4A2130;
   --ground-deep: #3A121C;
   --slot: #F6DDE3;
@@ -32,7 +33,8 @@ main p { max-inline-size: var(--ss-measure); }
 
 /* ---------- header ---------- */
 .acw-header {
-  background: var(--accent);
+  background: var(--dye);
+  --focus: #F3E3C0;
   position: sticky; inset-block-start: 0; z-index: 20;
   color: #FDF2F5;
 }
@@ -51,7 +53,9 @@ main p { max-inline-size: var(--ss-measure); }
 }
 .acw-header .ss-nav-link:hover { background: rgb(255 255 255 / 0.14); color: #FFFFFF; }
 .acw-header .ss-nav-link[aria-current="page"] { text-decoration: underline; text-decoration-color: #FDF2F5; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-/* The phone drawer floats on its own surface: its links keep the page's reading colours. */
+/* The phone drawer floats on its own surface: its links keep the page's reading colours,
+   and its focus rings follow the drawer's white ground, not the red bar behind it. */
+.acw-header .ss-header-drawer { --focus: #3A0817; }
 .acw-header .ss-header-drawer .ss-nav-link { color: var(--text); }
 .acw-header .ss-header-drawer .ss-nav-link:hover { background: var(--surface-alt); color: var(--accent); }
 .acw-header .ss-header-drawer .ss-nav-link[aria-current="page"] { text-decoration-color: var(--accent); }
@@ -234,7 +238,7 @@ main p { max-inline-size: var(--ss-measure); }
   border: 3px solid transparent; outline-offset: 2px;
   transition: transform 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
-.acw-swatch:hover { outline: 3px solid var(--acw-ink); outline-offset: 2px; }
+.acw-swatch:hover { outline: 3px solid var(--ink-on-light); outline-offset: 2px; }
 .acw-swatch[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
 .acw-swatch:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .acw-quiet {
@@ -257,7 +261,10 @@ main p { max-inline-size: var(--ss-measure); }
 
 /* The dye-red fitting-room band: the one brand moment. The hero carries the
    tool bench on the dye-red ground; the rest of the page sits on blush. */
-.acw-hero.ss-band { background: var(--accent); }
+.acw-hero.ss-band { background: var(--dye); --text:#FFF8F3; --text-muted:#FDF2F5; --focus:#F3E3C0; }
+/* The white bench card reads in the page's ink again inside the red band. */
+.acw-hero .ss-tool { --text:#2B0A14; --text-muted:#6B5560; --focus:#3A0817; }
+.acw-hero .ss-hero-head a, .acw-hero .ss-hero-intro a { color: #FDF2F5; }
 .acw-hero .ss-hero-head h1 { color: #ffffff; }
 .acw-hero .ss-hero-intro { color: #FDF2F5; }
 /* The band's anchors keep the band ink: the base link colour is a ground ink and
@@ -337,7 +344,7 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 @container ss-tool (min-width: 600px) {
   .acw-zone {
     display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start;
-    text-align: left; min-block-size: 0; padding-block: var(--space-s-s); column-gap: var(--space-s-m); row-gap: 2px;
+    text-align: left; min-block-size: 0; padding-block: max(var(--space-s-s), 0.9rem); column-gap: var(--space-s-m); row-gap: 2px;
   }
   .acw-zone > .acw-file, .acw-zone > .acw-thumb { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
   .acw-zone > .acw-slot-title { grid-column: 2; font-size: var(--step-2); }
@@ -381,7 +388,7 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 .acw-footer .acw-footer-col a,
 .acw-footer .acw-footer-small a { color: #FDF2F5; }
 .acw-footer .acw-footer-col a:hover { color: #FFFFFF; }
-.acw-footer-small { gap: 0.5rem 1.75rem; }
+.acw-footer .ss-footer-small { gap: 0.5rem 1.75rem; align-items: baseline; }
 
 /* Reading lines stay within a scan's width. */
 .acw-section p, .acw-faq p, .acw-aside-card p { max-width: var(--ss-measure); }
@@ -400,8 +407,8 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 .acw-photo-figure figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted, #7D4A57); }
 
 /* ---- inner pages ---- */
-.acw-page-head { padding-block: var(--space-xl) var(--space-l); max-inline-size: var(--ss-measure); }
-.acw-page-head h1 { margin: 0 0 var(--space-s-m); text-wrap: balance; font-family: "Instrument Serif", Georgia, serif; }
+.acw-page-head { padding-block: var(--space-xl) var(--space-l); }
+.acw-page-head h1 { margin: 0 0 var(--space-s-m); text-wrap: balance; max-inline-size: var(--ss-measure); font-family: "Instrument Serif", Georgia, serif; }
 .acw-page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: var(--ss-measure); }
 .acw-pricing-head { padding-block: var(--space-m) var(--space-s); }
 /* Two cards a row on the desktop: each plan's body and size rows keep a
@@ -454,7 +461,9 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 .acw-table th, .acw-table td { padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line, #E8C6CF); }
 .acw-table thead th { font-weight: 600; }
 .acw-tier-lead .acw-tier-benefit, .acw-tier-lead .acw-tier-terms, .acw-tier-lead .acw-tier-note { color: var(--on-accent); }
-.acw-tier-lead { background: var(--accent); color: var(--on-accent); }
+.acw-tier-lead { background: var(--accent); color: var(--on-accent); --focus:#F3E3C0; }
+.acw-tier-lead h3 { color: var(--on-accent); }
+.acw-tier-lead .acw-billing { border-color: var(--on-accent); }
 .acw-tier-lead .acw-tier-benefit, .acw-tier-lead .acw-tier-terms, .acw-tier-lead .acw-tier-note, .acw-tier-lead li { color: var(--on-accent); }
 .acw-tier-lead .acw-button { background: var(--on-accent); color: var(--accent); }
 .acw-tier-flag { margin: 0; font-weight: 700; }
@@ -503,3 +512,34 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 .acw-week-trust { max-width: 60ch; display: grid; gap: var(--space-s); margin-block: var(--space-m) 0; }
 .acw-week-count { margin: 0; font-weight: 600; }
 .acw-week-refund { margin: 0; color: var(--muted); }
+
+/* ---- document pages: privacy, terms, acceptable use, cookies, refund ---- */
+.acw-doc-updated { margin: var(--space-s) 0 0; font-size: var(--step--1); color: var(--muted, #7D4A57); }
+.acw-doc-seam { display: block; inline-size: 128px; block-size: 12px; margin-block-start: var(--space-m); overflow: visible; }
+.acw-doc-seam path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.acw-doc-grid { display: grid; grid-template-columns: minmax(0, var(--ss-measure)) 15rem; gap: var(--space-l-xl); align-items: start; padding-block: 0 var(--space-xl); }
+.acw-doc-body { display: grid; gap: var(--space-l); min-inline-size: 0; }
+.acw-doc-section { display: grid; gap: var(--space-s-m); scroll-margin-top: 5.5rem; }
+.acw-doc-section h2 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-2); line-height: 1.15; text-wrap: balance; }
+.acw-doc-prose { display: grid; gap: var(--space-s-m); text-wrap: pretty; }
+.acw-doc-prose p { margin: 0; max-width: var(--ss-measure); }
+.acw-doc-toc { position: sticky; top: 5.5rem; }
+.acw-doc-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.acw-doc-toc a { display: flex; align-items: center; min-block-size: 40px; padding-inline: 0.65rem; border-inline-start: 2px solid var(--line); color: var(--muted, #7D4A57); text-decoration: none; }
+.acw-doc-toc a:hover, .acw-doc-toc a:focus-visible { color: var(--accent); border-inline-start-color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.acw-doc-toc a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.acw-contact-scope { margin-block-start: var(--space-xl); max-inline-size: calc(var(--ss-measure) + 14rem); }
+@media (max-width: 940px) {
+  .acw-doc-grid { grid-template-columns: minmax(0, 1fr); padding-block-end: var(--space-l); }
+  .acw-doc-toc { position: static; order: -1; max-inline-size: var(--ss-measure); padding-block-end: var(--space-s-m); }
+}
+
+/* ---- the how-to guide ---- */
+.acw-guide-head-action { margin: var(--space-m) 0 0; }
+.acw-guide-steps { list-style: none; margin: 0; padding: 0; counter-reset: guide-step; display: grid; gap: var(--space-m); max-inline-size: var(--ss-measure); }
+.acw-guide-steps li { counter-increment: guide-step; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: var(--space-s); padding-block-start: var(--space-m); border-block-start: 1px solid var(--line); }
+.acw-guide-steps li::before { content: counter(guide-step); font-family: "Instrument Serif", Georgia, serif; font-size: var(--step-3); line-height: 1.1; color: var(--accent); }
+.acw-guide-steps h3 { margin: 0 0 0.25rem; font-size: var(--step-1); }
+.acw-guide-steps p { margin: 0; }
+.acw-guide-figure { margin-block-start: 0; }
+@media (min-width: 861px) { .acw-guide-figure { max-inline-size: 26rem; } }

@@ -27,6 +27,19 @@ export function perResult(tier: Tier): number {
 
 export const TIERS: Tier[] = [
   {
+    id: "free",
+    name: "Free",
+    price: 0,
+    period: "none",
+    perMonth: 0,
+    benefit: "The full tool, running on your own device",
+    points: [
+      "Unlimited in-browser swaps on your device",
+      "Photos never leave your browser",
+      "No account and no sign-up",
+    ],
+  },
+  {
     id: "pro",
     name: "Pro",
     price: 9,

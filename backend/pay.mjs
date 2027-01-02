@@ -202,7 +202,9 @@ export async function handlePayApi(request, env, url, pathname, method) {
     p.salesOpen = salesOpen(env);
     p.project = env.SHIPSITE_PROJECT_ID ?? null;
     if (!session) {
-      return json({ project: p.project, salesOpen: p.salesOpen, free: p.free, plans: { free: p.plans.free } });
+      // Tier prices and quotas are public (the pricing page prints them); only the
+      // buyer identity, the current grant and personal usage need a session.
+      return json({ project: p.project, salesOpen: p.salesOpen, free: p.free, plans: p.plans, tiers: p.tiers });
     }
     const account = await accountOf(env, session.email);
     p.current = account?.tier_id ? { tierId: account.tier_id, status: account.status, periodEnd: account.period_end ?? null } : { tierId: "free" };
@@ -255,8 +257,24 @@ export async function handlePayApi(request, env, url, pathname, method) {
         console.error(`shipsite-pay-checkout-row ${String(thrown?.message ?? thrown).slice(0, 200)}`);
       }
     }
+    // Pro's first-month intro rides on the checkout as the store's PROINTRO coupon
+    // (one billing period off), applied only when this buyer has never completed a
+    // purchase here, so a buyer who cancels does not get it again. The gate needs the
+    // checkout store: without a database the coupon is withheld, never over-applied.
+    let couponId = null;
+    if (tier === "pro" && env.DB) {
+      try {
+        const paidBefore = await env.DB
+          .prepare("SELECT 1 FROM shipsite_checkouts WHERE email = ? AND status = 'completed' LIMIT 1")
+          .bind(session.email).first();
+        if (!paidBefore) couponId = await introCouponOf(env, client, TIERS.pro.intro);
+      } catch (thrown) {
+        console.error(`shipsite-pay-intro-gate ${String(thrown?.message ?? thrown).slice(0, 200)}`);
+      }
+    }
     const params = {
       productId,
+      ...(couponId ? { couponId } : {}),
       currency: "USD",
       buyerEmail: session.email,
       successUrl: new URL(`/api/pay/return?tier=${encodeURIComponent(tier)}&back=${encodeURIComponent(backPath)}`, url.origin).href,
