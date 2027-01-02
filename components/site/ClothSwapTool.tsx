@@ -23,6 +23,7 @@ export type ToolStrings = Record<string, string> & {
   toolSeamLabel: string; toolResultNote: string; toolDownload: string; toolResultButton: string; toolResultTerms: string;
   toolErrPersonType: string; toolErrGarmentType: string; toolErrTooLarge: string; toolErrUnreadable: string;
   toolErrRun: string; toolErrCancelled: string;
+  toolSampleTry: string; toolSampleBusy: string; toolSampleNote: string; toolSampleError: string;
   toolPersonTitle: string; toolPersonHint: string; toolGarmentTitle: string; toolGarmentHint: string;
   toolZoomIn: string; toolZoomOut: string; toolColourLabel: string; toolColourOriginal: string; toolColourShift: string;
 };
@@ -106,9 +107,13 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   const [presetBusy, setPresetBusy] = useState(false);
   const token = useRef(0);
   const resultRef = useRef<HTMLDivElement>(null);
+  const [sampleBusy, setSampleBusy] = useState(false);
   const paywallSeen = useRef(false);
+  const sampleRun = useRef(false);
   useEffect(() => {
     if (run && !paywallSeen.current) {
+      // The sample's own result (data-shipsite-sample) never enters the funnel counts.
+      if (sampleRun.current) return;
       paywallSeen.current = true;
       track("paywall_shown", { where: "swap-tool", reason: "result", moment: "result", offer_id: "pack" });
     }
@@ -161,9 +166,45 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
     }
   };
 
+  // The sample: the site's own drawn model photo plus a drawn preset garment,
+  // run through the same on-device pipeline as any upload. Marked
+  // data-shipsite-sample in the DOM so sample actions stay out of counts.
+  const loadSample = async () => {
+    if (sampleBusy || working) return;
+    setSampleBusy(true);
+    try {
+      const res = await fetch("/images/sample/model-front.png");
+      if (!res.ok) throw new Error("sample_missing");
+      const personFile = new File([await res.blob()], "sample-model.png", { type: "image/png" });
+      const preset = PRESETS.find((p) => p.id === "sundress") ?? PRESETS[0];
+      const hex = PRESET_COLOURS[preset.colourName] ?? preset.colourName;
+      const garmentFile = await presetFile(preset, hex, preset.colourName);
+      const personPic = await loadPicture(personFile, 1600);
+      const p: SlotValue = { file: personFile, pic: personPic, url: URL.createObjectURL(personFile) };
+      setPerson(p); setPersonErr(null);
+      const garmentPic = await loadPicture(garmentFile, 1600);
+      const g: SlotValue = { file: garmentFile, pic: garmentPic, url: URL.createObjectURL(garmentFile) };
+      setGarment(g); setGarmentErr(null);
+      setRun(null);
+      setAppliedPreset(preset.id);
+      setScale(100); setAlpha(100); setRotation(0); setFeather(30); setOffsetY(50); setHue(0); setScope("whole");
+      setPresetCategory("dresses");
+      sampleRun.current = true;
+      await runSwap(p, g);
+    } catch {
+      if (!sampleRun.current) setPersonErr(s.toolSampleError);
+    } finally {
+      setSampleBusy(false);
+    }
+  };
+
   const start = async () => {
     if (!ready) { (!person ? personZone : garmentZone).current?.focus(); return; }
-    const p = person!, g = garment!;
+    sampleRun.current = false;
+    await runSwap(person!, garment!);
+  };
+
+  const runSwap = async (p: SlotValue, g: SlotValue) => {
     const my = ++token.current;
     setWorking(true); setRunError(null); setProgress(4); setStage("find"); setSecondsLeft(5);
     const t0 = performance.now();
@@ -326,8 +367,16 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
             <PrimaryAction className="acw-primary" data-tool-primary="true" data-tool-action="primary" onClick={start} aria-disabled={!ready} aria-busy={false}>
               {!ready ? s.toolPrimaryWaiting : run ? s.toolPrimaryAgain : s.toolPrimaryReady}
             </PrimaryAction>
-          )}
-        </div>
+           )}
+           {!working ? (
+             <div className="acw-sample">
+               <button type="button" className="acw-sample-btn" data-shipsite-sample onClick={loadSample} disabled={sampleBusy} aria-busy={sampleBusy || undefined}>
+                 {sampleBusy ? s.toolSampleBusy : s.toolSampleTry}
+               </button>
+               <p className="acw-sample-note">{s.toolSampleNote}</p>
+             </div>
+           ) : null}
+         </div>
       }
       result={run || personSrc ? (
         <div className="acw-result" ref={resultRef}>

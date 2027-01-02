@@ -49,9 +49,10 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; strings: U
   return (
     <Footer className="acw-footer" smallprint={
       <>
-        <span>© {new Date().getFullYear()} {config.brandName}</span>
+        <span>© 2027 {config.brandName}</span>
+        <span className="acw-sep">·</span>
         <span>{config.footerNote}</span>
-        {config.contactEmail ? <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a> : null}
+        {config.contactEmail ? <><span className="acw-sep">·</span><a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></> : null}
         {!config.publicSalesAllowed ? <a href="https://shipsite.ai" rel="noopener">{strings.chromeMadeWith}</a> : null}
       </>
     }>

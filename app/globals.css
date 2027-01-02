@@ -585,3 +585,19 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 .acw-describe input { inline-size: 100%; max-inline-size: 32rem; }
 .acw-describe-note, .acw-preset-note { margin: 0; font-size: var(--step--1); color: var(--muted); }
 .acw-describe-note a { color: var(--accent); }
+
+/* Footer smallprint separators */
+.acw-footer .acw-sep { margin: 0 0.6em; opacity: 0.6; }
+
+/* Sample entry under the primary action */
+.acw-sample { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 12px; }
+.acw-sample-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: transparent; border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent); border-radius: 999px; padding: 9px 18px; min-height: 44px;
+  font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+}
+.acw-sample-btn:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.acw-sample-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.acw-sample-btn:disabled { opacity: 0.6; cursor: progress; }
+.acw-sample-note { margin: 0; font-size: 0.78rem; color: var(--muted); }
