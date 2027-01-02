@@ -108,6 +108,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   const token = useRef(0);
   const resultRef = useRef<HTMLDivElement>(null);
   const [sampleBusy, setSampleBusy] = useState(false);
+  const [shareNote, setShareNote] = useState<string | null>(null);
   const paywallSeen = useRef(false);
   const sampleRun = useRef(false);
   useEffect(() => {
@@ -249,6 +250,7 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
 
   const download = () => {
     if (!run) return;
+    track("export", { method: "download", lane: "device" });
     run.out.toBlob((blob) => {
       if (!blob) return;
       const a = document.createElement("a");
@@ -258,6 +260,37 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     }, "image/png");
+  };
+
+  // Web Share with the finished PNG where the browser supports it; elsewhere a
+  // copied link to the tool carries the lightweight attribution.
+  const shareResult = async () => {
+    if (!run) return;
+    const shareUrl = `${window.location.origin}/`;
+    try {
+      const blob = await new Promise<Blob | null>((res) => run.out.toBlob(res, "image/png"));
+      const file = blob ? new File([blob], "aiclothswap-result.png", { type: "image/png" }) : null;
+      const nav = navigator as Navigator & { canShare?: (data: ShareData) => boolean };
+      if (file && typeof nav.canShare === "function" && nav.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: s.toolLabel, text: fmt(s.toolShareText, { url: shareUrl }) });
+      } else {
+        await navigator.clipboard.writeText(shareUrl);
+        setShareNote(s.toolShareCopied);
+      }
+      track("export", { method: "share", lane: "device" });
+    } catch (err) {
+      if ((err as DOMException)?.name === "AbortError") return;
+      setShareNote(s.toolShareError);
+    }
+  };
+
+  const startAgain = () => {
+    token.current++;
+    setRun(null); setPerson(null); setGarment(null);
+    setPersonErr(null); setGarmentErr(null); setRunError(null); setShareNote(null);
+    setAppliedPreset(null); setDescribe("");
+    setScale(100); setAlpha(100); setRotation(0); setFeather(30); setOffsetY(50); setHue(0); setScope("whole");
+    setSeam(50); setZoom(false);
   };
 
   const onSeamKey = (e: KeyboardEvent) => {
@@ -369,6 +402,9 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
             </PrimaryAction>
            )}
            {!working ? (
+             <p className="acw-consent">{s.toolConsent}</p>
+           ) : null}
+           {!working ? (
              <div className="acw-sample">
                <button type="button" className="acw-sample-btn" data-shipsite-sample onClick={loadSample} disabled={sampleBusy} aria-busy={sampleBusy || undefined}>
                  {sampleBusy ? s.toolSampleBusy : s.toolSampleTry}
@@ -397,8 +433,11 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
                 <p className="acw-note">{s.toolResultNote}</p>
                 <div className="acw-actions">
                   <button type="button" className="acw-secondary" onClick={download} data-download="png">{s.toolDownload}</button>
+                  <button type="button" className="acw-secondary" onClick={shareResult}>{s.toolShare}</button>
                   <button type="button" className="acw-secondary" onClick={() => setZoom((z) => !z)} aria-pressed={zoom}>{zoom ? s.toolZoomOut : s.toolZoomIn}</button>
+                  <button type="button" className="acw-secondary" onClick={startAgain}>{s.toolStartAgain}</button>
                 </div>
+                {shareNote ? <p className="acw-share-note" aria-live="polite">{shareNote}</p> : null}
                 <div className="acw-colours" role="group" aria-label={s.toolColourLabel}>
                   {[0, 90, 180, 270].map((deg) => (
                     <button key={deg} type="button" className="acw-swatch" aria-pressed={hue === deg}
