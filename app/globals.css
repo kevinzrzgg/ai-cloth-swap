@@ -605,3 +605,8 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 /* Pre-run consent line and the share fallback note */
 .acw-consent { margin: 0; font-size: var(--step--1); color: var(--muted); text-align: center; max-inline-size: 34rem; }
 .acw-share-note { margin: 0; font-size: var(--step--1); color: var(--accent); }
+
+/* The price line wraps between its parts, never inside a price (the $3.99
+   intro used to break mid-number when the / first month suffix joined it). */
+.acw-tier-price { flex-wrap: wrap; row-gap: 0.2rem; }
+.acw-tier-price > span { white-space: nowrap; }
