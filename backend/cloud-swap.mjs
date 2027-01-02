@@ -8,12 +8,13 @@
 import { json, error, newId, nowIso } from "./api.mjs";
 import { sessionOf } from "./auth.mjs";
 
-// Entitlements per the approved pricing contract (backend/pay.mjs TIERS, pricing.md 2026-12-29).
-export const LIMITS = { pro: 270, "pro-annual": 270, pack: 65 };
+// Entitlements per the owner's pricing contract (backend/pay.mjs TIERS, owner requests 2026-12-30).
+export const LIMITS = { pro: 270, "pro-annual": 270, studio: 600, "studio-annual": 600, pack: 65 };
 
 const MAX_BYTES = 15 * 1024 * 1024; // the same cap the browser tool enforces
 const RATE_PER_MINUTE = 10; // backend-contract.md: at most 10 cloud runs a minute per account
 const KEEP_DAYS = 7; // results are deleted 7 days after generation
+const keepDaysFor = (tier) => (String(tier).startsWith("studio") ? 30 : KEEP_DAYS); // Studio keeps results 30 days
 const PART_CHARS = 900000; // shipsite_swap_images stores a result's base64 in ~0.9 MB parts
 const METER_WINDOW_DAYS = 30; // a subscription's allowance renews every 30 days
 
@@ -145,7 +146,7 @@ async function runCloudSwap(request, env, url, ctx) {
       if (b64)
         return json({
           result_url: `/api/swap/image/${existing.id}`,
-          expires_at: new Date(Date.now() + KEEP_DAYS * 86400000).toISOString(),
+          expires_at: new Date(Date.now() + keepDaysFor(allowance.tier) * 86400000).toISOString(),
         });
     }
   }
@@ -164,7 +165,7 @@ async function runCloudSwap(request, env, url, ctx) {
   const swapId = newId("swp_");
   await env.DB
     .prepare("INSERT INTO shipsite_cloud_swaps (id, customer_id, idempotency_key, status, created_at, expires_at) VALUES (?, ?, ?, 'pending', ?, ?)")
-    .bind(swapId, allowance.account.customer_id, idempotency || null, nowIso(), new Date(Date.now() + KEEP_DAYS * 86400000).toISOString())
+    .bind(swapId, allowance.account.customer_id, idempotency || null, nowIso(), new Date(Date.now() + keepDaysFor(allowance.tier) * 86400000).toISOString())
     .run();
 
   const personBytes = await form.person.arrayBuffer();
@@ -214,7 +215,7 @@ async function runCloudSwap(request, env, url, ctx) {
     });
   }
 
-  return json({ result_url: `/api/swap/image/${swapId}`, expires_at: new Date(Date.now() + KEEP_DAYS * 86400000).toISOString() });
+  return json({ result_url: `/api/swap/image/${swapId}`, expires_at: new Date(Date.now() + keepDaysFor(allowance.tier) * 86400000).toISOString() });
 }
 
 async function serveImage(request, env, swapId) {
@@ -222,7 +223,7 @@ async function serveImage(request, env, swapId) {
   if (!session) return error(401, "auth_required", "Sign in to open this result.");
   const row = await env.DB.prepare("SELECT customer_id, expires_at FROM shipsite_cloud_swaps WHERE id = ?").bind(swapId).first();
   if (!row || row.customer_id !== session.email) return error(404, "not_found", "That result is gone or expired.");
-  if (row.expires_at && row.expires_at < nowIso()) return error(404, "not_found", "That result expired. Results are kept for 7 days.");
+  if (row.expires_at && row.expires_at < nowIso()) return error(404, "not_found", "That result expired. Results are kept for 7 days on Pro and the credit pack, 30 days on Studio.");
   const b64 = await loadResult(env, swapId);
   if (!b64) return error(404, "not_found", "That result is gone or expired.");
   return pngResponse(b64);

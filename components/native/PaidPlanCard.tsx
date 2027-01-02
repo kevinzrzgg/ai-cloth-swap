@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usd, type Tier } from "@/lib/pricing-tiers";
+import { perResult, usd, type Tier } from "@/lib/pricing-tiers";
 
 /**
  * A plan card that sells in two periods (the owner's image 2): the card carries
@@ -42,9 +42,20 @@ export default function PaidPlanCard({
       </div>
       <div className="acw-tier-period" data-shipsite-period="monthly" hidden={annualOn}>
         <p className="acw-tier-price">
-          <span className="acw-tier-amount">{usd(monthly.price)}</span>
-          <span> / a month</span>
+          {monthly.intro ? (
+            <>
+              <span className="acw-tier-amount">{usd(monthly.intro.price)}</span>
+              <span className="acw-tier-was">{usd(monthly.price)}</span>
+              <span> / first month</span>
+            </>
+          ) : (
+            <>
+              <span className="acw-tier-amount">{usd(monthly.price)}</span>
+              <span> / a month</span>
+            </>
+          )}
         </p>
+        {monthly.intro ? <p className="acw-tier-intro">{monthly.intro.note}</p> : null}
         <a
           className="acw-button"
           href={`/api/pay/checkout?plan=${monthly.id}`}
@@ -85,7 +96,7 @@ export default function PaidPlanCard({
           >
             <span className="acw-plan-option-name">{t.period === "year" ? "Annual" : "Monthly"}</span>
             <span className="acw-plan-option-price">{usd(t.price)}</span>
-            <span className="acw-plan-option-size">{t.points[0]}</span>
+            <span className="acw-plan-option-size">{t.points[0]} (${perResult(t).toFixed(3)} a swap)</span>
           </li>
         ))}
       </ul>

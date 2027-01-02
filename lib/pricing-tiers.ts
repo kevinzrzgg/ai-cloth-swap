@@ -1,8 +1,9 @@
-/** The plans this site sells, as the approved pricing contract states them
- * (.shipsite/plan/pricing.md): Pro $6 a month with 270 cloud swaps a month,
- * Pro annual $60 billed yearly, and a $2.99 credit pack of 65 swaps. One plain
- * price per tier — the contract omits the intro offer because the free
- * on-device lane is the trial. One source for the pricing page. */
+/** The plans this site sells, as the owner's pricing contract states them
+ * (.shipsite/memory.md owner decisions, 2026-12-29 and 2026-12-30): Pro $9 a
+ * month with 270 cloud swaps and a $3.99 first month for first-time buyers,
+ * Pro annual $70 billed yearly, Studio $19 a month with 600 cloud swaps
+ * (yearly $129), and a $2.99 credit pack of 65 swaps. One source for the
+ * pricing page; Studio's price was set by the owner's delegation. */
 export type Tier = {
   id: string;
   name: string;
@@ -12,6 +13,9 @@ export type Tier = {
   points: string[];
   /** Cloud swaps the tier gives per month (the pack: in total; Free: 0, it stays on the device). */
   perMonth: number;
+  /** The intro offer the owner set for Pro: a discounted first period, for a
+   * customer's first purchase only (backend/pay.mjs gates the coupon). */
+  intro?: { price: number; note: string };
 };
 
 /** What one cloud swap costs on a tier: its price spread over the swaps it buys. */
@@ -25,9 +29,10 @@ export const TIERS: Tier[] = [
   {
     id: "pro",
     name: "Pro",
-    price: 6,
+    price: 9,
     period: "month",
     perMonth: 270,
+    intro: { price: 3.99, note: "First month, then $9 a month" },
     benefit: "A stronger cloud model renders the swap",
     points: [
       "270 cloud swaps a month",
@@ -39,15 +44,43 @@ export const TIERS: Tier[] = [
   {
     id: "pro-annual",
     name: "Pro annual",
-    price: 60,
+    price: 70,
     period: "year",
     perMonth: 270,
     benefit: "The same plan, twelve months at once",
     points: [
       "270 cloud swaps every month",
-      "About $5.00 a month, billed once a year",
+      "About $5.83 a month, billed once a year",
       "Sign in with Google to use the plan",
       "Cancel any time from your account",
+    ],
+  },
+  {
+    id: "studio",
+    name: "Studio",
+    price: 19,
+    period: "month",
+    perMonth: 600,
+    benefit: "More cloud swaps and results that stay longer",
+    points: [
+      "600 cloud swaps a month",
+      "Results kept for 30 days instead of 7",
+      "The same stronger cloud model",
+      "Sign in with Google to use the plan",
+    ],
+  },
+  {
+    id: "studio-annual",
+    name: "Studio annual",
+    price: 129,
+    period: "year",
+    perMonth: 600,
+    benefit: "Studio, twelve months at once",
+    points: [
+      "600 cloud swaps every month",
+      "About $10.75 a month, billed once a year",
+      "Results kept for 30 days instead of 7",
+      "Sign in with Google to use the plan",
     ],
   },
   {
