@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-29 · Pricing contract (2026-12-30, supersedes the 2026-12-29 $9/$3.99 entry): Free $0 on-device; Pro $6/mo (270 cloud swaps/mo); Pro annual $60/yr; Credit pack $2.99 once (65 swaps); no Studio tier; NO intro offer (owner's fi — why: New plan's pricing.md contract; store checkout resolution is ambiguous if any old tagged product is still active. (from run_a87380ab-6e9)
 - 2026-12-29 · Pricing contract (final): Free $0; Pro $9/month with first-month $3.99 intro; Pro annual $70/year; Credit pack $3.99/5 cloud results; no Studio tier. Waffo store STO_0vGeUSphCC08EMy1eUyIqO aligned: Pro monthly $9.00 + Pr — why: pricing_off_contract blocked the build check until content matched; store products must stay in lockstep with the page or QA re-fails both. (from run_53e29167-a77)
 - 2026-12-17 · 换装引擎在站点服务端跑（浏览器内无可行开源模型），免费首试免登录不设付费墙；付费只在结果出现后强推（P23/P28），Pro 首月 $2.49 为主入口价。 — why: PRD 与调研结论（ev_026/ev_027：IDM-VTON、OOTDiffusion 均为 GPU 流水线，无浏览器路径）；站长明确等待期付费墙弱、出结果后强。 (from run_ef24816a-cde-design)
 - 2026-12-15 · Header sign-in is live: <AccountArea /> renders after the Try-the-tool CTA in SiteChrome's SiteHeader, and lib/site-config.json freeFirstLaunch.deferred no longer lists google_sign_in. — why: Owner asked for a homepage sign-in button (orq_rrqrdjz1iy); Google sign-in is now connected on the Worker (GOOGLE_CLIENT_ID/SECRET bound, /api/auth/config answers {"enabled":true,"methods":["google"],"salesOpen":true}), so the earlier 2026-12-15 deferral no lo (from run_80f975af-a68)

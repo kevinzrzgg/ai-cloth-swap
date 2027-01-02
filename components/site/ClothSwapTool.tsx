@@ -63,7 +63,8 @@ function Slot({ id, target, title, hint, value, error, strings, onFile, onClear 
   return (
     <div className="acw-slot" data-filled={value ? "" : undefined} data-invalid={error ? "" : undefined}>
       <div ref={zone} className="ss-drop acw-zone" data-over={over ? "" : undefined} data-error={error ? "" : undefined}
-        tabIndex={-1} role="group" aria-label={title}
+        tabIndex={-1} role="group" aria-label={title ? title : undefined}
+        onClick={value ? undefined : (e) => { if (!(e.target as HTMLElement).closest("button, a, label")) input.current?.click(); }}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}>
         {body}
         <input ref={input} id={target} className="acw-input" type="file" accept="image/*" name={target} title={target} data-tool-input={id.toLowerCase()} tabIndex={value ? -1 : undefined}
