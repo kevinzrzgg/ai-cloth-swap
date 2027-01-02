@@ -62,9 +62,9 @@ export default function PricingPage({ content, config }: { content: PageContent;
   const columns = table?.columns ?? [];
   const rows = [
     ...(table?.rows ?? []).map((r) => r.cells),
-    ["Cloud swaps", "None", "270 a month", "65, never expire"],
-    ["Account needed", "No", "Google sign-in", "Google sign-in"],
-    ["Renews", "Never", "Monthly or yearly", "Never"],
+    ["Cloud swaps", "None", "270 a month", "600 a month", "65, never expire"],
+    ["Account needed", "No", "Google sign-in", "Google sign-in", "Google sign-in"],
+    ["Renews", "Never", "Monthly or yearly", "Monthly or yearly", "Never"],
   ];
   const updatedAt = config.routes.find((r) => r.path === "/pricing/")?.lastModified;
   const updated = updatedAt
@@ -82,7 +82,9 @@ export default function PricingPage({ content, config }: { content: PageContent;
         <div className="acw-tiers">
           {(plans?.items ?? []).map((it) => {
             const tier = BY_TITLE[it.title];
-            const fam = it.title === "Pro" ? family("pro") : null;
+            const fam =
+              it.title === "Pro" ? family("pro") :
+              it.title === "Studio" ? family("studio") : null;
             if (fam?.monthly && fam.annual) {
               return (
                 <PaidPlanCard
@@ -102,7 +104,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
       <Section id="plans" title={plans?.title ?? "Plans"} lead={md(plans?.body ?? "")} className="acw-plans">
         <p className="acw-note">{md(content.heroText)}</p>
         <p className="acw-note">
-          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get the Credit pack</a> — one payment for 65 cloud swaps that never expire. Running every month: Pro, monthly or with the yearly plan at $60.
+          Buying once: <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack">Get the Credit pack</a> — one payment for 65 cloud swaps that never expire. Running every month: Pro at $9 a month (first month $3.99) or yearly at $70, and Studio at $19 a month or yearly at $129.
         </p>
         <figure className="acw-price-ladder">
           <figcaption>What one cloud swap costs on each paid option</figcaption>

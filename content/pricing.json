@@ -1,6 +1,6 @@
 {
-  "title": "AI Cloth Swap pricing: free tool, Pro and credit pack",
-  "description": "AI Cloth Swap pricing: the free tool runs on your device, Pro is $6 a month for 270 cloud swaps ($60 billed yearly), and a credit pack is $2.99 once for 65 cloud results. Compare plans and refunds.",
+  "title": "AI Cloth Swap pricing: free tool, Pro, Studio and credit pack",
+  "description": "AI Cloth Swap pricing: the free tool runs on your device, Pro is $9 a month for 270 cloud swaps (first month $3.99, $70 billed yearly), Studio is $19 a month for 600 cloud swaps ($129 billed yearly), and a credit pack is $2.99 once for 65 cloud results. Compare plans and refunds.",
   "h1": "AI Cloth Swap pricing",
   "heroText": "These plans are for anyone who wants to try a garment on a photo: the free tool for a quick virtual try-on on your own device, and a paid plan for a photorealistic result from a stronger cloud model. Checkout is secure and you can cancel anytime. The tool itself is on the [home page](/).",
   "ctas": [
@@ -22,7 +22,11 @@
         },
         {
           "title": "Pro",
-          "body": "270 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos. Monthly, or yearly at $60 (billed once a year)."
+          "body": "270 cloud results a month from a stronger cloud model, for a cleaner fit on a front view or product photos. First month $3.99, then $9 a month — or yearly at $70 (about $5.83 a month, billed once a year)."
+        },
+        {
+          "title": "Studio",
+          "body": "600 cloud swaps a month for heavy product-photo weeks, and results kept for 30 days instead of 7. Monthly, or yearly at $129 (about $10.75 a month)."
         },
         {
           "title": "Credit pack",
@@ -39,12 +43,14 @@
         "columns": [
           "Free",
           "Pro",
+          "Studio",
           "Credit pack"
         ],
         "rows": [
           {
             "cells": [
               "Free trial of the cloud model",
+              "None",
               "None",
               "None"
             ]
@@ -68,7 +74,7 @@
     },
     {
       "question": "Is there a first-month discount?",
-      "answer": "No. Pro is one plain price, $6 a month, and the free tool on your device is the trial: fit a garment there as often as you like before paying anything. If you only need a few cloud results, the credit pack is a one-time $2.99 for 65 results with nothing to renew."
+      "answer": "Yes — Pro's first month is $3.99 for a first-time buyer, then $9 a month (or yearly at $70, about $5.83 a month). The free tool on your device is still the trial: fit a garment there as often as you like before paying anything. If you only need a few cloud results, the credit pack is a one-time $2.99 for 65 results with nothing to renew."
     },
     {
       "question": "Can I buy a credit pack while subscribed?",
@@ -84,7 +90,7 @@
     "@type": "Product",
     "name": "AI Cloth Swap",
     "description": "Tool that fits a garment onto a person photo, free on the visitor's device, with paid cloud results.",
-    "dateModified": "2026-12-29",
+    "dateModified": "2026-12-30",
     "brand": {
       "@type": "Brand",
       "name": "AI Cloth Swap"
@@ -93,12 +99,12 @@
       {
         "@type": "Offer",
         "name": "Pro",
-        "description": "270 cloud swaps a month from the stronger cloud model.",
-        "price": "6",
+        "description": "270 cloud swaps a month from the stronger cloud model; first month $3.99 for a first-time buyer, then $9 a month.",
+        "price": "9",
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "6",
+          "price": "9",
           "priceCurrency": "USD",
           "billingDuration": "P1M",
           "unitCode": "MON"
@@ -107,12 +113,40 @@
       {
         "@type": "Offer",
         "name": "Pro yearly",
-        "description": "$60 billed once a year (about $5.00 a month).",
-        "price": "60",
+        "description": "$70 billed once a year (about $5.83 a month).",
+        "price": "70",
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "60",
+          "price": "70",
+          "priceCurrency": "USD",
+          "billingDuration": "P1Y",
+          "unitCode": "ANN"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "description": "600 cloud swaps a month from the stronger cloud model, with results kept for 30 days.",
+        "price": "19",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "19",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M",
+          "unitCode": "MON"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio yearly",
+        "description": "$129 billed once a year (about $10.75 a month).",
+        "price": "129",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "129",
           "priceCurrency": "USD",
           "billingDuration": "P1Y",
           "unitCode": "ANN"
