@@ -344,7 +344,7 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 @container ss-tool (min-width: 600px) {
   .acw-zone {
     display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start;
-    text-align: left; min-block-size: 0; padding-block: max(var(--space-s-s), 0.9rem); column-gap: var(--space-s-m); row-gap: 2px;
+    text-align: left; min-block-size: 0; padding-block: clamp(0.75rem, 0.6rem + 0.4vw, 1rem); column-gap: var(--space-s-m); row-gap: 2px;
   }
   .acw-zone > .acw-file, .acw-zone > .acw-thumb { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
   .acw-zone > .acw-slot-title { grid-column: 2; font-size: var(--step-2); }
@@ -543,3 +543,45 @@ a.acw-button:hover { background: #B3244E; color: var(--on-accent); }
 .acw-guide-steps p { margin: 0; }
 .acw-guide-figure { margin-block-start: 0; }
 @media (min-width: 861px) { .acw-guide-figure { max-inline-size: 26rem; } }
+
+/* ---- outfit presets, the describe-a-garment matcher and the swap range:
+   the free path's starting points, all drawn or matched on-device ---- */
+.acw-type-hint { margin: 0; font-size: var(--step--1); color: var(--muted); }
+.acw-presets { border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--fill-light); }
+.acw-presets > summary {
+  cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
+  min-block-size: 44px; padding: 0.4rem 0.9rem; font-weight: 600; font-size: var(--step--1); list-style: none;
+}
+.acw-presets > summary::-webkit-details-marker { display: none; }
+.acw-presets > summary::after {
+  content: ""; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-start: auto; flex: none;
+  border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor;
+  transform: rotate(45deg); transition: transform 0.15s ease-in-out;
+}
+.acw-presets[open] > summary::after { transform: rotate(-135deg); }
+.acw-presets-body { display: grid; gap: var(--space-s); padding: 0.25rem 0.9rem 0.9rem; border-block-start: 1px solid var(--line); }
+.acw-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.acw-cat {
+  border: 1px solid var(--line); background: transparent; color: inherit;
+  border-radius: 999px; min-block-size: 40px; padding: 0.1rem 0.9rem;
+  font-size: var(--step--1); font-weight: 600; cursor: pointer;
+}
+.acw-cat:hover { border-color: var(--accent); }
+.acw-cat[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.acw-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 0.35rem; }
+.acw-chip {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 0.45rem;
+  border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 10px;
+  padding: 0.3rem 0.45rem; font-size: var(--step--1); text-align: start; cursor: pointer; min-block-size: 44px;
+}
+.acw-chip svg { inline-size: 26px; block-size: 31px; }
+.acw-chip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acw-chip:hover { border-color: var(--accent); }
+.acw-chip[data-match] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.acw-chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.acw-chip:disabled { opacity: 0.65; cursor: progress; }
+.acw-describe { display: grid; gap: 0.3rem; }
+.acw-describe label { font-size: var(--step--1); font-weight: 600; }
+.acw-describe input { inline-size: 100%; max-inline-size: 32rem; }
+.acw-describe-note, .acw-preset-note { margin: 0; font-size: var(--step--1); color: var(--muted); }
+.acw-describe-note a { color: var(--accent); }

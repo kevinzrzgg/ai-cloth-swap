@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Fields, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { loadPicture, locateClothing, renderSwap, cutOutGarment, shiftHue, type Box, type Picture } from "@/lib/swap-engine";
-import { fitGarment } from "@/lib/swap-engine";
+import { PRESETS, PRESET_COLOURS, matchPresets, presetFile, type Preset, type PresetCategory } from "@/lib/presets";
 import { OfferCard } from "@/components/Paywall";
 import { TIERS } from "@/lib/pricing-tiers";
 import { track } from "@/lib/shipsite-events";
@@ -12,6 +12,11 @@ export type ToolStrings = Record<string, string> & {
   toolDropPerson: string; toolDropGarment: string; toolChoose: string; toolRemove: string;
   toolPrimaryWaiting: string; toolPrimaryReady: string; toolPrimaryAgain: string; toolOptionsLabel: string;
   toolScaleLabel: string; toolAlphaLabel: string; toolRotationLabel: string; toolFeatherLabel: string; toolOffsetLabel: string; toolPercent: string; toolDegrees: string; toolPixels: string;
+  toolPresetsLabel: string; toolPresetsSummary: string; toolPresetOwn: string; toolPresetApplied: string;
+  toolCatAll: string; toolCatTops: string; toolCatDresses: string; toolCatOuterwear: string;
+  toolDescribeLabel: string; toolDescribePlaceholder: string; toolDescribeMatches: string; toolDescribeNone: string; toolDescribeCloud: string;
+  toolScopeLabel: string; toolScopeWhole: string; toolScopeTop: string; toolScopeBottom: string;
+  toolTypeHintTop: string; toolTypeHintFull: string; toolTypeHintWide: string;
   toolWorkingTitle: string; toolWorkingStageFind: string; toolWorkingStageFit: string; toolWorkingStageBlend: string;
   toolWorkingTime: string; toolWorkingCancel: string;
   toolResultIdle: string; toolResultWorking: string; toolTagOriginal: string; toolTagResult: string;
@@ -94,6 +99,11 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   const [seam, setSeam] = useState(50);
   const [hue, setHue] = useState(0);
   const [zoom, setZoom] = useState(false);
+  const [scope, setScope] = useState<"whole" | "top" | "bottom">("whole");
+  const [presetCategory, setPresetCategory] = useState<PresetCategory | "all">("all");
+  const [describe, setDescribe] = useState("");
+  const [appliedPreset, setAppliedPreset] = useState<string | null>(null);
+  const [presetBusy, setPresetBusy] = useState(false);
   const token = useRef(0);
   const resultRef = useRef<HTMLDivElement>(null);
   const paywallSeen = useRef(false);
@@ -123,11 +133,32 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
     }
   }, [s]);
 
-  const makeRun = (p: SlotValue, g: SlotValue, sc: number, al: number, hu: number, ro: number, fe: number, oy: number): Run => {
-    const out = renderSwap(p.pic, cutOutGarment(shiftHue(g.pic, hu)), locateClothing(p.pic), sc, al, ro, fe, oy);
+  // The swap range narrows where the garment may land: the whole clothing box,
+  // its upper part (tops, jackets) or its lower part (trousers, skirts).
+  const scopeBox = (b: Box, rg: "whole" | "top" | "bottom"): Box =>
+    rg === "top" ? { ...b, h: b.h * 0.52 }
+    : rg === "bottom" ? { ...b, y: b.y + b.h * 0.55, h: b.h * 0.45 }
+    : b;
+  const makeRun = (p: SlotValue, g: SlotValue, sc: number, al: number, hu: number, ro: number, fe: number, oy: number, rg: "whole" | "top" | "bottom" = "whole"): Run => {
+    const out = renderSwap(p.pic, cutOutGarment(shiftHue(g.pic, hu)), scopeBox(locateClothing(p.pic), rg), sc, al, ro, fe, oy);
     const old = run;
     if (old) URL.revokeObjectURL(old.resultUrl);
     return { out, resultUrl: out.toDataURL("image/png"), personUrl: p.url };
+  };
+
+  // A preset is a drawn outfit: the tool paints it on a canvas and feeds the
+  // normal on-device pipeline, exactly like an uploaded garment photo.
+  const applyPreset = async (preset: Preset, colour: { name: string; hex: string }) => {
+    setPresetBusy(true);
+    try {
+      const file = await presetFile(preset, colour.hex, colour.name);
+      await accept("garment", file);
+      setAppliedPreset(preset.id);
+    } catch {
+      setGarmentErr(s.toolErrGarmentType);
+    } finally {
+      setPresetBusy(false);
+    }
   };
 
   const start = async () => {
@@ -145,13 +176,14 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
     try {
       await new Promise((r) => setTimeout(r, 80));
       if (!alive()) return;
-      const sc = scale, al = alpha;
       setProgress(45); setStage("fit");
-      const res = await fitGarment(p.file, g.file, { scale, alpha, hue, rotation, feather, offsetY });
+      await new Promise((r) => setTimeout(r, 30));
+      if (!alive()) return;
+      const res = makeRun(p, g, scale, alpha, hue, rotation, feather, offsetY, scope);
       setStage("blend");
       await new Promise((r) => setTimeout(r, 260));
       if (!alive()) return;
-      setRun({ out: res.canvas, resultUrl: res.url, personUrl: p.url });
+      setRun(res);
       setSeam(50); setProgress(100);
     } catch {
       if (alive()) setRunError(s.toolErrRun);
@@ -167,10 +199,10 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   useEffect(() => {
     if (!run || !person || !garment || working) return;
     const id = window.setTimeout(() => {
-      try { setRun(makeRun(person, garment, scale, alpha, hue, rotation, feather, offsetY)); } catch { /* keep the last result */ }
+      try { setRun(makeRun(person, garment, scale, alpha, hue, rotation, feather, offsetY, scope)); } catch { /* keep the last result */ }
     }, 40);
     return () => window.clearTimeout(id);
-  }, [scale, alpha, hue, rotation, feather, offsetY]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [scale, alpha, hue, rotation, feather, offsetY, scope]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (run && !working) resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [Boolean(run && !working)]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -205,6 +237,15 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
   };
 
   const personSrc = run?.personUrl ?? person?.url ?? null;
+  const described = describe.trim().length >= 2 ? matchPresets(describe) : null;
+  const presetById = appliedPreset ? PRESETS.find((p) => p.id === appliedPreset) ?? null : null;
+  const garmentRatio = garment ? garment.pic.height / garment.pic.width : 0;
+  const typeHint = !garment ? ""
+    : presetById?.category === "dresses" ? s.toolTypeHintFull
+    : presetById ? s.toolTypeHintTop
+    : garmentRatio >= 1.35 ? s.toolTypeHintFull
+    : garmentRatio >= 0.75 ? s.toolTypeHintTop
+    : s.toolTypeHintWide;
   return (
     <div className="acw-tool-root" data-capability="swap-in-browser" data-operation="swap" data-state={state} data-error={state === "error" ? (runError ? "provider_error" : "unsupported_format") : undefined}>
     <ToolFrame id="swap-tool" label={s.toolLabel} state={state} error={state === "error" ? (runError ? "provider_error" : "unsupported_format") : undefined}
@@ -215,7 +256,53 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
             onFile={(f) => accept("person", f)} onClear={() => { setPerson(null); setPersonErr(null); setRun(null); }} />
           <Seam className="acw-seam" />
           <Slot id="acwGarment" target="acwGarment" title={s.toolGarmentTitle} hint={s.toolGarmentHint} value={garment} error={garmentErr} strings={s}
-            onFile={(f) => accept("garment", f)} onClear={() => { setGarment(null); setGarmentErr(null); setRun(null); }} />
+            onFile={(f) => { setAppliedPreset(null); accept("garment", f); }} onClear={() => { setGarment(null); setGarmentErr(null); setRun(null); setAppliedPreset(null); }} />
+          {garment ? <p className="acw-type-hint" aria-live="polite">{typeHint}</p> : null}
+          <details className="acw-presets">
+            <summary>
+              <span>{fmt(s.toolPresetsSummary, { count: PRESETS.length })}</span>
+            </summary>
+            <div className="acw-presets-body">
+              <div className="acw-pills" role="group" aria-label={s.toolPresetsLabel}>
+                {([["all", s.toolCatAll], ["tops", s.toolCatTops], ["dresses", s.toolCatDresses], ["outerwear", s.toolCatOuterwear]] as const).map(([key, label]) => (
+                  <button key={key} type="button" className="acw-cat" aria-pressed={presetCategory === key} onClick={() => setPresetCategory(key)}>{label}</button>
+                ))}
+              </div>
+              <div className="acw-chips">
+                {PRESETS.filter((p) => presetCategory === "all" || p.category === presetCategory).map((p) => {
+                  const hitColour = described?.presets.some((m) => m.id === p.id) ? described.colour : null;
+                  const colour = hitColour ?? { name: p.colourName, hex: PRESET_COLOURS[p.colourName] ?? p.colourName };
+                  return (
+                    <button key={p.id} type="button" className="acw-chip" data-match={hitColour ? "" : undefined}
+                      aria-pressed={appliedPreset === p.id} aria-busy={presetBusy || undefined}
+                      disabled={presetBusy} onClick={() => applyPreset(p, colour)}>
+                      <svg viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+                        <path d={p.body} fill={colour.hex} />
+                        {p.details?.map((d, i) => <path key={i} d={d} fill="none" stroke="rgba(30,12,18,0.3)" strokeWidth={3} />)}
+                      </svg>
+                      <span className="acw-chip-label">{p.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="acw-describe">
+                <label htmlFor="acwdescribe">{s.toolDescribeLabel}</label>
+                <input id="acwdescribe" type="text" value={describe} placeholder={s.toolDescribePlaceholder} autoComplete="off" onChange={(e) => setDescribe(e.target.value)} />
+                {described ? (
+                  described.presets.length > 0 ? (
+                    <p className="acw-describe-note" aria-live="polite">{fmt(s.toolDescribeMatches, { count: described.presets.length })}</p>
+                  ) : (
+                    <p className="acw-describe-note" aria-live="polite">
+                      {fmt(s.toolDescribeNone, { query: describe.trim() })}{" "}
+                      <a href={pricingHref}>{s.toolDescribeCloud}</a>
+                    </p>
+                  )
+                ) : null}
+              </div>
+              <p className="acw-preset-note">{s.toolPresetOwn}</p>
+              {appliedPreset && presetById ? <p className="acw-describe-note">{fmt(s.toolPresetApplied, { name: presetById.label })}</p> : null}
+            </div>
+          </details>
           {working ? (
             <div className="acw-progress" aria-live="polite">
               <p className="acw-progress-title">{s.toolWorkingTitle}</p>
@@ -291,6 +378,13 @@ export default function ClothSwapTool({ strings: s, pricingHref }: { strings: To
       ) : null}
       options={
         <Fields>
+          <Field label={s.toolScopeLabel} value={({ whole: s.toolScopeWhole, top: s.toolScopeTop, bottom: s.toolScopeBottom })[scope]}>
+            <div className="acw-pills" role="group" aria-label={s.toolScopeLabel}>
+              {([["whole", s.toolScopeWhole], ["top", s.toolScopeTop], ["bottom", s.toolScopeBottom]] as const).map(([key, label]) => (
+                <button key={key} type="button" className="acw-cat" aria-pressed={scope === key} onClick={() => setScope(key)}>{label}</button>
+              ))}
+            </div>
+          </Field>
           <Field label={s.toolScaleLabel} htmlFor="acwscale" value={fmt(s.toolPercent, { value: scale })}>
             <input id="acwscale" type="range" min={20} max={300} step={1} value={scale} onChange={(e) => setScale(Number(e.target.value))} />
           </Field>
