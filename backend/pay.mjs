@@ -132,11 +132,9 @@ async function productsOf(env) {
   return map;
 }
 
-// One plain price per tier: pricing.md omits the intro offer ("the free device
-// lane is the trial"), so no coupon machinery exists. If the owner ever brings a
-// first-period price back, make it the platform's own way — a coupon for one
-// billing period restricted to a customer's first purchase — never a manual
-// discount on the product itself.
+// The Pro first-month intro is made the platform's own way: the PROINTRO coupon
+// (one billing period, first-time customers only) attached to the Pro product —
+// never a manual discount on the product itself (pricing.md).
 
 export function plans() {
   return {

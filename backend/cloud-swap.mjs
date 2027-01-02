@@ -1,22 +1,31 @@
-// The paid cloud lane: a real AI garment swap generated on the owner's OpenAI key
-// (backend-contract.md: POST /api/swap/cloud, OpenAI images/edits with gpt-image-1).
-// The free lane runs in the visitor's browser and never touches this route. This lane
-// needs a signed-in buyer with allowance: Pro and Pro annual include 270 cloud swaps a
-// month, a credit pack includes 65 that never expire; the free tier has none. While the
-// owner's OPENAI_API_KEY is not connected the lane answers 503 openai_not_connected and
-// nothing is charged, stored or consumed (pricing.md: not a blocker; owner checklist).
+// The paid cloud lane: a real AI garment swap generated on the owner's Replicate key
+// (backend-contract.md: POST /api/swap/cloud — Replicate image editing on REPLICATE_API_TOKEN,
+// `Prefer: wait`, the site records only the provider's result URL and never the visitor's
+// photos; free tier never uploads). This lane needs a signed-in buyer with allowance: Pro and
+// Pro annual include 270 cloud swaps a month, Studio 450, a credit pack 65 that never expire;
+// the free tier has none. While REPLICATE_API_TOKEN is not connected the lane answers
+// 503 replicate_not_connected and nothing is charged, stored or consumed (pricing.md).
+// Failed runs never consume allowance; a failed run retried with the same Idempotency-Key
+// keeps the same job id.
 import { json, error, newId, nowIso } from "./api.mjs";
 import { sessionOf } from "./auth.mjs";
+import { recordTrialTask } from "./trial-task.mjs";
 
 // Entitlements per the owner's pricing contract (backend/pay.mjs TIERS, owner requests 2026-12-30).
 export const LIMITS = { pro: 270, "pro-annual": 270, studio: 450, "studio-annual": 450, pack: 65 };
 
 const MAX_BYTES = 15 * 1024 * 1024; // the same cap the browser tool enforces
 const RATE_PER_MINUTE = 10; // backend-contract.md: at most 10 cloud runs a minute per account
-const KEEP_DAYS = 7; // results are deleted 7 days after generation
-const keepDaysFor = (tier) => (String(tier).startsWith("studio") ? 30 : KEEP_DAYS); // Studio keeps results 30 days
-const PART_CHARS = 900000; // shipsite_swap_images stores a result's base64 in ~0.9 MB parts
+const KEEP_DAYS = 7; // result URLs are purged 7 days after generation (Studio 30)
+const keepDaysFor = (tier) => (String(tier).startsWith("studio") ? 30 : KEEP_DAYS);
+const IDEMPOTENT_WINDOW_MS = 24 * 3600000; // a retry matches a run from the last 24 hours
 const METER_WINDOW_DAYS = 30; // a subscription's allowance renews every 30 days
+
+// The provider call: api.replicate.com is the plan-approved host for this operation.
+// The owner can point REPLICATE_BASE_URL at a compatible service and REPLICATE_MODEL
+// at another hosted image-editing model without a code change.
+const REPLICATE_BASE = () => process.env?.REPLICATE_BASE_URL ?? "https://api.replicate.com";
+const MODEL = (env) => String(env.REPLICATE_MODEL ?? "google/nano-banana");
 
 const PROMPT_BASE =
   "Swap the clothing worn by the person in the first image with the garment shown in the second image. " +
@@ -69,6 +78,8 @@ const track = (env, name, path, props) =>
         .run()
     : null;
 
+// Purge expired rows (the stored result URL goes with them), and any leftover base64
+// chunks the pre-Replicate lane once wrote to shipsite_swap_images.
 const cleanupExpired = (env) =>
   env.DB
     ? env.DB
@@ -80,14 +91,22 @@ const cleanupExpired = (env) =>
 
 const readForm = async (request) => {
   const form = await request.formData();
-  const person = form.get("person_image");
+  const person = form.get("person_photo") ?? form.get("person_image");
   const garment = form.get("garment_image");
   const promptField = form.get("prompt");
-  return { person, garment, prompt: typeof promptField === "string" ? promptField : "" };
+  const scale = Number(form.get("fit_scale"));
+  const rotation = Number(form.get("fit_rotation"));
+  return {
+    person,
+    garment,
+    prompt: typeof promptField === "string" ? promptField : "",
+    fitScale: Number.isFinite(scale) ? scale : null,
+    fitRotation: Number.isFinite(rotation) ? rotation : null,
+  };
 };
 
 const checkUpload = (file) => {
-  if (!file || typeof file === "string") return error(400, "missing_image", "Send both person_image and garment_image.");
+  if (!file || typeof file === "string") return error(400, "missing_image", "Send both person_photo and garment_image.");
   if (file.size > MAX_BYTES) return error(413, "file_too_large", "A picture is over the 15 MB limit. Use a smaller file.");
   const name = String(file.name ?? "");
   if (!file.type.startsWith("image/") && !/\.(jpe?g|png|webp|avif|gif|bmp)$/i.test(name))
@@ -95,39 +114,54 @@ const checkUpload = (file) => {
   return null;
 };
 
-/** The whole result, cut into base64 parts the D1 table can hold (no R2 on this account). */
-const storeImage = async (env, swapId, b64) => {
-  const parts = Math.ceil(b64.length / PART_CHARS);
-  for (let part = 0; part < parts; part++) {
-    await env.DB
-      .prepare("INSERT INTO shipsite_swap_images (swap_id, part, data) VALUES (?, ?, ?)")
-      .bind(swapId, part, b64.slice(part * PART_CHARS, (part + 1) * PART_CHARS))
-      .run();
-  }
+const dataUri = async (file) => {
+  const bytes = await file.arrayBuffer();
+  let binary = "";
+  const chunk = 0x8000;
+  const view = new Uint8Array(bytes);
+  for (let i = 0; i < view.length; i += chunk) binary += String.fromCharCode(...view.subarray(i, i + chunk));
+  return `data:${file.type || "image/png"};base64,${btoa(binary)}`;
 };
 
-const loadResult = async (env, swapId) => {
-  const parts = await env.DB.prepare("SELECT data FROM shipsite_swap_images WHERE swap_id = ? ORDER BY part").bind(swapId).all();
-  if (!parts.results?.length) return null;
-  return parts.results.map((r) => r.data).join("");
+const fitNotes = (fitScale, fitRotation) => {
+  const notes = [];
+  if (fitScale !== null && fitScale >= 0 && fitScale <= 200 && fitScale !== 100)
+    notes.push(`Scale the garment region to ${Math.round(fitScale)}% of its natural fit.`);
+  if (fitRotation !== null && fitRotation >= -180 && fitRotation <= 180 && Math.abs(fitRotation) >= 1)
+    notes.push(`Rotate the garment region by ${Math.round(fitRotation)} degrees to match the pose.`);
+  return notes.length ? ` ${notes.join(" ")}` : "";
 };
 
-const pngResponse = (b64) => {
-  const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-  return new Response(bytes, {
-    status: 200,
-    headers: { "Content-Type": "image/png", "Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff" },
-  });
-};
+/** The account's metering facts for one settled run (trial-task.mjs contract). */
+const trialFacts = (env, swapId, outcome) => ({
+  projectId: env.SHIPSITE_PROJECT_ID ?? null,
+  jobId: swapId, // stable across retries: a retried run reuses the failed row's id
+  completedAt: nowIso(),
+  outcome,
+  access: "paid", // this lane exists only for buyers; the free tier has no cloud allowance
+  costMicros: null, // real Replicate billing is reconciled at launch (pricing.md); no estimate
+  allowance: null, // the free-tier 30-day limit does not apply to this paid lane
+  hit: null,
+  production: env.SHIPSITE_ENVIRONMENT === "production",
+  analyticsAllowed: true, // the site's aggregate analytics is on (site-config)
+  realVisitor: true,
+  probe: false,
+  test: false,
+  sample: false,
+});
 
 async function runCloudSwap(request, env, url, ctx) {
   const session = await sessionOf(request, env);
-  if (!session) return error(401, "auth_required", "Sign in to use cloud swaps.");
+  if (!session) return error(401, "not_signed_in", "Sign in to use cloud swaps.");
   const allowance = await allowanceOf(env, session.email);
   if (!allowance.tier || allowance.remaining <= 0)
-    return error(402, "allowance_exhausted", "Your plan has no cloud swaps left.", { limit: allowance.limit, used: allowance.used, remaining: 0 });
-  if (!env.OPENAI_API_KEY)
-    return error(503, "openai_not_connected", "Cloud generation is not connected yet.", { detail: "add OPENAI_API_KEY in Studio" });
+    return error(402, "quota_exceeded", "Your plan has no cloud swaps left. Upgrade on the pricing page for more.", {
+      limit: allowance.limit,
+      used: allowance.used,
+      remaining: 0,
+    });
+  if (!env.REPLICATE_API_TOKEN)
+    return error(503, "replicate_not_connected", "Cloud swaps are not connected yet.", { detail: "add REPLICATE_API_TOKEN on the Worker" });
 
   const rateRow = await env.DB
     .prepare("SELECT COUNT(*) AS n FROM shipsite_cloud_swaps WHERE customer_id = ? AND created_at >= ?")
@@ -136,97 +170,115 @@ async function runCloudSwap(request, env, url, ctx) {
   if ((rateRow?.n ?? 0) >= RATE_PER_MINUTE) return error(429, "rate_limited", "Too many runs in a minute. Try again shortly.");
 
   const idempotency = (request.headers.get("Idempotency-Key") ?? "").slice(0, 80);
+  let swapId = null;
   if (idempotency) {
     const existing = await env.DB
-      .prepare("SELECT id, status FROM shipsite_cloud_swaps WHERE customer_id = ? AND idempotency_key = ? AND status = 'done' ORDER BY created_at DESC LIMIT 1")
-      .bind(allowance.account.customer_id, idempotency)
+      .prepare(
+        "SELECT id, status, object_key, created_at FROM shipsite_cloud_swaps WHERE customer_id = ? AND idempotency_key = ? AND created_at >= ? ORDER BY created_at DESC LIMIT 1",
+      )
+      .bind(allowance.account.customer_id, idempotency, new Date(Date.now() - IDEMPOTENT_WINDOW_MS).toISOString())
       .first();
-    if (existing) {
-      const b64 = await loadResult(env, existing.id);
-      if (b64)
-        return json({
-          result_url: `/api/swap/image/${existing.id}`,
-          expires_at: new Date(Date.now() + keepDaysFor(allowance.tier) * 86400000).toISOString(),
-        });
+    if (existing?.status === "done" && existing.object_key) {
+      return json({
+        id: existing.id,
+        status: "done",
+        result_urls: [existing.object_key],
+        expires_at: new Date(Date.now() + keepDaysFor(allowance.tier) * 86400000).toISOString(),
+      });
     }
+    if (existing?.status === "pending") return error(409, "in_progress", "A run with this key is still in progress.");
+    if (existing?.status === "failed") swapId = existing.id; // retry keeps the same job id
   }
 
   let form;
   try {
     form = await readForm(request);
   } catch {
-    return error(400, "missing_image", "Send both person_image and garment_image.");
+    return error(400, "missing_image", "Send both person_photo and garment_image.");
   }
   const badPerson = checkUpload(form.person);
   if (badPerson) return badPerson;
   const badGarment = checkUpload(form.garment);
   if (badGarment) return badGarment;
 
-  const swapId = newId("swp_");
-  await env.DB
-    .prepare("INSERT INTO shipsite_cloud_swaps (id, customer_id, idempotency_key, status, created_at, expires_at) VALUES (?, ?, ?, 'pending', ?, ?)")
-    .bind(swapId, allowance.account.customer_id, idempotency || null, nowIso(), new Date(Date.now() + keepDaysFor(allowance.tier) * 86400000).toISOString())
-    .run();
+  const expiresAt = new Date(Date.now() + keepDaysFor(allowance.tier) * 86400000).toISOString();
+  if (swapId) {
+    await env.DB.prepare("UPDATE shipsite_cloud_swaps SET status = 'pending', error = NULL, object_key = NULL, expires_at = ? WHERE id = ?").bind(expiresAt, swapId).run();
+  } else {
+    swapId = newId("swp_");
+    await env.DB
+      .prepare("INSERT INTO shipsite_cloud_swaps (id, customer_id, idempotency_key, status, created_at, expires_at) VALUES (?, ?, ?, 'pending', ?, ?)")
+      .bind(swapId, allowance.account.customer_id, idempotency || null, nowIso(), expiresAt)
+      .run();
+  }
 
-  const personBytes = await form.person.arrayBuffer();
-  const garmentBytes = await form.garment.arrayBuffer();
-  const look = form.prompt.trim().slice(0, 300);
-  const prompt = PROMPT_BASE + (look ? ` The requested look is: ${look}.` : "");
+  const prompt = PROMPT_BASE + (form.prompt.trim() ? ` The requested look is: ${form.prompt.trim().slice(0, 300)}.` : "") + fitNotes(form.fitScale, form.fitRotation);
 
-  const out = new FormData();
-  out.append("model", String(env.OPENAI_IMAGE_MODEL ?? "gpt-image-1"));
-  out.append("prompt", prompt);
-  out.append("n", "1");
-  out.append("input_fidelity", "high");
-  out.append("image[]", new Blob([personBytes], { type: form.person.type || "image/png" }), "person.png");
-  out.append("image[]", new Blob([garmentBytes], { type: form.garment.type || "image/png" }), "garment.png");
-
-  let body;
+  let outputUrl = null;
   try {
-    const answer = await fetch("https://api.openai.com/v1/images/edits", {
+    const answer = await fetch(`${REPLICATE_BASE()}/v1/models/${MODEL(env)}/predictions`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
-      body: out,
+      headers: {
+        Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`,
+        "Content-Type": "application/json",
+        Prefer: "wait", // block until the prediction settles instead of polling
+      },
+      body: JSON.stringify({
+        input: {
+          prompt,
+          image_input: [await dataUri(form.person), await dataUri(form.garment)],
+          output_format: "png",
+        },
+      }),
     });
-    body = await answer.json().catch(() => null);
-    if (!answer.ok || !body?.data?.[0]?.b64_json) {
-      const reason = body?.error?.message ?? `OpenAI answered ${answer.status}`;
+    const body = await answer.json().catch(() => null);
+    const output = body?.output;
+    const candidate = Array.isArray(output) ? output.find((u) => typeof u === "string") : output;
+    if (!answer.ok || typeof candidate !== "string") {
+      const reason = String(body?.detail ?? body?.title ?? `Replicate answered ${answer.status}`);
       await env.DB.prepare("UPDATE shipsite_cloud_swaps SET status = 'failed', error = ? WHERE id = ?").bind(reason.slice(0, 300), swapId).run();
       if (ctx) ctx.waitUntil(cleanupExpired(env));
+      try {
+        await recordTrialTask(env.DB, trialFacts(env, swapId, "error"));
+      } catch {}
       return error(502, "provider_error", `Cloud generation failed: ${reason.slice(0, 200)}`);
     }
+    outputUrl = candidate;
   } catch (thrown) {
     await env.DB.prepare("UPDATE shipsite_cloud_swaps SET status = 'failed', error = ? WHERE id = ?").bind(String(thrown).slice(0, 300), swapId).run();
     if (ctx) ctx.waitUntil(cleanupExpired(env));
+    try {
+      await recordTrialTask(env.DB, trialFacts(env, swapId, "error"));
+    } catch {}
     return error(502, "provider_error", "Cloud generation failed: the AI service could not be reached. Check the connection and try again.");
   }
 
-  await storeImage(env, swapId, body.data[0].b64_json);
-  await env.DB.prepare("UPDATE shipsite_cloud_swaps SET status = 'done' WHERE id = ?").bind(swapId).run();
+  // The photo was forwarded and never stored; the site keeps only the provider's result URL.
+  await env.DB.prepare("UPDATE shipsite_cloud_swaps SET status = 'done', object_key = ? WHERE id = ?").bind(outputUrl, swapId).run();
   if (ctx) ctx.waitUntil(cleanupExpired(env));
+  try {
+    await recordTrialTask(env.DB, trialFacts(env, swapId, "ok"));
+  } catch {}
 
   // first_paid_use: the first cloud run this account ever completes (selling funnel).
   const doneRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_cloud_swaps WHERE customer_id = ? AND status = 'done'").bind(allowance.account.customer_id).first();
   if ((doneRow?.n ?? 0) === 1) {
-    await track(env, "first_paid_use", "/api/swap/cloud", {
-      site_version_id: env.SHIPSITE_EVENT_VERSION ?? undefined,
-      tier: allowance.tier,
-      lane: "cloud",
-    });
+    await track(env, "first_paid_use", "/api/swap/cloud", { tier: allowance.tier, lane: "cloud" });
   }
 
-  return json({ result_url: `/api/swap/image/${swapId}`, expires_at: new Date(Date.now() + keepDaysFor(allowance.tier) * 86400000).toISOString() });
+  return json({ id: swapId, status: "done", result_urls: [outputUrl], expires_at: expiresAt });
 }
 
 async function serveImage(request, env, swapId) {
   const session = await sessionOf(request, env);
-  if (!session) return error(401, "auth_required", "Sign in to open this result.");
-  const row = await env.DB.prepare("SELECT customer_id, expires_at FROM shipsite_cloud_swaps WHERE id = ?").bind(swapId).first();
-  if (!row || row.customer_id !== session.email) return error(404, "not_found", "That result is gone or expired.");
-  if (row.expires_at && row.expires_at < nowIso()) return error(404, "not_found", "That result expired. Results are kept for 7 days on Pro and the credit pack, 30 days on Studio.");
-  const b64 = await loadResult(env, swapId);
-  if (!b64) return error(404, "not_found", "That result is gone or expired.");
-  return pngResponse(b64);
+  if (!session) return error(401, "not_signed_in", "Sign in to open this result.");
+  const account = await accountRow(env, session.email);
+  const row = await env.DB.prepare("SELECT customer_id, expires_at, object_key FROM shipsite_cloud_swaps WHERE id = ?").bind(swapId).first();
+  if (!row || !account || row.customer_id !== account.customer_id) return error(404, "not_found", "That result is gone or expired.");
+  if (row.expires_at && row.expires_at < nowIso())
+    return error(404, "not_found", "That result expired. Results are kept for 7 days on Pro and the credit pack, 30 days on Studio.");
+  if (!row.object_key) return error(404, "not_found", "That result is gone or expired.");
+  return new Response(null, { status: 302, headers: { Location: row.object_key, "Cache-Control": "no-store" } });
 }
 
 export async function handleCloudSwap(request, env, url, pathname, method, ctx) {
