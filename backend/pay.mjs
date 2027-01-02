@@ -32,15 +32,31 @@ const digestOf = async (text) => {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
 };
 
-// The approved pricing contract (.shipsite/plan/pricing.md, 2026-12-29, with
-// offer-decisions.md): Pro $6/mo, Pro annual $60/yr billed yearly, credit pack $2.99 once
-// for 65 swaps. One plain price per tier — pricing.md omits the intro offer;
-// the free device lane is the trial. No Studio tier.
+// The owner's pricing contract (pricing.md, the owner's five decisions 2026-12-30):
+// Pro $9/mo with a first-month intro at $3.99, Pro annual $70/yr, Studio $29/mo with
+// 450 swaps, 30-day result retention, a priority queue and a commercial use licence
+// (the owner delegated the design: pricing.md), Studio annual $290/yr, credit pack
+// $2.99 once for 65 swaps.
 const TIERS = {
-  // One plain price per tier (pricing.md: intro_offer omitted — the free device lane is the trial).
-  pro: { id: "pro", name: "Pro", priceUsd: 6, period: "month", perMonth: 270, unit: "cloud swaps", kind: "subscription" },
-  "pro-annual": { id: "pro-annual", name: "Pro annual", priceUsd: 60, period: "year", perMonth: 270, unit: "cloud swaps", kind: "subscription" },
+  pro: { id: "pro", name: "Pro", priceUsd: 9, period: "month", perMonth: 270, unit: "cloud swaps", kind: "subscription", intro: { priceUsd: 3.99, couponCode: "PROINTRO" } },
+  "pro-annual": { id: "pro-annual", name: "Pro annual", priceUsd: 70, period: "year", perMonth: 270, unit: "cloud swaps", kind: "subscription" },
+  studio: { id: "studio", name: "Studio", priceUsd: 29, period: "month", perMonth: 450, unit: "cloud swaps", kind: "subscription", keepDays: 30, priorityQueue: true, commercialUse: true },
+  "studio-annual": { id: "studio-annual", name: "Studio annual", priceUsd: 290, period: "year", perMonth: 450, unit: "cloud swaps", kind: "subscription", keepDays: 30, priorityQueue: true, commercialUse: true },
   pack: { id: "pack", name: "Credit pack", priceUsd: 2.99, period: "once", perPack: 65, unit: "cloud swaps", kind: "onetime" },
+};
+
+// Pro's first-month intro is made Waffo's own way: a coupon for one billing period
+// (duration Once) attached to the Pro product, applied to the checkout only when the
+// customer has never paid, so a buyer who cancels does not get it again.
+const introCouponOf = async (env, client, intro) => {
+  if (env.WAFFO_PRO_INTRO_COUPON_ID) return env.WAFFO_PRO_INTRO_COUPON_ID;
+  try {
+    const data = await gql(client, `query($store: String!) { store(id: $store) { coupons { id code status } } }`, { store: env.WAFFO_STORE_ID });
+    return (data.store?.coupons ?? []).find((c) => c.code === intro.couponCode && c.status === "active")?.id ?? null;
+  } catch (thrown) {
+    console.error(`shipsite-pay-intro-coupon ${String(thrown?.message ?? thrown).slice(0, 200)}`);
+    return null;
+  }
 };
 
 const salesOpen = (env) => env.SHIPSITE_PUBLIC_SALES !== "false";
@@ -131,13 +147,17 @@ export function plans() {
     // one-off credit total for the pack.
     plans: {
       free: { name: "Free", price: 0, period: "none", limits: { in_browser_swaps_per_month: null, max_image_bytes: 15 * 1024 * 1024 } },
-      pro: { name: "Pro", price: 6, period: "month", limits: { metered_units_per_month: 270 } },
-  "pro-annual": { name: "Pro annual", price: 60, period: "year", limits: { metered_units_per_month: 270 } },
-  pack: { name: "Credit pack", price: 2.99, period: "once", limits: { metered_units_total: 65 } },
+      pro: { name: "Pro", price: 9, introPrice: 3.99, period: "month", limits: { metered_units_per_month: 270, result_retention_days: 7 } },
+  "pro-annual": { name: "Pro annual", price: 70, period: "year", limits: { metered_units_per_month: 270, result_retention_days: 7 } },
+      studio: { name: "Studio", price: 29, period: "month", limits: { metered_units_per_month: 450, result_retention_days: 30, queue: "priority", commercial_use: true } },
+      "studio-annual": { name: "Studio annual", price: 290, period: "year", limits: { metered_units_per_month: 450, result_retention_days: 30, queue: "priority", commercial_use: true } },
+      pack: { name: "Credit pack", price: 2.99, period: "once", limits: { metered_units_total: 65 } },
     },
     tiers: [
       { ...TIERS.pro, checkout: true },
       { ...TIERS["pro-annual"], checkout: true },
+      { ...TIERS.studio, checkout: true },
+      { ...TIERS["studio-annual"], checkout: true },
       { ...TIERS.pack, checkout: true },
     ],
     salesOpen: true,

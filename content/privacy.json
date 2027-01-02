@@ -1,78 +1,50 @@
 {
-  "title": "Privacy Policy | AI Cloth Swap",
-  "description": "How AI Cloth Swap handles your photos: the free tool keeps them on your device, paid cloud results send them to our server, and checkout is run by Stripe.",
-  "h1": "AI Cloth Swap privacy policy",
-  "heroText": "This policy explains what happens to the photos you give the [tool](/) and to the details you enter when you pay or write to the site. AI Cloth Swap is an independent site run by its owner.",
+  "title": "Privacy Policy – AI Cloth Swap",
+  "description": "How AI Cloth Swap handles your photos: the free tool runs on your own device and never uploads them, and what a paid plan's processing does send.",
+  "h1": "Privacy Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "your-photos",
-      "title": "Your photos",
-      "body": "There are two ways a photo is handled, and the difference matters.",
-      "items": [
-        {
-          "title": "Free tool",
-          "body": "The person photo and garment image are processed in your browser and never uploaded. They stay on your device and leave when you close the page."
-        },
-        {
-          "title": "Paid cloud results",
-          "body": "Each cloud result sends both images to the site's server so a stronger model can fit the garment. The images are used to make the result and are not shown to anyone else."
-        },
-        {
-          "title": "Your rights",
-          "body": "Upload only photos you are allowed to use, including photos of other people."
-        }
-      ]
+      "id": "who-runs",
+      "title": "Who runs AI Cloth Swap",
+      "body": "AI Cloth Swap is an independent site run by its owner. Questions about anything on this page go through the message form on [our contact page](/contact/)."
     },
     {
-      "id": "accounts-and-payment",
+      "id": "what-we-collect",
+      "title": "What the free tool collects",
+      "body": "The free tool fits a garment onto the person in your photo entirely on your own device. The photo and the garment image stay in your browser: nothing is uploaded, no account is involved, and using the tool requires no sign up. This is the photo privacy position the site is built on, and it is the reason the tool works before you give the site anything at all."
+    },
+    {
+      "id": "paid-processing",
+      "title": "What paid processing sends",
+      "body": "Paid processing runs on the site's server instead of your device. When a paid plan does that processing, the photo, the garment image and any text you typed are sent to the server to produce the result, and the result is sent back. Without a paid plan, none of that happens."
+    },
+    {
+      "id": "accounts",
       "title": "Accounts and payment",
-      "body": "A paid plan creates an account with your email address, which is used to sign you in and to send service messages about the plan. Payment is handled by Stripe: the site never sees your card number. Billing details go to Stripe under its own privacy terms."
+      "body": "The free tool works with no sign up, so it stores no account data. If you buy a plan, checkout runs on Stripe; the site receives your email address and the plan you bought, never your card details."
     },
     {
-      "id": "messages",
-      "title": "Messages you send",
-      "body": "What you write through the form on the [contact page](/contact/) is kept so the message can be answered. See the [cookie policy](/cookies/) for what the browser stores, and the [terms](/terms/) for how the site may be used."
+      "id": "server-logs",
+      "title": "Server logs",
+      "body": "Like most websites, the hosting layer records standard request logs: the pages requested, the time, and the browser's user agent. These logs are used to keep the site running and are not used to build advertising profiles."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can use the tool at any time without an account, and you can delete a paid account's data by asking through the [contact form](/contact/) — say which email address the plan was bought with. The [cookie policy](/cookies/) lists the small set of cookies the site uses."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "If you allow a copy of an upload to be kept for quality testing, it must stay in the operator's own storage. It may be kept for at most 7 days, used only to test and improve this tool's quality and never shared with anyone else. It must be deleted automatically by the deadline. The operator must verify deletion. Where available, the quality switch is on by default. If the switch is absent or you turn it off before uploading, the file must be deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name.",
-      "items": [
-        {
-          "title": "Kept at most 7 days",
-          "body": "It may be kept for at most 7 days, used only to test and improve this tool's quality and never shared with anyone else."
-        },
-        {
-          "title": "Deleted automatically",
-          "body": "It must be deleted automatically by the deadline. The operator must verify deletion."
-        },
-        {
-          "title": "The quality switch",
-          "body": "Where available, the quality switch is on by default. If the switch is absent or you turn it off before uploading, the file must be deleted as soon as the job finishes."
-        },
-        {
-          "title": "Nothing leaves your device",
-          "body": "Processing that runs on your device uploads no file."
-        },
-        {
-          "title": "Only an anonymous summary",
-          "body": "The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-        }
-      ]
+      "body": "If you allow a copy of an upload to be kept for quality testing, it must stay in the operator's own storage. It may be kept for at most 7 days, used only to test and improve this tool's quality and never shared with anyone else. It must be deleted automatically by the deadline. The operator must verify deletion. Where available, the quality switch is on by default. If the switch is absent or you turn it off before uploading, the file must be deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "AI Cloth Swap privacy policy",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Cloth Swap"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Cloth Swap"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy – AI Cloth Swap",
+    "url": "https://aiclothswap.org/privacy/"
   }
 }

@@ -6,79 +6,54 @@ export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
     "title": "Send a message",
-    "summary": "The contact page's message form: trims the message text and reports whether it was sent",
+    "summary": "The contact page's message form: a visitor writes a message with their email and gets a visible sent confirmation.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "trim",
-        "collapse-whitespace"
+        "count"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "Messages go to the site owner's inbox; nothing is published",
+    "privacyNote": "Messages go to the owner's contact inbox; nothing else is collected.",
     "inputs": [
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      },
       {
         "id": "email",
         "kind": "text",
         "label": "Your email",
         "required": true
-      },
-      {
-        "id": "topic",
-        "kind": "select",
-        "label": "What is it about",
-        "required": true,
-        "options": [
-          {
-            "value": "wrong-result",
-            "label": "A wrong or broken result"
-          },
-          {
-            "value": "billing",
-            "label": "Billing or a refund"
-          },
-          {
-            "value": "privacy",
-            "label": "Privacy"
-          },
-          {
-            "value": "other",
-            "label": "Something else"
-          }
-        ]
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true,
-        "multiline": true
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Sending status"
+        "label": "Sent confirmation"
       }
     ],
     "states": {
-      "idle": "The form waits, every field empty",
-      "working": "Sending your message…",
-      "success": "Thanks — we reply within two working days",
-      "error": "Say what went wrong beside the field that failed",
-      "empty": "No result yet"
+      "idle": "empty form with the field hints visible",
+      "working": "Sending… on the status line",
+      "success": "confirmation line naming what was sent",
+      "error": "which field failed and why, field highlighted",
+      "empty": "no message yet"
     },
     "validation": [
       {
         "id": "email-format",
         "rule": "email must contain @",
-        "message": "Enter a valid email so we can reply"
+        "message": "Enter a valid email so we can reply."
       }
     ],
     "limits": {
-      "notes": "Message field up to 2000 characters"
+      "maxInputBytes": 20000,
+      "notes": "one message per submission"
     },
     "telemetry": [
       "cta-click"

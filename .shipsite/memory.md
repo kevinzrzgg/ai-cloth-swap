@@ -8,14 +8,15 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-30 · Studio 价格与权益由我代定：月付 $29、年付 $290，每月 450 次云端换装、结果保留 30 天、优先处理、可商用。 — owner's words: "Studio 的月费、年费，以及比 Pro 多什么（次数或功能）? 你觉得怎样合适？你自己拿主意" — why: 站长明确把 Studio 定价权交给协调者；Credit pack 维持 $2.99/65 次不变。 (from dijiang:turn_2e5f6c51ad074b5f9351)
+- 2026-12-30 · 定价页固定四张卡：Free、Pro、Studio、Credit Pack；Pro 和 Studio 各带月付/年付开关（卡片内切换，价格随切换变化）。 — owner's words: "pricing 页,我希望有free、pro、studio和credit pack 这4种，其中pro和studio有月付和年付。月付和年付的显示方式可以参考上图" — why: 站长原话；旧契约里"无 Studio 档"作废。Studio 价格由我代定：$29/月、$290/年、每月 450 次云端换装、结果保留 30 天、优先处理、商用授权。 [seen 2×] (from dijiang:turn_2e5f6c51ad074b5f9351)
+- 2026-12-30 · Pro 月费首月 $3.99 首期优惠，之后续费恢复 $9/月；定价页要让用户看到首月有优惠，收款页实际扣款必须与页面一致。 — owner's words: "设置pro首月3.99美元，续费恢复到9美元价格，因为waffo的收费是3.9%+0.5" — why: 站长原话；此前收款页出现 $7 与页面 $3.99/$9 不一致。任何"无首月优惠、Pro $6"的旧定价契约都作废，以站长的话为准。 [seen 2×] (from dijiang:turn_2e5f6c51ad074b5f9351)
 
 ## Never do
 _(none yet)_
 
 ## Product decisions
 - 2026-12-29 · Pricing contract (final): Free $0; Pro $9/month with first-month $3.99 intro; Pro annual $70/year; Credit pack $3.99/5 cloud results; no Studio tier. Waffo store STO_0vGeUSphCC08EMy1eUyIqO aligned: Pro monthly $9.00 + Pr — why: pricing_off_contract blocked the build check until content matched; store products must stay in lockstep with the page or QA re-fails both. (from run_53e29167-a77)
-- 2026-12-17 · 换装引擎在站点服务端跑（浏览器内无可行开源模型），免费首试免登录不设付费墙；付费只在结果出现后强推（P23/P28），Pro 首月 $2.49 为主入口价。 — why: PRD 与调研结论（ev_026/ev_027：IDM-VTON、OOTDiffusion 均为 GPU 流水线，无浏览器路径）；站长明确等待期付费墙弱、出结果后强。 (from run_ef24816a-cde-design)
 - 2026-12-15 · Header sign-in is live: <AccountArea /> renders after the Try-the-tool CTA in SiteChrome's SiteHeader, and lib/site-config.json freeFirstLaunch.deferred no longer lists google_sign_in. — why: Owner asked for a homepage sign-in button (orq_rrqrdjz1iy); Google sign-in is now connected on the Worker (GOOGLE_CLIENT_ID/SECRET bound, /api/auth/config answers {"enabled":true,"methods":["google"],"salesOpen":true}), so the earlier 2026-12-15 deferral no lo (from run_80f975af-a68)
 - 2026-12-10 · 方向「Red dye fitting room」：染红底 #C9365F、白卡、Instrument Serif 标题；唯一签名是两个上传位之间及结果前后对比上的锯齿缝线。首屏工具卡约 430px 高：左两上传位＋主按钮，右结果区，桌面整屏闭环；手机首屏上半部就是「Your photo」上传位。 — why: 首页渲染实测：上传位 300px 高、结果在下方，手机首个操作落到 511px；且渲染已用完，后续修正只能写进文档由工程师执行。 (from run_fcd333cb-4d1)
 
@@ -36,6 +37,7 @@ _(none yet)_
 - 2026-12-10 · The home tool spec is caught between two gate rules: the PRD promise sentence is 265 characters and must be copied verbatim as the tool's jtbd, but a jtbd is capped at 240. A shorter wording fails as a rewording. The des — why: check_design returned tool-spec-promise-overlong and tool-spec-promise-uncovered for the same field in this run. (from run_5aed0ac9-780-design)
 
 ## Lessons
+- 2027-01-02 · 方向定案「染红试衣间」：--background #C9365F 场、白卡 #FFF8F3、酒墨按钮 #3A0817、缝线签名；--text=#2B0A14 只用于白面板，红场上文字一律奶油 #F3E3C0。check_design 通过（0 findings）。 — why: 首屏渲染实测 5 条阻塞项已写回契约：手机 done 态结果顶替输入列、拖过/hover/pressed 需超发丝级反馈、滑杆用 output 即时读数、结果入场动效+reduced-motion、首屏须画 error 态；--text/--background 配对仅建议级，靠使用规则绕开。 (from run_640b7979-e56-design)
 - 2026-12-29 · 首页工具状态机五条实测阻断项的修复方式：arrival 折叠 More options 让闭环落进 1440×900；working 要 role="progressbar"+阶段词+秒数；done 给 150–400ms fade-up 且 prefers-reduced-motion 直显；error 消息贴对应上传位旁；.choose 需 :focus-visible 与 :active；字号收敛到 5 个台阶。 — why: t1.20 渲染逐项点名；修复已通过 check_design changes 写回 first_screen_brief/variant_defaults/visual_recipe.css。 (from run_b4b25463-5d9-design)
 - 2026-12-29 · 草稿绝不在 .ss-tool 等区块上自写宽度/grid-template-columns/margin——布局全归 kit，自写栅格会在 1440 下把工具卡压成窄条并裁切文字；只写 look（颜色、字体、圆角、min-width:0、flex-wrap）。 — why: render_draft t1.20 实测：自写栅格导致工具卡只剩窄条、"Person photo" 等文字被裁切 27–28px；修复是删除全部自写布局属性。 (from run_b4b25463-5d9-design)
 - 2026-12-29 · The site's dark footer (.acw-footer, ground #3a121c) inherits --text-muted (ink #4a2130) into .ss-footer-small smallprint → 1.20:1 contrast fails. Fix already in app/globals.css: .acw-footer .ss-footer-small, .acw-footer — why: QA flagged 12 text-invisible contrast violations on every page; keep the override whenever footer or palette changes. (from run_53e29167-a77)
@@ -45,3 +47,7 @@ _(none yet)_
 - 2026-12-15 · taste-hairline on this site is fixed at the root in app/globals.css (~lines 219–241): `.acw-tool details` and `.acw-faq details` drop the kit's 1px rules (separation by space/tone only); live production and preview both  — why: QA's ver_581ba924-f4a re-check counted 9 hairlines (details.ss-tool-more + bare details) that frame.css 323–332 draws; the globals.css overrides predate the finding and beat the kit's :where() specificity — do not re-investigate or re-fix. (from run_3ec2a6c1-bea)
 - 2026-12-15 · Waffo API notes: .d.ts at node_modules/@waffo/pancake-ts/dist/index.d.ts documents OnetimeProductsResource/SubscriptionProductsResource (multi-currency prices), CheckoutResource (anonymous + authenticated sessions; USD i — why: Cost turn 5 several read rounds; the SDK surface is the fastest path for the pay.mjs rewrite. (from run_7996a7af-59d)
 - 2026-12-15 · 首屏白卡工具台必须是一张有边界的卡：两个上传位、缝线、主按钮、结果区全部在卡缘内，桌面两列 grid（左 340px 上传列）实测才会不散卡；页眉品牌 nowrap、手机一个菜单按钮，否则 390 横向溢出（实测 474px）。 — why: 2026-12 设计渲染实测：上传位与结果区溢出白卡散成两张卡，页眉品牌换行成三行、手机横向滚动 474px；修正已写进 design_system.first_screen_brief 与 Components 段。 (from run_6059ad4d-444-design)
+
+## Previous plan
+_What the agents decided for the plan before the owner re-planned this site from scratch. Context only: the new plan's research decides, and may overturn any of it._
+- 2026-12-17 · 换装引擎在站点服务端跑（浏览器内无可行开源模型），免费首试免登录不设付费墙；付费只在结果出现后强推（P23/P28），Pro 首月 $2.49 为主入口价。 — why: SUPERSEDED by the owner's decision [m1vlfq, 2026-12-30]: Pro 月费首月 $3.99 首期优惠，之后续费恢复 $9/月；定价页要让用户看到首月有优惠，收款页实际扣款必须与页面一致。 — 设置pro首月3.99美元，续费恢复到9美元价格，因为waffo的收费是3.9%+0.5 (was: PRD 与调研结论（ev_026/ev_027：IDM-VTON、OOTDiffusion 均为 GPU 流水线，无浏览器路径）；站长明确等待期付费墙弱、出结果后强。) (from run_ef24816a-cde-design)
